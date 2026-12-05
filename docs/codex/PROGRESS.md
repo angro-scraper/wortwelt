@@ -1,5 +1,15 @@
 # WortWelt release readiness
 
+## 2026-12-05 — regresija za neuspešan Premium restore/kupovinu
+
+- Dodati su testovi koji potvrđuju da neuspešan restore i billing greška ne
+  dodeljuju Premium entitlement.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism src/services/subscriptions.test.ts`
+  — 6/6 prošlo.
+- Ovo je dokaz za lokalnu entitlement logiku, ne za stvarnu StoreKit/Play Billing
+  transakciju. Sandboxed/live purchase i aktivni subscriber brojevi ostaju
+  nepotvrđeni.
+
 ## 2026-12-05 — četiri nemačka roditeljska vodiča
 
 - Dodati su `/deutsches-alphabet/`, `/erste-deutsche-woerter/`,

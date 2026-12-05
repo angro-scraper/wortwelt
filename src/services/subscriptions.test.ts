@@ -56,4 +56,28 @@ describe('WortWelt Premium pretplata', () => {
 
     expect(syncAccess.mock.calls).toEqual([[false], [true], [true]]);
   });
+
+  it('ne otključava Premium kada restore ne pronađe važeću kupovinu', async () => {
+    const syncAccess = vi.fn();
+    const manager = createSubscriptionManager(gateway({
+      restore: vi.fn().mockResolvedValue({ owned: false, message: 'Aktivna pretplata nije pronađena.' })
+    }), syncAccess);
+
+    const result = await manager.restore();
+
+    expect(result).toEqual({ owned: false, message: 'Aktivna pretplata nije pronađena.' });
+    expect(syncAccess).toHaveBeenCalledExactlyOnceWith(false);
+  });
+
+  it('ne otključava Premium kada prodavnica vrati grešku pri kupovini', async () => {
+    const syncAccess = vi.fn();
+    const manager = createSubscriptionManager(gateway({
+      purchase: vi.fn().mockResolvedValue({ state: 'failed', message: 'Billing unavailable' })
+    }), syncAccess);
+
+    const result = await manager.purchase();
+
+    expect(result.state).toBe('failed');
+    expect(syncAccess).not.toHaveBeenCalled();
+  });
 });
