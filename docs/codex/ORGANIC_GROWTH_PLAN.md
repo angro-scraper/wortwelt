@@ -45,12 +45,12 @@ zahteva dečjih prodavnica.
 
 ### Nedelje 3–6: korisne nemačke stranice
 
-- Objavljena su lokalno dva vodiča: `/deutsches-alphabet/` i
-  `/erste-deutsche-woerter/`. Svaki ima stvarne primere i aktivnost koju porodica
+- Lokalno su pripremljena četiri vodiča: `/deutsches-alphabet/`,
+  `/erste-deutsche-woerter/`, `/buchstaben-schreiben/` i
+  `/deutsche-geschichten/`. Svaki ima stvarne primere i aktivnost koju porodica
   može raditi i bez aplikacije.
-- Preostala su još dva planirana vodiča: vežbanje pisanja slova i učenje uz
-  priče. Svaki tekst treba da ima stvaran primer i aktivnost van aplikacije.
-- Povezati vodiče međusobno, sa landing stranicom i besplatnim učenjem.
+- Svi vodiči su povezani međusobno, sa landing stranicom i javnim app/store
+  ulazima; samo javne statičke stranice su u sitemap-u.
 - Zatražiti indeksiranje kroz Search Console nakon što vlasnik potvrdi domen.
 - Objaviti po jedan edukativni isečak nedeljno na zvaničnom porodičnom kanalu;
   roditeljima, ne deci, bez obećanja o rezultatima učenja.

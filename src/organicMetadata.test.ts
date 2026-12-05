@@ -70,4 +70,33 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(alphabet).toContain('href="/erste-deutsche-woerter/"');
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/erste-deutsche-woerter/</loc>');
   });
+
+  it('nudi roditeljski vodič za vežbanje pisanja slova i povezuje sadržaj', () => {
+    const guide = readFileSync('static/buchstaben-schreiben/index.html', 'utf8');
+    const alphabet = readFileSync('static/deutsches-alphabet/index.html', 'utf8');
+    const words = readFileSync('static/erste-deutsche-woerter/index.html', 'utf8');
+    const sitemap = readFileSync('static/sitemap.xml', 'utf8');
+    expect(guide).toContain('<html lang="de">');
+    expect(guide).toContain('<h1>Buchstaben schreiben üben: spielerisch und ohne Druck</h1>');
+    expect(guide).toContain('in die Luft');
+    expect(guide).toContain('name="robots" content="index,follow"');
+    expect(alphabet).toContain('href="/buchstaben-schreiben/"');
+    expect(words).toContain('href="/buchstaben-schreiben/"');
+    expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/buchstaben-schreiben/</loc>');
+  });
+
+  it('nudi vodič za zajedničko čitanje nemačkih priča i povezuje vodiče', () => {
+    const guide = readFileSync('static/deutsche-geschichten/index.html', 'utf8');
+    const writing = readFileSync('static/buchstaben-schreiben/index.html', 'utf8');
+    const words = readFileSync('static/erste-deutsche-woerter/index.html', 'utf8');
+    const sitemap = readFileSync('static/sitemap.xml', 'utf8');
+    expect(guide).toContain('<html lang="de">');
+    expect(guide).toContain('<h1>Deutsche Geschichten gemeinsam lesen</h1>');
+    expect(guide).toContain('offene Fragen');
+    expect(guide).toContain('ohne Prüfungsgefühl');
+    expect(guide).toContain('name="robots" content="index,follow"');
+    expect(writing).toContain('href="/deutsche-geschichten/"');
+    expect(words).toContain('href="/deutsche-geschichten/"');
+    expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsche-geschichten/</loc>');
+  });
 });

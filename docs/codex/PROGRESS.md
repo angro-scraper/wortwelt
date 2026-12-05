@@ -1,5 +1,18 @@
 # WortWelt release readiness
 
+## 2026-12-05 — četiri nemačka roditeljska vodiča
+
+- Dodati su `/deutsches-alphabet/`, `/erste-deutsche-woerter/`,
+  `/buchstaben-schreiben/` i `/deutsche-geschichten/`; vodiči su međusobno
+  povezani, daju aktivnosti van aplikacije i linkuju ka privacy/support i Play.
+- Sitemap sadrži početnu, landing i četiri vodiča; privatne React rute nisu
+  uvrštene.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism src/organicMetadata.test.ts`
+  — 9/9 prošlo.
+- `npm run build` — prošao; PWA precache sadrži 19 statičkih unosa;
+  `git diff --check` — prošao.
+- Render nije deploy-ovan, pa indeksacija i saobraćaj još nisu potvrđeni.
+
 ## 2026-12-05 — vodiči za organsku pretragu
 
 - Dodati su nemački roditeljski vodiči `/deutsches-alphabet/` i
