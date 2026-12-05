@@ -18,7 +18,8 @@ export default defineConfig({
       'src/components/TracePad.test.ts',
       'src/codemagic.wortwelt.test.ts',
       'src/androidReleaseSigning.test.ts',
-      'src/storeMetadata.test.ts'
+      'src/storeMetadata.test.ts',
+      'scripts/native-build-env.test.mjs'
     ]
   }
 });

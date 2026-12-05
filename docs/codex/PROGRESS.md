@@ -1,5 +1,16 @@
 # WortWelt release readiness
 
+## 2026-12-05 — zaštita native paketa pretplate
+
+- Reprodukcija: lokalni Android AAB od 25. oktobra i kopirani web paket nisu sadržali `de.wortwelt.app.premium.monthly`; običan `npm run cap:sync` ranije nije uključivao `VITE_COMMERCE_ENABLED`.
+- Dodat je regresioni test koji je prvo pao jer zaštitni native build nije postojao. `cap:sync` sada uvek postavlja native commerce prekidač i prekida sinhronizaciju ako izlazni JavaScript ne sadrži ID pretplate. Obični web `npm run build` ostaje bez kupovine.
+- `npm test -- --reporter=dot scripts/native-build-env.test.mjs` — 3/3 prošlo.
+- `npm run cap:sync` — prošlo; novi Android web asset `index-aGlrglr3.js` sadrži ID pretplate; Capacitor je prijavio Android/iOS purchase plugin.
+- `npm test -- --reporter=dot` — paralelni Vitest radnici su istekli pri startu (12 timeout grešaka); to nije prolaz.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` — 12 fajlova, 70/70 testova prošlo.
+- `android/gradlew.bat bundleRelease` — nije prošao: Gradle wrapper nema dozvolu za `.zip.lck` u korisničkom cache-u van dozvoljenog radnog foldera. Novi AAB, store transakcije i javno izdanje nisu potvrđeni.
+- Cilj organskog rasta je 10.000 korisnika i 500 aktivnih pretplata. Polazne vrednosti iz prodavnica još nisu proverene; nijedna promotivna objava ili plaćeni oglas nisu pokrenuti ovim korakom.
+
 ## 2026-10-25 — priprema javnog izdanja
 
 - App Store Connect prikazuje iOS 1.1 kao `Ready for Distribution`, pa je sledeća verzija podignuta na 1.2 (build 7). Codemagic izvorni workflow ostaje upload-only; javna prijava se obavlja kroz App Store Connect nakon uspešnog builda.
