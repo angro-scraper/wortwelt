@@ -1,5 +1,17 @@
 # WortWelt release readiness
 
+## 2026-12-05 — iOS jezik usklađen sa nemačkim proizvodom
+
+- Javni App Store listing je prikazivao `English`, dok je sadržaj i lokalni
+  listing namenjen nemačkom tržištu. iOS plist `CFBundleDevelopmentRegion` i
+  Xcode `developmentRegion` promenjeni su iz `en` u `de`; Xcode `knownRegions`
+  sada uključuje `de` umesto `en`.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism src/codemagic.wortwelt.test.ts`
+  — 4/4 prošlo; `npm run typecheck` — prošao; `git diff --check` — prošao.
+- Xcode/Codemagic build nije pokrenut ovom lokalnom izmenom; javni jezik App Store
+  Connect listinga neće biti potvrđen dok se ne podigne novi iOS build i proveri
+  javna stranica.
+
 ## 2026-12-05 — regresija za neuspešan Premium restore/kupovinu
 
 - Dodati su testovi koji potvrđuju da neuspešan restore i billing greška ne

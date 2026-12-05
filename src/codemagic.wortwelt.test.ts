@@ -36,4 +36,11 @@ describe('WortWelt Codemagic iOS izdanje', () => {
     expect(config).toContain('submit_to_app_store: false');
     expect(config).not.toContain('cancel_previous_builds: true');
   });
+
+  it('deklarise nemački kao stvarni razvojni jezik native iOS aplikacije', () => {
+    const infoPlist = readFileSync('ios/App/App/Info.plist', 'utf8');
+    const project = readFileSync('ios/App/App.xcodeproj/project.pbxproj', 'utf8');
+    expect(infoPlist).toMatch(/<key>CFBundleDevelopmentRegion<\/key>\s*<string>de<\/string>/);
+    expect(project).toContain('developmentRegion = de;');
+  });
 });
