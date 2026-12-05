@@ -44,4 +44,30 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(landing).toContain('name="robots" content="index,follow"');
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsch-lernen/</loc>');
   });
+
+  it('nudi koristan vodič za nemačku abecedu sa canonical linkom i aktivnošću', () => {
+    const guide = readFileSync('static/deutsches-alphabet/index.html', 'utf8');
+    const sitemap = readFileSync('static/sitemap.xml', 'utf8');
+    expect(guide).toContain('<html lang="de">');
+    expect(guide).toContain('<h1>Das deutsche Alphabet für Kinder</h1>');
+    expect(guide).toContain('Ä, Ö, Ü und ß');
+    expect(guide).toContain('Probiert diese 5-Minuten-Übung');
+    expect(guide).toContain('rel="canonical"');
+    expect(guide).toContain('href="/deutsch-lernen/"');
+    expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsches-alphabet/</loc>');
+  });
+
+  it('nudi praktičan vodič za prve nemačke reči bez obećanja o ishodu učenja', () => {
+    const guide = readFileSync('static/erste-deutsche-woerter/index.html', 'utf8');
+    const alphabet = readFileSync('static/deutsches-alphabet/index.html', 'utf8');
+    const sitemap = readFileSync('static/sitemap.xml', 'utf8');
+    expect(guide).toContain('<html lang="de">');
+    expect(guide).toContain('<h1>Die ersten deutschen Wörter spielerisch lernen</h1>');
+    expect(guide).toContain('Hallo');
+    expect(guide).toContain('Wasser');
+    expect(guide).toContain('name="robots" content="index,follow"');
+    expect(guide).toContain('href="/deutsch-lernen/"');
+    expect(alphabet).toContain('href="/erste-deutsche-woerter/"');
+    expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/erste-deutsche-woerter/</loc>');
+  });
 });

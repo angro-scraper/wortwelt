@@ -1,5 +1,18 @@
 # WortWelt release readiness
 
+## 2026-12-05 — vodiči za organsku pretragu
+
+- Dodati su nemački roditeljski vodiči `/deutsches-alphabet/` i
+  `/erste-deutsche-woerter/`, sa konkretnim kućnim aktivnostima, internim
+  povezivanjem, canonical URL-ovima i Google Play CTA.
+- Sitemap sada navodi oba statička vodiča; nijedna lična/profilna app ruta nije
+  izložena za indeksiranje.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism src/organicMetadata.test.ts`
+  — 7/7 prošlo.
+- `npm run build` — prošao; PWA precache sada uključuje statičke vodiče;
+  `git diff --check` — prošao.
+- Nije bilo Render deploy-a; javna indeksacija i saobraćaj još nisu izmereni.
+
 ## 2026-12-05 — organska landing stranica
 
 - Dodati su nemački SEO metapodaci, structured data za aplikaciju, `robots.txt`, sitemap i samostalna roditeljska stranica `/deutsch-lernen/` sa direktnim Google Play linkom.
