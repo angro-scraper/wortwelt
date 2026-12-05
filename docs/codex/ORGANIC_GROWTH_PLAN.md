@@ -5,6 +5,24 @@
 Raditi ka 10.000 korisnika i 500 aktivnih pretplata. To je cilj, ne prognoza
 niti trenutno stanje. Prvi zadatak je uspostavljanje pouzdane početne metrike.
 
+## Kako ćemo meriti cilj
+
+- „Korisnik” u aplikaciji bez naloga i bez praćenja nije moguće tačno
+  deduplikovati preko Apple-a i Google-a. Primarni javni pokazatelj dosega biće
+  zbir first-time downloads / novih korisnika koje svaka prodavnica prijavi;
+  taj zbir je proxy, ne broj jedinstvenih ljudi. Aktivne uređaje za prethodnih
+  30 dana izveštavati posebno po prodavnici i ne sabirati ih kao tačne osobe.
+- Cilj 500 pretplata znači 500 trenutno aktivnih plaćenih mesečnih članstava,
+  zbirno po prodavnicama na isti datum. Sedmodnevne probe prikazivati zasebno,
+  ne kao plaćene pretplate.
+- Odnos 500/10.000 = 5% je aritmetički odnos ciljeva, ne prognoza konverzije.
+- Organski funnel pratiti kroz agregate: pretraživačke impresije/klikove,
+  posete listing stranici, first-time downloads, aktivne uređaje i plaćene
+  pretplate. Bez in-app analitike, identifikatora dece, mikrofona ili UTM
+  parametara koji bi nepotrebno povezivali ponašanje.
+- Svaki mesečni snapshot mora imati datum, period i naziv izvorne metrike.
+  Ako vlasnički dashboard-i nisu dostupni, upisati `nepoznato`, ne procenjivati.
+
 ## Poznato i nepoznato
 
 - Google Play javni listing je vidljiv; javna stranica u ovom pregledu prikazuje
@@ -54,6 +72,10 @@ zahteva dečjih prodavnica.
 - Zatražiti indeksiranje kroz Search Console nakon što vlasnik potvrdi domen.
 - Objaviti po jedan edukativni isečak nedeljno na zvaničnom porodičnom kanalu;
   roditeljima, ne deci, bez obećanja o rezultatima učenja.
+- Četiri gotova nacrta na nemačkom nalaze se u
+  `docs/codex/ORGANIC_CONTENT_CALENDAR.md`; vlasnik može da ih objavi na
+  zvaničnom roditeljskom kanalu i da doda odgovarajući link ka besplatnom
+  vodiču. Nacrti nisu objavljeni.
 
 ### Nedelje 7–12: iteracija
 
@@ -69,6 +91,8 @@ zahteva dečjih prodavnica.
 ## Granice i zavisnosti
 
 - Nijedna objava ili izmena store listinga nije poslata u ovom planu.
+- Render deploy ni javna dostupnost SEO stranica nisu potvrđeni; `render.yaml`
+  opisuje Static Site build, ali ne beleži dashboard branch/deploy status.
 - Za Search Console, App Store Connect ili Play Console promene potrebni su
   odobren nalog/domen i potvrda vlasnika ako se radi o spoljašnjoj objavi.
 - Cilj 10.000/500 ostaje aktivan dok ga stvarni agregatni podaci ne potvrde.

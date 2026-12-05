@@ -107,3 +107,10 @@
 - `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` — 13 fajlova, 84/84 prošlo; `npm run typecheck` — prošao; `npm run build` — prošao; `git diff --check` — prošao.
 - `npm run cap:sync` — prošao, ugrađeni native bundle sadrži provereni ID pretplate i plugin `cordova-plugin-purchase@13.18.0` je pronađen za Android/iOS. Windows nema CocoaPods ni `xcodebuild`, zato nije napravljen IPA; Android emulator nije dostupan (`adb devices -l` nije mogao pokrenuti ADB daemon), zato nema instalacionog/runtime testa.
 - Promena ostaje lokalna; nije urađena Store transakcija niti upload/release. Receipt validation nije uveden — potrebna je procena backend-a/servisa i sandbox reprodukcija pre tvrdnje da je billing ispravan.
+
+## 2026-12-06 — organski KPI i roditeljski sadržaj
+
+- Organski cilj je operacionalizovan bez in-app praćenja dece: 10.000 first-time downloads je samo proxy dosega (ne jedinstveni ljudi); 30-dnevno aktivne uređaje pratiti posebno; 500 znači aktivne plaćene pretplate, a probne korisnike brojati odvojeno. Odnos 500/10.000 je 5% aritmetike cilja, ne prognoza konverzije.
+- Pripremljena su četiri nemačka objavna nacrta za roditelje (alfabet, prve reči, pisanje slova, zajedničko čitanje), sa vezama ka odgovarajućim besplatnim vodičima. Nacrti nisu objavljeni; nema spoljnog posta.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism src/organicMetadata.test.ts` — 1 fajl, 9/9 testova prošlo. `git diff --check` — prolazi.
+- `render.yaml` opisuje Static Site build `npm ci && npm run build` i `dist` publish folder, ali ne beleži dashboard branch/deploy status. Javni Render URL nije bio dostupan kroz web proveru; javna objava vodiča nije potvrđena i nije izvršen deploy.
