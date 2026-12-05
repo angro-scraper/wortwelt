@@ -1,5 +1,14 @@
 # WortWelt release readiness
 
+## 2026-12-05 — organska landing stranica
+
+- Dodati su nemački SEO metapodaci, structured data za aplikaciju, `robots.txt`, sitemap i samostalna roditeljska stranica `/deutsch-lernen/` sa direktnim Google Play linkom.
+- Javni Google Play listing je proverljiv i prikazuje WortWelt; Apple listing u ovom koraku nije nezavisno potvrđen i zato nije dodat CTA.
+- Test-first: SEO testovi su prvo padali na nedostajućem canonical/OG, sitemap i landing sadržaju, pa su dodati odgovarajući resursi.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism src/organicMetadata.test.ts` — 5/5 prošlo.
+- `npm run build` — prošao; `git diff --check` — prošao.
+- Promena je lokalna; Render deploy i Apple transakcija nisu urađeni. Nema potvrđene početne metrike korisnika ili aktivnih pretplata.
+
 ## 2026-12-05 — zaštita native paketa pretplate
 
 - Reprodukcija: lokalni Android AAB od 25. oktobra i kopirani web paket nisu sadržali `de.wortwelt.app.premium.monthly`; običan `npm run cap:sync` ranije nije uključivao `VITE_COMMERCE_ENABLED`.

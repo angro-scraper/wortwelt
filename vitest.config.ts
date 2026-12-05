@@ -19,6 +19,7 @@ export default defineConfig({
       'src/codemagic.wortwelt.test.ts',
       'src/androidReleaseSigning.test.ts',
       'src/storeMetadata.test.ts',
+      'src/organicMetadata.test.ts',
       'scripts/native-build-env.test.mjs'
     ]
   }

@@ -1,0 +1,47 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+describe('WortWelt organische Suchmetapodaci', () => {
+  const html = readFileSync('index.html', 'utf8');
+
+  it('koristi nemački jezik i opis namenjen nemačkim roditeljima', () => {
+    expect(html).toMatch(/<html lang="de">/);
+    const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? '';
+    expect(description.length).toBeGreaterThan(100);
+    expect(description).toMatch(/Buchstaben/i);
+    expect(description).toMatch(/Geschichten/i);
+    expect(description).not.toMatch(/[čćšžđ]/i);
+  });
+
+  it('postavlja canonical i Open Graph podatke za deljenje', () => {
+    expect(html).toContain('<link rel="canonical" href="https://wortwelt.onrender.com/" />');
+    expect(html).toContain('property="og:title"');
+    expect(html).toContain('property="og:description"');
+  });
+
+  it('objavljuje robots.txt i sitemap za javni PWA domen', () => {
+    const robots = readFileSync('static/robots.txt', 'utf8');
+    const sitemap = readFileSync('static/sitemap.xml', 'utf8');
+    expect(robots).toContain('Sitemap: https://wortwelt.onrender.com/sitemap.xml');
+    expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/</loc>');
+  });
+
+  it('daje pretraživačima proverljive structured data za aplikaciju', () => {
+    expect(html).toContain('application/ld+json');
+    expect(html).toContain('"@type":"MobileApplication"');
+    expect(html).toContain('"operatingSystem":"Android, iOS, Web"');
+    expect(html).toContain('"offers":{"@type":"Offer","price":"3.99","priceCurrency":"EUR"}');
+  });
+
+  it('nudi zasebnu javnu roditeljsku stranicu i objavljuje je u sitemap-u', () => {
+    const landing = readFileSync('static/deutsch-lernen/index.html', 'utf8');
+    const sitemap = readFileSync('static/sitemap.xml', 'utf8');
+    expect(landing).toContain('<html lang="de">');
+    expect(landing).toContain('<h1>Deutsch spielerisch lernen mit WortWelt</h1>');
+    expect(landing).toContain('href="/"');
+    expect(landing).toContain('href="/privacy"');
+    expect(landing).toContain('href="https://play.google.com/store/apps/details?id=de.wortwelt.app"');
+    expect(landing).toContain('name="robots" content="index,follow"');
+    expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsch-lernen/</loc>');
+  });
+});

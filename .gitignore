@@ -23,6 +23,7 @@ RELEASE_NOTES_2.1.0.md
 !/scripts/capture-premium-review.cjs
 /src/App*
 /src/nativeShell.test.ts
+!/src/organicMetadata.test.ts
 /src/premiumTheme.test.ts
 /src/pwa-config.test.ts
 /src/store-safe-build.test.ts
