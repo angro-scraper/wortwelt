@@ -22,6 +22,11 @@ izvoz iz konzola vlasnika. Preuzimanja nisu isto što i aktivni korisnici.
   po 3,99 €, 7-dnevnu ponudu u opisu, cenu mesečno u Nemačkoj i bez prikupljenih
   podataka prema deklaraciji developera.
 - Apple listing prikazuje iOS/iPadOS 15+ i nema recenzija dovoljno za rezime.
+- Javni listing navodi jezik `English`, dok je sadržaj za Nemačku na nemačkom;
+  lokalni App Store materijali postoje u `de-DE` i `sr-Latn`, ali iOS
+  `CFBundleDevelopmentRegion` i Xcode `developmentRegion` trenutno su `en`.
+  Ovo je lokalizacijski nesklad koji treba ispraviti i validirati novim iOS
+  buildom; nije menjano u ovoj proveri.
 - Aktivan broj instalacija/korisnika, konverzija i pretplatnika nije moguće
   zaključiti iz javnog listinga.
 
