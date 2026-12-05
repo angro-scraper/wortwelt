@@ -3,6 +3,7 @@ import {
   WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID,
   createSubscriptionManager,
   purchaseOfferFromProduct,
+  waitForStoreOwnership,
   type SubscriptionGateway
 } from './subscriptions';
 
@@ -29,6 +30,26 @@ describe('WortWelt Premium pretplata', () => {
         ]
       })
     }, false)).toEqual({ available: true, owned: false, price: '3,99 €', trialDays: 7 });
+  });
+
+  it('čeka asinhrono osveženje vlasništva prodavnice nakon što se ekran kupovine zatvori', async () => {
+    let owned = false;
+    let onReceiptUpdated = () => {};
+    const unsubscribe = vi.fn();
+    const result = waitForStoreOwnership(
+      () => owned,
+      (listener) => {
+        onReceiptUpdated = listener;
+        return unsubscribe;
+      },
+      15_000
+    );
+
+    owned = true;
+    onReceiptUpdated();
+
+    await expect(result).resolves.toBe(true);
+    expect(unsubscribe).toHaveBeenCalledOnce();
   });
 
   it('ne otključava premium sadržaj za otkazanu ili nepotvrđenu kupovinu', async () => {

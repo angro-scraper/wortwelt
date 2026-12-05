@@ -90,3 +90,20 @@
 - App Store Connect currently redirects to a failed sign-in page, so the current review/submission status could not be verified in this session.
 - Verification: `npm test -- --reporter=dot` — 11 files, 67 tests passed; `npm run typecheck` — passed; `npm run build` — passed; `git diff --check` — passed.
 - Android packaging: `npm run cap:sync` completed; `android/gradlew.bat bundleRelease` — BUILD SUCCESSFUL; signed AAB produced at `android/app/build/outputs/bundle/release/app-release.aab` (13,068,842 bytes). Android Gradle Plugin emitted its existing compileSdk 36 compatibility warning.
+
+## 2026-12-06 — pretplate i organski cilj
+
+- Apple javni listing prikazuje IAP WortWelt Premium, 3,99 € mesečno u Nemačkoj i 7 dana probe; Google Play listing je javno dostupan i prikazuje 1+ preuzimanja. Javne stranice ne prikazuju aktivne korisnike ni broj aktivnih pretplata. Apple listing i dalje prikazuje jezik English, a Google Play opis sadrži zastarelu rečenicu o govornoj vežbi.
+- Izvorni WortWelt tok obuhvata učitavanje ponude/cene, kupovinu, pending/otkazano/neuspešno stanja i restore. `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` — 13 fajlova, 82/82 testa prošlo; `npm run typecheck` — prošao.
+- `adb devices -l` — nije mogao da pokrene ADB daemon; nema dostupnog emulatora za tok kupovine. Postojeći lokalni IPA/AAB su od 25. oktobra i nisu dokaz verzije trenutnog koda. Nijedna stvarna Google Play ili Apple sandbox transakcija nije potvrđena.
+- Kod native gateway-a nema receipt validator, odmah završava `approved` transakciju i odmah proverava `store.owned()` posle osvežavanja. Dokumentacija biblioteke navodi da bez receipt validacije `owned()` može ostati false u zavisnosti od platforme. Ovo je rizik, ne potvrđen uzrok; pre ispravke treba reprodukovati na Play license tester-u i TestFlight sandbox-u.
+- Cilj je aktivan: 10.000 korisnika i 500 aktivnih pretplata; to je aspiracioni cilj, ne trenutni rezultat. Sledeće merenje treba uzeti agregatno iz Play Console i App Store Connect-a, odvojeno po platformi i periodu, bez analitike dece u aplikaciji.
+
+## 2026-12-06 — pouzdaniji povratak iz store kupovine
+
+- Reprodukcija/test-first: novi test za kasno `receiptUpdated` obaveštenje prvo je pao jer helper za čekanje vlasništva nije postojao. Novi UI test je takođe pao na neuhvaćenom odbijanju kupovine, a dugmad su ostala na „Bitte warten…”.
+- Native gateway sada nakon kupovine/restore čeka promenu store računa do 15 sekundi, pa vraća potvrđeno vlasništvo ili jasno pending/nepronađeno stanje; listener se uklanja po završetku. Premium UI hvata greške kupovine i restore-a i uvek oslobađa dugmad.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism src/services/subscriptions.test.ts src/subscriptionDisclosure.test.tsx` — 13/13 prošlo.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` — 13 fajlova, 84/84 prošlo; `npm run typecheck` — prošao; `npm run build` — prošao; `git diff --check` — prošao.
+- `npm run cap:sync` — prošao, ugrađeni native bundle sadrži provereni ID pretplate i plugin `cordova-plugin-purchase@13.18.0` je pronađen za Android/iOS. Windows nema CocoaPods ni `xcodebuild`, zato nije napravljen IPA; Android emulator nije dostupan (`adb devices -l` nije mogao pokrenuti ADB daemon), zato nema instalacionog/runtime testa.
+- Promena ostaje lokalna; nije urađena Store transakcija niti upload/release. Receipt validation nije uveden — potrebna je procena backend-a/servisa i sandbox reprodukcija pre tvrdnje da je billing ispravan.

@@ -2,14 +2,14 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WortWeltApp } from './WortWeltApp';
 
-const mocks = vi.hoisted(() => ({ initialize: vi.fn(), native: false }));
+const mocks = vi.hoisted(() => ({ initialize: vi.fn(), purchase: vi.fn(), restore: vi.fn(), native: false }));
 vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => mocks.native } }));
 vi.mock('./services/subscriptions', async (original) => ({
   ...await original<typeof import('./services/subscriptions')>(),
   createDefaultSubscriptionGateway: () => ({
     initialize: mocks.initialize,
-    purchase: vi.fn(),
-    restore: vi.fn()
+    purchase: mocks.purchase,
+    restore: mocks.restore
   })
 }));
 
@@ -25,6 +25,9 @@ describe('WortWelt obavezne informacije pre pretplate', () => {
     localStorage.clear();
     window.history.replaceState({}, '', '/');
     mocks.native = false;
+    mocks.initialize.mockReset();
+    mocks.purchase.mockReset();
+    mocks.restore.mockReset();
     vi.stubEnv('VITE_COMMERCE_ENABLED', 'true');
   });
   afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
@@ -73,5 +76,24 @@ describe('WortWelt obavezne informacije pre pretplate', () => {
     const card = within(openParents());
     expect(await card.findByText('3,99 € pro Monat.')).toBeVisible();
     expect(card.queryByText(/Tage kostenlos/)).not.toBeInTheDocument();
+  });
+
+  it('prikazuje grešku kupovine i ponovo omogućava dugmad ako store poziv odbije zahtev', async () => {
+    mocks.native = true;
+    mocks.initialize.mockResolvedValue({ available: true, owned: false, price: '3,99 €' });
+    mocks.purchase.mockRejectedValue(new Error('Billing unavailable'));
+    mocks.restore.mockRejectedValue(new Error('Billing unavailable'));
+    render(<WortWeltApp />);
+    const card = within(openParents());
+    const buyButton = await card.findByRole('button', { name: 'Premium starten' });
+
+    fireEvent.click(buyButton);
+    expect(await card.findByText('Kauf konnte nicht abgeschlossen werden. Bitte prüfe die Verbindung und versuche es erneut.')).toBeVisible();
+    expect(buyButton).toBeEnabled();
+
+    fireEvent.click(card.getByRole('button', { name: 'Kauf wiederherstellen' }));
+    expect(await card.findByText('Kauf konnte nicht wiederhergestellt werden. Bitte prüfe die Verbindung und versuche es erneut.')).toBeVisible();
+    expect(buyButton).toBeEnabled();
+    expect(card.getByRole('button', { name: 'Kauf wiederherstellen' })).toBeEnabled();
   });
 });

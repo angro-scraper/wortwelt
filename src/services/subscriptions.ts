@@ -49,6 +49,32 @@ export function purchaseOfferFromProduct(product: StoreProductLike | undefined, 
   return { available: true, owned, price, ...(trialDaysFromBillingPeriod(trial?.billingPeriod) ? { trialDays: trialDaysFromBillingPeriod(trial?.billingPeriod) } : {}) };
 }
 
+export function waitForStoreOwnership(
+  isOwned: () => boolean,
+  subscribe: (onReceiptUpdated: () => void) => () => void,
+  timeoutMs = 15_000
+): Promise<boolean> {
+  if (isOwned()) return Promise.resolve(true);
+
+  return new Promise((resolve) => {
+    let settled = false;
+    let unsubscribe = () => {};
+    const timer = setTimeout(() => finish(isOwned()), timeoutMs);
+    const finish = (owned: boolean) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      unsubscribe();
+      resolve(owned);
+    };
+
+    unsubscribe = subscribe(() => {
+      if (isOwned()) finish(true);
+    });
+    if (settled) unsubscribe();
+  });
+}
+
 export function createSubscriptionManager(gateway: SubscriptionGateway, setAccess: (active: boolean) => void) {
   return {
     initialize: async () => {
@@ -85,6 +111,11 @@ function nativeGateway(): SubscriptionGateway {
   let initialized = false;
   const product = () => store.get(WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID, platform);
   const owns = () => store.owned({ id: WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID, platform });
+  const waitForOwnership = () => waitForStoreOwnership(owns, (onReceiptUpdated) => {
+    const listener = () => onReceiptUpdated();
+    store.when().receiptUpdated(listener);
+    return () => store.off(listener);
+  });
 
   const refresh = async () => {
     const previous = store.minTimeBetweenUpdates;
@@ -114,14 +145,17 @@ function nativeGateway(): SubscriptionGateway {
       const error = await store.order(offer);
       if (error) return { state: error.code === CdvPurchase.ErrorCode.PAYMENT_CANCELLED ? 'cancelled' : 'failed', message: error.message };
       await refresh();
-      return owns() ? { state: 'verified' } : { state: 'pending', message: 'Kupovina čeka potvrdu prodavnice.' };
+      return await waitForOwnership()
+        ? { state: 'verified' }
+        : { state: 'pending', message: 'Kupovina čeka potvrdu prodavnice. Proveri ponovo za trenutak ili izaberi „Kauf wiederherstellen”.' };
     },
     restore: async () => {
       await initialize();
       const error = await store.restorePurchases();
       if (error) return { owned: false, message: error.message };
       await refresh();
-      return { owned: owns(), message: owns() ? undefined : 'Aktivna pretplata nije pronađena.' };
+      const owned = await waitForOwnership();
+      return { owned, message: owned ? undefined : 'Aktivna pretplata nije pronađena.' };
     }
   };
 }

@@ -23,10 +23,10 @@ izvoz iz konzola vlasnika. Preuzimanja nisu isto što i aktivni korisnici.
   podataka prema deklaraciji developera.
 - Apple listing prikazuje iOS/iPadOS 15+ i nema recenzija dovoljno za rezime.
 - Javni listing navodi jezik `English`, dok je sadržaj za Nemačku na nemačkom;
-  lokalni App Store materijali postoje u `de-DE` i `sr-Latn`, ali iOS
-  `CFBundleDevelopmentRegion` i Xcode `developmentRegion` trenutno su `en`.
-  Ovo je lokalizacijski nesklad koji treba ispraviti i validirati novim iOS
-  buildom; nije menjano u ovoj proveri.
+  iOS `CFBundleDevelopmentRegion` i Xcode `developmentRegion` lokalno su
+  postavljeni na `de`, ali App Store Connect još javno prikazuje `English`.
+  Metadata listinga treba ispraviti u App Store Connect-u i proveriti posle
+  Apple obrade; promena bundle jezika sama po sebi nije promenila listing.
 - Aktivan broj instalacija/korisnika, konverzija i pretplatnika nije moguće
   zaključiti iz javnog listinga.
 
@@ -51,3 +51,31 @@ proverom. Ne tvrdimo da je tekst ispravljen dok se listing javno ne osveži.
 
 - Google Play javni listing, proveren 2026-12-05.
 - Apple App Store javni listing, proveren 2026-12-05.
+
+## Provera pretplata — 6. decembar 2026.
+
+- Apple listing javno prikazuje WortWelt Premium kao In-App Purchase, cenu
+  3,99 € u Nemačkoj i 7-dnevnu probu u opisu. Google Play listing je javno
+  dostupan. To potvrđuje vidljivost listinga/proizvoda, ne uspešnu transakciju.
+- WortWelt kod koristi isti proizvod `de.wortwelt.app.premium.monthly`, učitava
+  cenu i probni period iz prodavnice i implementira kupovinu, pending/otkazano/
+  neuspešno stanja i restore. `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism` prošao je: 13 fajlova, 82 testa; `npm run typecheck`
+  prošao je.
+- Nije potvrđena stvarna sandbox/production transakcija ni na Google Play-u ni
+  na Apple-u. Android emulator nije dostupan: `adb devices -l` prijavio je da
+  ADB daemon ne može da se pokrene. IPA/AAB lokalni buildovi su od 25. oktobra,
+  pa nisu dokaz trenutnog koda.
+- Rizik za proveru/fix: lokalni native gateway odmah poziva
+  `transaction.finish()` u `approved` handleru, nema konfigurisan receipt
+  validator i posle `store.update()` odmah proverava `store.owned()`. Uputstvo
+  plugin-a upozorava da bez validacije `owned()` može ostati `false` zavisno od
+  platforme. To može objasniti pending/restore problem, ali se ne može
+  proglasiti uzrokom bez store sandbox testa. Izvor:
+  https://github.com/j3k0/cordova-plugin-purchase/blob/master/api/classes/CdvPurchase.Store.md
+- Da bi se status potvrdio: Play license tester + uređaj/emulator sa Play
+  Store-om za kupi/proba/otkaži/restore; TestFlight sandbox Apple nalog + iPhone
+  ili iPad za isti tok. Ne koristiti pravu naplatu za test.
+- Organski cilj ostaje 10.000 korisnika i 500 aktivnih pretplata. Trenutna
+  javna metrika je samo `1+ Downloads` na Google Play-u; broj korisnika i
+  aktivnih pretplata je nepoznat i zahteva agregatni izvoz iz konzola.

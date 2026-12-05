@@ -162,15 +162,25 @@ function ParentScreen({ progress, update, onBack, onPremiumChange }: { progress:
   }, [commerceEnabled, subscription]);
   const buyPremium = async () => {
     setPurchaseBusy(true);
-    const result = await subscription.purchase();
-    setPurchaseMessage(result.state === 'verified' ? 'WortWelt Premium ist aktiv.' : result.message ?? 'Die Kaufanfrage wurde nicht abgeschlossen.');
-    setPurchaseBusy(false);
+    try {
+      const result = await subscription.purchase();
+      setPurchaseMessage(result.state === 'verified' ? 'WortWelt Premium ist aktiv.' : result.message ?? 'Die Kaufanfrage wurde nicht abgeschlossen.');
+    } catch {
+      setPurchaseMessage('Kauf konnte nicht abgeschlossen werden. Bitte prüfe die Verbindung und versuche es erneut.');
+    } finally {
+      setPurchaseBusy(false);
+    }
   };
   const restorePremium = async () => {
     setPurchaseBusy(true);
-    const result = await subscription.restore();
-    setPurchaseMessage(result.owned ? 'Deine aktive Premium-Mitgliedschaft wurde wiederhergestellt.' : result.message ?? 'Keine aktive Premium-Mitgliedschaft gefunden.');
-    setPurchaseBusy(false);
+    try {
+      const result = await subscription.restore();
+      setPurchaseMessage(result.owned ? 'Deine aktive Premium-Mitgliedschaft wurde wiederhergestellt.' : result.message ?? 'Keine aktive Premium-Mitgliedschaft gefunden.');
+    } catch {
+      setPurchaseMessage('Kauf konnte nicht wiederhergestellt werden. Bitte prüfe die Verbindung und versuche es erneut.');
+    } finally {
+      setPurchaseBusy(false);
+    }
   };
   return <div className="wortwelt-app">
     <Header title="Für Eltern" stars={progress.stars} onBack={onBack} />
