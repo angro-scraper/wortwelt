@@ -157,6 +157,24 @@ describe('WortWelt početni tok', () => {
     expect(screen.getByText(/Apple App Store oder Google Play/i)).toBeVisible();
   });
 
+  it('čuva preporuku aplikacije u roditeljskom delu i koristi sistemsko deljenje', async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'share', { configurable: true, value: share });
+    render(<WortWeltApp />);
+
+    expect(screen.queryByRole('button', { name: /WortWelt mit einer Familie teilen/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Für Eltern/i }));
+    fireEvent.change(screen.getByLabelText('4 + 3 ='), { target: { value: '7' } });
+    fireEvent.click(screen.getByRole('button', { name: /Elternbereich öffnen/i }));
+    const recommend = screen.getByRole('button', { name: /WortWelt mit einer Familie teilen/i });
+    expect(recommend).toBeVisible();
+    fireEvent.click(recommend);
+
+    await screen.findByText('Danke! WortWelt wurde geteilt.');
+    expect(share).toHaveBeenCalledWith(expect.objectContaining({ url: 'https://wortwelt.onrender.com/deutsch-lernen/' }));
+    delete (navigator as Navigator & { share?: unknown }).share;
+  });
+
   it('ima zasebnu, preglednu biblioteku nemačkih bajki', () => {
     render(<WortWeltApp />);
     fireEvent.click(screen.getByRole('button', { name: /Lesen & Geschichten/i }));

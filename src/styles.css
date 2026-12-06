@@ -963,6 +963,10 @@ body {
 .premium-benefit-chips span { display: inline-flex; align-items: center; min-height: 27px; padding: 4px 8px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(255,255,255,.14); color: white; font-size: .62rem; font-weight: 850; }
 .premium-parent-card p { margin: 0; }
 .premium-parent-card small { color: #69738c; font-weight: 800; }
+.parent-share-card { display: grid; gap: 12px; background: linear-gradient(135deg, #f3f0ff, #effcff); border: 1px solid #e1e4ff; }
+.parent-share-card h2, .parent-share-card p { margin: 0; }
+.parent-share-card p { color: #5b6680; line-height: 1.5; }
+.parent-share-card .secondary { justify-self: start; }
 .premium-legal-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .premium-legal-links a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 12px; border-radius: 12px; color: #3342a1; background: #eef0ff; font-weight: 800; text-decoration: underline; overflow-wrap: anywhere; }
 .premium-legal-links a:focus-visible { outline: 3px solid #3342a1; outline-offset: 3px; }

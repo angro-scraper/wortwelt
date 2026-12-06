@@ -1462,3 +1462,13 @@
 - Provere posle ovih dokumentacionih dopuna: `npm test -- --reporter=dot
   --maxWorkers=1 --no-file-parallelism` prolazi (13 fajlova / 96 testova);
   `npm run build` prolazi (TypeScript + Vite/PWA); `git diff --check` prolazi.
+- Roditeljski organski rast: dodat je `shareWortWelt` servis sa iOS/Android
+  sistemskim deljenjem i clipboard rezervom za javni nemački vodič. Poziv je
+  dostupan samo iza roditeljske matematičke kapije; nema poziva za kontakte,
+  identifikatore, analitiku ili dečji UI. Regresioni testovi pokrivaju native
+  share, fallback kopiranje, korisničko otkazivanje i nedostupan clipboard, a
+  UI test potvrđuje roditeljsko ograničenje i prikaz uspeha.
+- Provere za ovu izmenu: `npm test -- --run src/services/parentShare.test.ts
+  src/WortWeltApp.test.tsx` prolazi (2 fajla / 33 testa); puna komanda
+  `npm test -- --run` prolazi (14 fajlova / 102 testa); `npm run build`
+  prolazi (TypeScript + Vite/PWA). Izmena je lokalna i nije objavljena.

@@ -14,6 +14,7 @@ import {
   type ReadingStory
 } from './domain/wortweltMvp';
 import { playGermanAudio } from './services/wortweltAudio';
+import { shareWortWelt } from './services/parentShare';
 import {
   createDefaultSubscriptionGateway,
   createSubscriptionManager,
@@ -143,6 +144,7 @@ function ParentScreen({ progress, update, onBack, onPremiumChange }: { progress:
   const [offer, setOffer] = useState<PurchaseOffer>({ available: false, owned: progress.premiumAccess });
   const [purchaseBusy, setPurchaseBusy] = useState(false);
   const [purchaseMessage, setPurchaseMessage] = useState('');
+  const [shareMessage, setShareMessage] = useState('');
   const priceDisclosure = commerceEnabled
     ? offer.available && offer.price
       ? `${offer.trialDays ? `${offer.trialDays} Tage kostenlos, danach ` : ''}${offer.price} pro Monat.`
@@ -182,6 +184,10 @@ function ParentScreen({ progress, update, onBack, onPremiumChange }: { progress:
       setPurchaseBusy(false);
     }
   };
+  const shareApp = async () => {
+    const result = await shareWortWelt();
+    setShareMessage(result === 'shared' ? 'Danke! WortWelt wurde geteilt.' : result === 'copied' ? 'Der Link zum Lernratgeber wurde kopiert.' : result === 'unavailable' ? 'Teilen ist auf diesem Gerät gerade nicht verfügbar.' : '');
+  };
   return <div className="wortwelt-app">
     <Header title="Für Eltern" stars={progress.stars} onBack={onBack} />
     <main className="parent-settings">
@@ -210,6 +216,11 @@ function ParentScreen({ progress, update, onBack, onPremiumChange }: { progress:
           <button className="secondary" disabled={purchaseBusy} onClick={() => void restorePremium()}>Kauf wiederherstellen</button>
         </> : <small>Die Kaufoption erscheint ausschließlich in der installierten iOS- oder Android-App.</small>}
         {purchaseMessage && <p className="purchase-message" role="status">{purchaseMessage}</p>}
+      </section>
+      <section className="wortwelt-panel parent-share-card">
+        <div><h2>WortWelt weiterempfehlen</h2><p>Teile unseren kostenlosen Ratgeber zum spielerischen Deutschlernen mit einer anderen Familie. Es werden keine Kontakte oder Nutzungsdaten erfasst.</p></div>
+        <button className="secondary" onClick={() => void shareApp()}>WortWelt mit einer Familie teilen</button>
+        {shareMessage && <p role="status">{shareMessage}</p>}
       </section>
       <section className="wortwelt-panel"><h2>Kindprofil</h2><p>Aktiv: <strong>{activeName}</strong></p><div className="profile-chips">{progress.profiles.map((profile, index) => <button key={profile} className={index === progress.activeProfile ? 'active' : ''} onClick={() => update((current) => ({ ...current, activeProfile: index }))}>{profile}</button>)}</div><button className="secondary" onClick={() => update((current) => current.profiles.length >= 3 ? current : ({ ...current, profiles: [...current.profiles, `Kind ${current.profiles.length + 1}`] }))}>+ Profil hinzufügen</button></section>
       <section className="wortwelt-panel"><h2>Ton</h2><label className="setting-toggle"><span>Lokale deutsche Aufnahmen</span><input type="checkbox" checked={progress.soundEnabled} onChange={() => update((current) => ({ ...current, soundEnabled: !current.soundEnabled }))} /></label><small>WortWelt verwendet ausschließlich mitgelieferte Audio-Dateien und keinen System-TTS.</small></section>
