@@ -98,6 +98,16 @@ zahteva dečjih prodavnica.
   deployovan.
 - Za Search Console, App Store Connect ili Play Console promene potrebni su
   odobren nalog/domen i potvrda vlasnika ako se radi o spoljašnjoj objavi.
+- **Search Console postupak za postojeći Render poddomen:** u Search Console-u
+  dodati URL-prefix property `https://wortwelt.onrender.com/` (ne Domain
+  property, jer nemamo DNS zonu za `onrender.com`). Izabrati HTML file
+  verification i preuzeti fajl koji Google generiše. Vlasnik može da preda taj
+  fajl za dodavanje u javni `static/` root; posle deploy-a Codex proverava da je
+  isti URL dostupan bez prijave, a vlasnik pritiska Verify u svom Google nalogu.
+  Ne tražiti Google lozinku, OAuth kod ili pristup nalogu. Google navodi da
+  HTML upload i HTML tag rade za URL-prefix properties, a fajl mora biti na
+  tačnoj javnoj putanji i sa neizmenjenim sadržajem:
+  https://support.google.com/webmasters/answer/9008080?hl=en
 - Cilj 10.000/500 ostaje aktivan dok ga stvarni agregatni podaci ne potvrde.
 
 ## Provera stanja — 2026-12-06
