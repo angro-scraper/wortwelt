@@ -1051,3 +1051,18 @@
 - Nije regenerisan ni zamenjen signed release AAB, nije pristupano keystore
   tajnama i nije poslato izdanje u Play. Potrebna je nova owner-autorizovana
   signed store verzija i test kupovine u Play licencnom toku.
+
+## 2026-12-06 — javna landing stranica i sitemap provereni
+
+- Direktno je otvoren `https://wortwelt.onrender.com/deutsch-lernen/` i
+  potvrđen posebni nemački landing, oba store CTA linka, privacy poruka,
+  odricanje od mikrofona/oglasa/konta i link ka besplatnom 7-dnevnom planu.
+- Direktno je otvoren i `/deutsches-alphabet/`: vodič ima stvarnu vežbu,
+  ilustraciju, CTA za Google Play/App Store, privacy i support linkove.
+- `static/sitemap.xml` ima 8 javnih URL-ova; svaki od 8 vodi na postojeći
+  statički HTML sa naslovom. `static/robots.txt` dozvoljava crawl i upućuje na
+  sitemap. To potvrđuje lokalno mapiranje i dve žive rute, ne indeksaciju.
+- Dostupni rezultati pretrage nisu prikazali WortWelt sajt; bez Search Console
+  podataka impresije, klikovi i index status ostaju nepoznati.
+- Nije rađena spoljna izmena. Provera je dokumentaciona; lokalne SEO stranice
+  i postojeći Render sadržaj nisu menjani.

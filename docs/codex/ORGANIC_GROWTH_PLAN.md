@@ -91,8 +91,9 @@ zahteva dečjih prodavnica.
 ## Granice i zavisnosti
 
 - Nijedna objava ili izmena store listinga nije poslata u ovom planu.
-- Javni Google Play listing i Render support/privacy stranice su dostupni.
-  Dostupnost `/deutsch-lernen/` i njegova indeksacija još nisu potvrđene.
+- Javni Google Play listing, Render support/privacy stranice i `/deutsch-lernen/`
+  sada su direktno provereni kao dostupni. Google indeksacija i dalje nije
+  potvrđena bez Search Console podataka.
 - `render.yaml` opisuje Static Site build, ali ne beleži dashboard branch/
   deploy status; javna ruta sama po sebi ne dokazuje da je poslednji commit
   deployovan.
@@ -122,6 +123,23 @@ zahteva dečjih prodavnica.
   vidljivom tekstu, odvojena od cene same aplikacije.
 - Ove izmene su lokalne. Nije potvrđen Render deploy, Search Console vlasništvo,
   indeksacija niti početni agregat iz prodavnica.
+
+## Direktna provera javnih SEO stranica — 2026-12-06
+
+- Javni `/deutsch-lernen/` direktno se učitava na Render-u kao samostalna
+  nemačka landing stranica. Provereni su naslov „Deutsch spielerisch lernen
+  für Kinder | WortWelt“, opis, istaknute Google Play/App Store CTA veze,
+  privatnost, odsustvo mikrofona/oglasa/konta i veza ka besplatnom 7-dnevnom
+  kućnom planu.
+- Javni `/deutsches-alphabet/` takođe se učitava kao samostalni vodič sa
+  sadržajnom 5-minutnom vežbom, slikom, store vezama, privatnošću i podrškom.
+- Lokalni `static/sitemap.xml` ima 8 URL-ova; svih 8 mapira se na postojeći
+  statički `index.html`, a svaki ima naslov. `static/robots.txt` dozvoljava
+  crawl i navodi sitemap.
+- Ovim je potvrđena dostupnost dve glavne javne stranice, ne sveže stanje
+  deploy-a u celini, Search Console indeksacija, impresije ili konverzija.
+  Pretraga nije vratila WortWelt URL, pa za rast ostaje potrebno vlasničko
+  Search Console očitavanje.
 
 ## Provera javnih listinga — 2026-12-06
 
