@@ -677,3 +677,31 @@
   ne poklapa sa ranije WortWelt putanjom, ovo nije dokaz da je WortWelt uklonjen.
   Google Play interne metrike i status pretplate zato ostaju nedostupni iz te
   sesije.
+
+## 2026-12-06 — sedmodnevni besplatan vodič za roditelje
+
+- Javni pretraživački upiti `site:wortwelt.onrender.com/deutsch-lernen WortWelt`
+  i `site:wortwelt.onrender.com/deutsches-alphabet WortWelt` nisu vratili
+  rezultate. Ovo je signal da indeksacija nije potvrđena, ne dokaz da Google
+  nikada neće indeksirati stranice; nema pristupa Search Console-u za tačan
+  status.
+- Test-first dodat je vodič `/deutsch-im-alltag/` na nemačkom: sedam različitih
+  5–10-minutnih porodičnih aktivnosti, smernice bez takmičenja i pritiska,
+  štampiva lista za podsetnik, povezani besplatni vodiči i Store linkovi.
+  Landing stranica i sitemap sada otkrivaju novu rutu; vodič ima canonical,
+  Open Graph/Twitter preview i LearningResource JSON-LD.
+- Prvo izvršavanje novog testa palo je očekivano zbog nedostajuće stranice
+  (RED); nakon implementacije SEO testovi prolaze: 1 fajl, 13/13.
+- Završna verifikacija: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism` — 13 fajlova, 91/91; `npm run typecheck` — prolazi;
+  `CI=true npm run build` — prolazi, PWA precache 21 stavka; `git diff --check`
+  — prolazi.
+- Google Search Central preporučuje prvenstveno korisnički sadržaj i potvrđuje
+  da sitemap može da se pošalje kroz Search Console. Izvori:
+  https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+  i https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap.
+  Sitemap smo ažurirali, ali indeksiranje i rangiranje nisu garantovani;
+  vlasnički Search Console pristup je i dalje potreban za podnošenje i merenje.
+- Aktivni pretplatnici i realne Android/iOS kupovine i dalje nisu dokazani.
+  Javno pretraživanje i lokalni testovi nisu zamena za testiranje prodavnice na
+  uređaju.

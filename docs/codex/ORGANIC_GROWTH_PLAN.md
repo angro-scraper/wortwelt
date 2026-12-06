@@ -133,3 +133,18 @@ zahteva dečjih prodavnica.
   mreža, pa ne može da objavi niti analizira zvanični WortWelt sadržaj.
 - Predlog nemačkog store listinga, bez netačne govorne/mikrofonske funkcije,
   pripremljen je lokalno u `docs/codex/STORE_LISTING_DRAFT.md`; nije poslat.
+
+## Dopuna — 2026-12-06
+
+- Dodan je zaseban nemački sedmodnevni plan za porodice na
+  `/deutsch-im-alltag/`, sa aktivnostima za kuću, štampivom listom,
+  međusobnim linkovima, store linkovima i share metapodacima. Besplatne
+  aktivnosti daju roditelju upotrebljivu vrednost i bez instaliranja aplikacije.
+- Javni pretraživački upiti `site:wortwelt.onrender.com/deutsch-lernen WortWelt`
+  i `site:wortwelt.onrender.com/deutsches-alphabet WortWelt` nisu vratili
+  rezultate. Tačno stanje indeksacije nije dostupno bez Search Console naloga;
+  ne zaključivati da je sajt sigurno van indeksa samo na osnovu ovog upita.
+- Dokaz za novi sadržaj i testove zabeležen je u `docs/codex/PROGRESS.md`.
+  Za sledeći iterativni korak prvo treba vlasnički Search Console pristup,
+  predati sitemap i meriti impresije/klikove; nema smisla širiti broj sličnih
+  stranica dok ne saznamo koje postojeće stranice Google prikazuje.

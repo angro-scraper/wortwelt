@@ -50,6 +50,7 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(landing).toContain('href="https://apps.apple.com/de/app/wortwelt/id6799439071"');
     expect(landing).toContain('WortWelt im App Store laden');
     expect(landing).toContain('name="robots" content="index,follow"');
+    expect(landing).toContain('href="/deutsch-im-alltag/"');
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsch-lernen/</loc>');
   });
 
@@ -146,13 +147,32 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/buchstaben-karten/</loc>');
   });
 
+  it('nudi roditeljima besplatan sedmodnevni plan za kratko vežbanje nemačkog', () => {
+    const guide = readFileSync('static/deutsch-im-alltag/index.html', 'utf8');
+    const sitemap = readFileSync('static/sitemap.xml', 'utf8');
+    expect(guide).toContain('<html lang="de">');
+    expect(guide).toContain('<h1>7 Tage Deutsch im Alltag: kurze Spiele für zu Hause</h1>');
+    expect(guide.match(/class="day-card"/g)).toHaveLength(7);
+    expect(guide).toContain('window.print()');
+    expect(guide).toContain('property="og:title"');
+    expect(guide).toContain('name="robots" content="index,follow"');
+    expect(guide).toContain('href="/deutsches-alphabet/"');
+    expect(guide).toContain('href="/erste-deutsche-woerter/"');
+    expect(guide).toContain('href="/buchstaben-schreiben/"');
+    expect(guide).toContain('href="/deutsche-geschichten/"');
+    expect(guide).toContain('href="https://play.google.com/store/apps/details?id=de.wortwelt.app"');
+    expect(guide).toContain('href="https://apps.apple.com/de/app/wortwelt/id6799439071"');
+    expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsch-im-alltag/</loc>');
+  });
+
   it('svi roditeljski vodiči imaju potpun preview za deljenje', () => {
     const guides = [
       'static/deutsches-alphabet/index.html',
       'static/erste-deutsche-woerter/index.html',
       'static/buchstaben-schreiben/index.html',
       'static/deutsche-geschichten/index.html',
-      'static/buchstaben-karten/index.html'
+      'static/buchstaben-karten/index.html',
+      'static/deutsch-im-alltag/index.html'
     ];
 
     for (const path of guides) {
