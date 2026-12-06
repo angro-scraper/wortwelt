@@ -1503,3 +1503,10 @@
   Nisu menjana OS podešavanja niti prava pristupa i nije pokušano pomeranje ili
   brisanje zaključavanja. Emulator proces je završio; nije instaliran APK ni
   obavljena billing transakcija.
+- Sledeći pokušaj je pravilno usmerio `ANDROID_EMULATOR_HOME` u izolovani
+  `.qa-android-avd-codex` direktorijum i time uklonio pokušaj pisanja u
+  korisnički `.android`. Emulator sada eksplicitno prijavljuje da x86_64
+  emulacija zahteva hardversku akceleraciju, ali ne može da je aktivira;
+  istovremeno prijavljuje nedostupnu sistemsku DNS listu. Proces se završio
+  kod akceleracije pre boot-a. Nisam menjao Hyper-V/WHPX/DNS Windows postavke.
+  Store checkout test je zato i dalje neizvodljiv na ovom hostu.
