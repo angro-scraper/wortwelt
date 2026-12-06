@@ -118,3 +118,20 @@ koji profil/permission nedostaje.
   sveže potvrđeni. Nema sandbox transakcije.
 - Metricool `getBrandSettings` vratio je da brend nema povezanu društvenu mrežu;
   objave i organski social reach ne postoje u Metricool-u. Nije objavljen post.
+
+## Ponovna javna listing provera — 2026-12-06
+
+- Direktni javni Google Play listing i dalje prikazuje `1+` preuzimanja i opis
+  koji obećava „local speaking exercise after parental approval”. To je u
+  neskladu sa aplikacijom, koja ne koristi mikrofon; gotov ispravljen tekst je
+  u `docs/codex/STORE_LISTING_DRAFT.md`, ali Console listing nije izmenjen.
+- Javni Apple listing u nemačkom storefront-u prikazuje „Sprache EN Englisch”,
+  iako je opis na nemačkom. App Store strana prikazuje Premium po 3,99 €,
+  sedmodnevnu probu, iOS/iPadOS 15+ i nedovoljno ocena za rezime. Ovo su
+  listing podaci, ne uspešan checkout ni pretplatnički KPI.
+- Rast prioritet: vlasnik treba da ažurira netačnu Play funkciju i nemačku
+  lokalizaciju App Store metapodataka; posle obrade proveriti javne stranice.
+  Organski sadržaj već vodi ka obe prodavnice, ali nema Search Console podataka
+  da bi se rangiranje, klikovi ili konverzija pripisali tim vodičima.
+- Javni izvori ponovnog očitavanja: [Google Play](https://play.google.com/store/apps/details?id=de.wortwelt.app)
+  i [App Store DE](https://apps.apple.com/de/app/wortwelt/id6799439071).
