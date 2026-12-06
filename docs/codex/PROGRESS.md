@@ -1280,8 +1280,10 @@
   --maxWorkers=1 --no-file-parallelism` prolazi: 13 fajlova / 96 testova.
   `npm run build` prolazi, uključujući TypeScript i PWA; novi PNG je prisutan u
   `dist/images/`; `git diff --check` prolazi.
-- Izmena je spremna za push na postojeću WortWelt deploy granu; javni deploy će
-  se proglasiti tek nakon provere Render statusa i stvarnog live markup-a.
+- Commit `55ba3c6` je push-ovan na postojeću WortWelt deploy granu.
+  Render je prikazao isti commit kao `Live / Deployed` (oko 22 sekunde), a
+  osveženi javni `/deutsch-lernen/` zaista prikazuje hero ilustraciju sa
+  alt tekstom, caption-om i linkovima ka prodavnicama.
 - Rast još nije izmeren niti dokazan: Search Console verifikacija i zvanični
   društveni kanal i dalje nedostaju; korisnički/pretplatnički ciljevi ostaju
   aktivni.
