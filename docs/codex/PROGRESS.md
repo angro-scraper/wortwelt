@@ -367,3 +367,31 @@
   nije mogao da se startuje/poveže (`could not read ok from ADB Server`). Nije
   bilo emulatora za runtime UI/billing test i nijedno stanje emulatora nije
   promenjeno.
+
+## 2026-12-06 — javni store listing i iOS jezik
+
+- Direktna javna provera Google Play stranice `de.wortwelt.app` potvrđuje `1+`
+  preuzimanja i još uvek prikazuje tekst o lokalnoj govornoj vežbi uz roditeljsko
+  odobrenje, iako aplikacija ne koristi mikrofon. To je konkretna listing
+  netačnost i verovatni UX/privacy signal za roditelje; nije moguće promeniti
+  dok dostupni Play profil ne bude pravi WortWelt developerski profil.
+- Javni App Store listing za Nemačku prikazuje v1.2, 3,99 € mesečno, 7 dana
+  probe i nemački opis, ali Languages polje kaže samo Englisch; nema dovoljno
+  ocena da prikaže pregled. Apple dokumentacija razlikuje ovaj binary Languages
+  spisak od App Store metadata lokalizacije i navodi bundle lokalizacije kao
+  izvor. Projekat već ima `CFBundleDevelopmentRegion=de`, ali nije imao
+  `CFBundleLocalizations`.
+- Dodan test-first uslov iOS bundle-a da eksplicitno deklarše `de`, pa dodat
+  `<key>CFBundleLocalizations</key><array><string>de</string></array>` u
+  `ios/App/App/Info.plist`. Test dokazuje izvorni plist, ne konačni App Store
+  prikaz; za potvrdu je potreban novi Codemagic/Xcode binary i Apple processing.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism
+  src/storeMetadata.test.ts` — 5/5; puna baterija — 13 fajlova, 86/86;
+  `npm run typecheck` — prošao; `npm run build` — prošao; Python `plistlib`
+  parsirao plist i proverio `CFBundleLocalizations=['de']`; `git diff --check`
+  — prošao.
+- Apple izvori pregledani 2026-12-06:
+  https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/ ;
+  https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundlelocalizations .
+- Javni listingi: https://play.google.com/store/apps/details?id=de.wortwelt.app ;
+  https://apps.apple.com/de/app/wortwelt/id6799439071 .

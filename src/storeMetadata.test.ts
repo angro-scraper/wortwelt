@@ -48,4 +48,10 @@ describe('WortWelt prodavnički metapodaci', () => {
     expect(notes).toContain('BEFORE');
     expect(notes).toContain('NEW iOS binary');
   });
+
+  it('iOS bundle eksplicitno oglašava nemački jezik aplikacije', () => {
+    const plist = readFileSync('ios/App/App/Info.plist', 'utf8');
+    expect(plist).toMatch(/<key>CFBundleDevelopmentRegion<\/key>\s*<string>de<\/string>/);
+    expect(plist).toMatch(/<key>CFBundleLocalizations<\/key>\s*<array>\s*<string>de<\/string>\s*<\/array>/);
+  });
 });
