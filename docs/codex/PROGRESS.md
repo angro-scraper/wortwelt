@@ -574,3 +574,6 @@
   proveri, ali ona nije dokaz transakcije. Apple/App Store Connect statistika
   i dalje nije očitana. Korisnički cilj (10.000 korisnika, 500 plaćenih
   pretplata) ostaje aktivan; nema autoritativnog početnog broja.
+- Pripremljena je i deljiva Open Graph slika koristeći postojeću WortWelt
+  ilustraciju lisice. SEO test proverava punu sliku i large-image preview za
+  X/Twitter; testovi/typecheck/build su ponovo uspešni nakon izmene.

@@ -135,7 +135,8 @@ describe('WortWelt organische Suchmetapodaci', () => {
     for (const letter of ['Ä', 'Ö', 'Ü', 'ß']) expect(cards).toContain(letter);
     expect(cards).toContain('name="robots" content="index,follow"');
     expect(cards).toContain('property="og:title"');
-    expect(cards).toContain('name="twitter:card" content="summary"');
+    expect(cards).toContain('property="og:image" content="https://wortwelt.onrender.com/images/wortwelt-fox-alphabet.png"');
+    expect(cards).toContain('name="twitter:card" content="summary_large_image"');
     expect(cards).toContain('"@type": "LearningResource"');
     expect(cards).toContain('"isAccessibleForFree": true');
     expect(cards).toContain('href="https://play.google.com/store/apps/details?id=de.wortwelt.app"');
