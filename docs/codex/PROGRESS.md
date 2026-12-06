@@ -1031,3 +1031,23 @@
 - Javni listingi i njihova pretraga provereni su 2026-12-06; izvori su navedeni
   u `docs/codex/ORGANIC_GROWTH_PLAN.md`. Nije menjano ništa u App Store
   Connect-u, Play Console-u ili na Render-u.
+
+## 2026-12-06 — ponovljeno poređenje Android paketa
+
+- Direktno skeniranje trenutno sačuvanih paketa potvrdilo je da je
+  `android/app/build/outputs/bundle/release/app-release.aab` od 25. oktobra
+  2026 (13.055.227 bajtova) bez ID-a
+  `de.wortwelt.app.premium.monthly` u svih 10 `base/assets/public` JS/JSON/HTML
+  fajlova. Lokalni debug APK od 6. decembra (v1.3, versionCode 6) sadrži isti
+  ID u assetima.
+- Zvanični Play listing i dalje navodi update 25. oktobra. Poklapanje datuma
+  čini taj stari AAB verovatnim izvorom problema naplate, ali ne dokazuje da je
+  isti binarni fajl postavljen na Play — nema dostupnog bundle hash-a sa
+  Console-a.
+- Ovo je jači dokaz od same konfiguracije plana: trenutni sačuvani release
+  bundle nema aplikacioni proizvod, dok lokalni noviji debug bundle ima.
+  Ipak, bez licencnog Play testa nije provereno da li novi bundle pravilno
+  otvara ponudu, prihvata transakciju i vraća pravo posle reinstalacije.
+- Nije regenerisan ni zamenjen signed release AAB, nije pristupano keystore
+  tajnama i nije poslato izdanje u Play. Potrebna je nova owner-autorizovana
+  signed store verzija i test kupovine u Play licencnom toku.
