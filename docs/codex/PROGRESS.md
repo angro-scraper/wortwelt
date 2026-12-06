@@ -632,3 +632,7 @@
   `https://play.google.com/store/apps/details?id=de.wortwelt.app`, njegove
   support i privacy link-putanje. Nema podataka o vodičima u Search Console-u,
   indeksiranju, klikovima ili store konverziji; cilj rasta ostaje neizmeren.
+- Posle push-a `9258ceb`, javni crawler i dalje vraća staru `/support` verziju
+  bez roditeljskih linkova. To može biti crawler keš, ali nije dokaz novog
+  Render deploy-a; nove linkove ne proglašavati live dok se ne vidi sveža
+  verzija kroz Render deploy zapis ili javni HTML bez keša.
