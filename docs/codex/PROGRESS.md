@@ -832,3 +832,33 @@
 - Javni `robots.txt` dozvoljava crawling i navodi `https://wortwelt.onrender.com/sitemap.xml`;
   sitemap je dostupan i sadrži osam URL-ova (početna strana i sedam vodiča).
   Ovo potvrđuje tehničko izlaganje URL-ova, ne Google indeksiranje ili rang.
+
+## 2026-12-06 — Apple/Google konfiguracija i cilj rasta
+
+- App Store Connect pretplata `de.wortwelt.app.premium.monthly` prikazuje
+  status `Approved`, trajanje 1 mesec i dostupnost u svih 175 teritorija.
+  Cenovnik prikazuje Nemačku `3,99 €` i uvodnu ponudu „Free for the first
+  week“. To je potvrda Apple konfiguracije, ne transakcije, podobnosti
+  konkretnog naloga ili aktivnog broja pretplatnika.
+- Google Play Console ranije u ovom očitavanju prikazao je aktivan mesečni
+  `premium-monthly` plan i `trial-7d` ponudu, oba u 173 teritorije, cenu za
+  Nemačku `3,99 EUR` i uslov za nove korisnike. Ovo potvrđuje konfiguraciju,
+  ne naplatu ni korišćenje probe.
+- U izvornom kodu `src/config/commerce.ts` i `src/services/subscriptions.ts`
+  obe platforme koriste isti ID; native gateway bira Apple App Store ili
+  Google Play, čita cenu/probu iz ponude prodavnice i otključava pristup samo
+  posle `verified`. Unit testovi pokrivaju ID, cenu/probu, pending/cancelled/
+  failed i restore logiku. To nije StoreKit/Play Billing integracioni dokaz.
+- Android QA emulator `WortWelt_Subscription_QA:5560` vidi instaliranu
+  `de.wortwelt.app` verziju 1.3 (versionCode 6) i otvara aplikaciju. Tok do
+  roditeljskog Premium ekrana trenutno je iza roditeljske kapije `4 + 3 = ?`.
+  Korisnik je zamoljen da odobri unos odgovora `7`; bez odobrenja kapija se ne
+  zaobilazi. Nijedna kupovina nije pokrenuta niti potvrđena.
+- Apple sandbox/TestFlight checkout i dalje nije pokrenut. Bez test naloga i
+  iOS uređaja ne potvrđuju se kupovina, restore ni trial eligibility.
+- Organski cilj 10.000 korisnika / 500 aktivnih plaćenih pretplata ostaje
+  aktivan. Pripremljen je `ORGANIC_GROWTH_PLAN.md` sa KPI definicijama i
+  bezbednim organskim kanalima. Trenutna osnova ostaje nedovoljna: javno samo
+  Google Play `1+`, a aktivni korisnici/plaćene pretplate nepoznati. Metricool
+  nema povezan WortWelt nalog, pa nije objavljen post; Google indeksiranje
+  nije potvrđeno.

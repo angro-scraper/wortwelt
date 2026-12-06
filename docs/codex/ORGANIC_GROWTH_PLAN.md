@@ -148,3 +148,31 @@ zahteva dečjih prodavnica.
   Za sledeći iterativni korak prvo treba vlasnički Search Console pristup,
   predati sitemap i meriti impresije/klikove; nema smisla širiti broj sličnih
   stranica dok ne saznamo koje postojeće stranice Google prikazuje.
+
+## Provera prodavnica i definicije cilja — 2026-12-06
+
+- Cilj vlasnika je 10.000 korisnika i 500 aktivnih plaćenih pretplata. Ciljni
+  odnos 5% nije trenutna konverzija niti prognoza; brojevi moraju dolaziti iz
+  istog perioda, sa jasno označenim izvorom i definicijom.
+- App Store Connect pretplata `de.wortwelt.app.premium.monthly` prikazuje
+  status `Approved`, trajanje mesec dana i dostupnost u svih 175 teritorija.
+  U Nemačkoj je cena 3,99 €, uz uvodnu ponudu „Free for the first week“.
+  Podešavanje ne dokazuje checkout, trial eligibility ili aktivan broj kupaca.
+- Google Play Console prikazao je aktivan mesečni `premium-monthly` plan i
+  `trial-7d` ponudu, svaki u 173 teritorije; Germany cena je 3,99 EUR. To ne
+  dokazuje da je konkretna Play transakcija uspešna.
+- Kod koristi isti product ID, bira Apple/Google native store gateway, čita
+  lokalizovanu cenu i uvodnu probu iz ponude i otključava Premium samo po
+  `verified` stanju. Testovi obuhvataju identifikator, trial/cenu, otkazanu,
+  čekajuću i neuspešnu transakciju i restore logiku; to nije sandbox dokaz.
+- Android QA emulator `WortWelt_Subscription_QA:5560` ima instaliranu
+  `de.wortwelt.app` verziju 1.3 (versionCode 6) i otvara aplikaciju. Premium
+  stranica je iza roditeljske kapije `4 + 3 = ?`. Vlasnik je zamoljen da odobri
+  unos `7`; kapija nije zaobiđena niti je pokrenuta kupovina.
+- Apple sandbox/TestFlight kupovina nije testirana jer nema potvrđenog sandbox
+  korisnika/uređaja u ovoj sesiji. Stvarni checkout i restore ostaju nepotvrđeni
+  za obe prodavnice.
+- Metricool nema povezan WortWelt kanal; nije objavljen nijedan post. Google
+  indeksacija i aktivni korisnici/pretplatnici nisu poznati. Dozvoljeni sledeći
+  korak je povezivanje zvaničnog roditeljskog društvenog kanala i Search Console
+  naloga, zatim agregatno mesečno merenje; bez profila nema javnog objavljivanja.
