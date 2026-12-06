@@ -1132,3 +1132,33 @@
 - Apple pretplata i dalje ima samo Store listing/setup i unit dokaze; nema
   sandbox/TestFlight checkout-a. Obe platforme ostaju bez potvrđene kupovine i
   restore-a na uređaju.
+
+## 2026-12-06 — Play Console production i rast očitani uživo
+
+- WortWelt production track je aktivan/100% rollout. Najnovija objavljena
+  verzija: `1.3` / `versionCode 6`, 28. oktobar 2026, target API 36. Play
+  Console prikazuje 2 instaliranja i produkcionu dostupnost samo u Austriji,
+  Nemačkoj i Švajcarskoj. Ove dve instalacije nisu isto što i jedinstveni
+  korisnici ili mesečno aktivni uređaji.
+- Dashboard acquisition, first-open i monthly active devices pokazuje `-`.
+  Cilj 10.000 korisnika/500 pretplata zato ostaje bez validnog agregatnog
+  početnog broja.
+- Isti Play nalog potvrđuje da je mesečni base plan i trial aktivan u 173
+  teritorije; Germany 3,99 EUR/mesec, trial 7 dana za novog kupca. Plan je
+  šire dostupan od aplikacije: app production je samo 3 teritorije. Nije menjana
+  produkciona dostupnost.
+- Produkcioni versionCode6 odgovara verziji lokalnog starog AAB-a bez product ID,
+  ali nema bundle hash poređenja; live binary identitet nije dokazan. Novi
+  versionCode7/1.4 AAB sa ID-om pretplate nije poslat na Play.
+- Android QA: `.qa-android-avd-codex` sadrži zaseban `WortWelt_QA_PlayStore`.
+  ADB daemon nije uspeo da se pokrene ni na default ni na portu 5038. AVD log
+  javlja potrebu za hardverskom akceleracijom / proverom Hyper-V i Windows
+  Hypervisor Platform. Nije diran aktivni Slovolov emulator.
+- App Store Connect nalog je bio autentifikovan, ali direktna ruta
+  pretplatne grupe prikazuje prazan glavni sadržaj. Nema novog Apple statusa,
+  sandbox checkout-a ili broja plaćenih pretplatnika.
+- Metricool read-only `getBrandSettings` vratio je `This brand doesn't have any
+  social network connected yet`. Nije zakazana niti objavljena društvena objava.
+- Izvori: direktni Play Console app dashboard, production release details,
+  production country availability, subscription/base plan i `trial-7d` ponuda;
+  Metricool brand settings; Android emulator logovi iz WortWelt QA foldera.

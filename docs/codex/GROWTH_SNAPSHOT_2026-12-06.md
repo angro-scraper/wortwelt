@@ -83,3 +83,38 @@ Ponoviti 2027-01-06 iz pravilnih App Store Connect / Play Console profila i
 Search Console-a; upisati svaku izvornu metriku, period, region i definiciju.
 Ako vlasnički nalog i dalje nije dostupan, ostaviti `Nepoznato` i evidentirati
 koji profil/permission nedostaje.
+
+## Dopuna posle direktnog Play Console očitavanja — 2026-12-06
+
+- Produkcioni kanal je aktivan i 100% uveden. Najnovije izdanje je
+  `WortWelt 1.3`, objavljeno 28. oktobra 2026, `versionCode 6`, target API 36.
+  Play Console za release/kanal prikazuje **2 instaliranja** i samo **3 zemlje**:
+  Austriju, Nemačku i Švajcarsku. To je konkretan trenutni indikator, ne broj
+  jedinstvenih korisnika niti aktivnih uređaja.
+- Kontrolna tabla za akvizicije, prva otvaranja i mesečno aktivne uređaje i
+  dalje prikazuje `-`; ne mogu se izvesti pouzdani ukupni korisnici niti
+  konverzija. Cilj 10.000 se ne može meriti samo javnim Play `1+` podatkom.
+- Google Play pretplata `de.wortwelt.app.premium.monthly` ima aktivan mesečni
+  plan `premium-monthly` i aktivnu `trial-7d` ponudu, oba u 173/173 teritorije.
+  Nemačka cena je 3,99 EUR/mesec (prikazan PDV 19%). Probna ponuda traje 7 dana
+  i kriterijum joj je da korisnik ranije nije imao ovu pretplatu. Ovo potvrđuje
+  Store konfiguraciju, ali ne prodaju, broj proba niti uspešan checkout.
+- Važna razlika za organski rast: plan naplate jeste raspoloživ u 173 teritorije,
+  ali proizvodna aplikacija je ciljano dostupna samo u tri DACH tržišta. Zato
+  instalacije iz ostalih regiona nisu ostvarive preko Play prodavnice dok se
+  distribucija app-a ne proširi. Proširenje app dostupnosti nije urađeno.
+- Produkcioni `versionCode 6` poklapa se sa sačuvanim lokalnim AAB-om od
+  25. oktobra koji nema product ID u web assetima, ali Play bundle hash nije
+  upoređen. To je snažan rizik da live binary ne sadrži kupovni tok, ne konačan
+  dokaz identičnog paketa. Novi potpisani kandidat `versionCode 7 / 1.4` sa
+  product ID-om nije uploadovan u Play.
+- WortWelt Play Store AVD postoji u `.qa-android-avd-codex`, ali ADB server nije
+  uspeo da se pokrene ni na namenskom portu. Lokalni log navodi da x86_64
+  emulator zahteva hardversku akceleraciju i upućuje na Hyper-V / Windows
+  Hypervisor Platform. Nijedan drugi projekat/emulator nije diran; licencni
+  checkout nije testiran.
+- Direktni App Store Connect ekran pretplatne grupe u ovoj proveri učitao je
+  samo prazan glavni sadržaj. Status/checkout i Apple pretplatni brojevi nisu
+  sveže potvrđeni. Nema sandbox transakcije.
+- Metricool `getBrandSettings` vratio je da brend nema povezanu društvenu mrežu;
+  objave i organski social reach ne postoje u Metricool-u. Nije objavljen post.
