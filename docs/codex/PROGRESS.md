@@ -1497,3 +1497,9 @@
   čitalni (`getprop`, lista paketa) i visili bez izlaza; nije instaliran APK,
   pokrenuta aplikacija ni izmenjen Slovolov. WortWelt billing QA mora da sačeka
   namenski WortWelt emulator.
+- Ponovljen start izolovanog `WortWelt_QA_PlayStore` AVD-a na portu 5556:
+  AVD je pronađen, ali emulator je zaustavljen nakon ponovljenog
+  `Access denied` pri stvaranju `C:\Users\49162\.android\emu-last-feature-flags.protobuf.lock`.
+  Nisu menjana OS podešavanja niti prava pristupa i nije pokušano pomeranje ili
+  brisanje zaključavanja. Emulator proces je završio; nije instaliran APK ni
+  obavljena billing transakcija.
