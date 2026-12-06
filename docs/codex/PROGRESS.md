@@ -1444,9 +1444,13 @@
   traži `com.android.vending.BILLING`, `res/xml/config.xml` mapira
   `InAppBillingPlugin` na `cc.fovea.PurchasePlugin`, source je prisutan u
   Cordova module-u, a `cordova_plugins.js` clobber-uje `CdvPurchase`.
-  Lokalni `assembleDebug` nije mogao da proveri compile: Gradle wrapper traži
-  `gradle-8.11.1-all.zip`, a DNS/network je blokiran (`UnknownHostException:
-  services.gradle.org`). Nije pokrenut drugi emulator niti store kupovina.
+- Prvi lokalni `assembleDebug` nije mogao da preuzme `gradle-8.11.1-all.zip`
+  zbog `UnknownHostException: services.gradle.org`. Ponovljen je sa već
+  keširanim wrapper-om iz `.gradle-home` i `--offline`: `BUILD SUCCESSFUL`,
+  88 actionable tasks (32 executed), uključujući Java compile za
+  `PurchasePlugin.java` i `:app:assembleDebug`. Gradle je upozorio da AGP
+  8.7.2 još nije testiran sa compileSdk 36; build ipak prolazi. Nije pokrenut
+  drugi emulator niti store kupovina.
 - Nije izvršena Store/Play/Render/social promena. Cilj 10.000 korisnika i 500
   aktivnih plaćenih pretplata ostaje aktivan; metrički napredak ostaje daleko od
   cilja i sa nepoznatim aktivnim korisnicima/platiocima.
