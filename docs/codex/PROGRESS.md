@@ -153,3 +153,23 @@
 - Aktivni cilj je nepromenjen: 10.000 first-time preuzimanja kao proxy dosega i
   500 aktivnih plaćenih pretplata. To nije ostvarena metrika; trenutne brojke
   moraju se očitati agregatno iz Play Console i App Store Connect-a.
+
+## 2026-12-06 — statički audit potvrđuje billing grešku
+
+- Proveren je trenutni native gateway naspram aktuelne dokumentacije
+  `cordova-plugin-purchase` v13. Aplikacija obrađuje `approved` tako što odmah
+  poziva `transaction.finish()`, ali ne poziva `transaction.verify()`, ne
+  registruje `.verified()` događaj i nigde ne podešava `store.validator`.
+- Zvanična dokumentacija dodatka kaže da je `approved` samo odobrenje platforme
+  pre validacije, da se entitlement dodeljuje tek na `verified`, i da
+  `store.owned()` bez receipt validacije može ostati `false`:
+  https://purchase.cordova.fovea.cc/discover/about-the-plugin
+  https://github.com/j3k0/cordova-plugin-purchase/blob/master/api/classes/CdvPurchase.Store.md
+- Ovo potvrđuje produkcioni rizik u samom toku: kupovina može da se završi bez
+  potvrđenog entitlement-a, a restore ne može pouzdano da utvrdi aktivnu
+  pretplatu. Ne potvrđuje da se novac naplaćuje niti da se svaka transakcija
+  ponaša isto; to i dalje zahteva Play license tester i Apple sandbox proveru.
+- Bez validator servisa nema bezbednog završetka popravke. Potrebna je odluka
+  vlasnika o destinaciji za slanje potvrda/transaction tokena (sopstveni
+  backend ili treća strana) i odgovarajuće store credentials; nijedan secret
+  nije pregledan ili menjan u ovom auditu.
