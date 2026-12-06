@@ -1102,3 +1102,33 @@
   StoreKit/Play licencne transakcije. Release nije zamenjen niti poslat u
   prodavnice. Sledeći bezbedan korak je test na instaliranom sandbox/licencnom
   paketu; stvarnu kupovinu ne potvrđivati bez vlasnika.
+
+## 2026-12-06 — Android kandidat 1.4 sa ID-om pretplate
+
+- Android kandidat je podignut sa `versionCode 6 / 1.3` na `7 / 1.4`, uz
+  regresionu proveru u `src/androidReleaseSigning.test.ts`. Test je najpre
+  pao na staroj verziji; nakon promene ciljani Android testovi prolaze (2 fajla,
+  6 testova), a typecheck prolazi.
+- `npm run cap:sync` je uspeo i uključio `cordova-plugin-purchase@13.18.0`;
+  Capacitor je sinhronizovao Android i iOS sadržaj. Na Windows-u nije
+  instaliran CocoaPods ni `xcodebuild`, pa iOS arhiva nije napravljena.
+- `android/gradlew.bat --no-daemon --gradle-user-home .gradle-home -p android
+  bundleRelease` — `BUILD SUCCESSFUL`; kandidat je potpisan lokalnim upload
+  ključem. `jarsigner -verify` je uspeo (`jar verified`), uz upozorenja da je
+  sertifikat self-signed/nepouzdano ukorenjen i bez timestamp-a. Play Console
+  mora još da potvrdi da se fingerprint poklapa sa očekivanim upload ključem.
+- AAB `android/app/build/outputs/bundle/release/app-release.aab` (15.232.647
+  bajtova) sadrži `de.wortwelt.app.premium.monthly` u javnom JS bundle-u.
+  Prethodni AAB od 25. oktobra (13.055.227 bajtova) sačuvan je netaknut kao
+  `app-release-before-1.4-20261025.aab`; SHA-256 kopije se poklopio sa
+  originalom. Release `versionCode 7` nije instaliran kroz Play licencni tok,
+  nije poslat u Console i nije dokaz transakcije.
+- Potpuni `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism`
+  prolazi: 13 fajlova / 94 testa. `npm run typecheck`, `npm run build` preko
+  `cap:sync` i `git diff --check` prolaze.
+- Gradle je upozorio da Android Gradle Plugin 8.7.2 nije testiran sa
+  `compileSdk 36`; build je ipak uspeo. Nije rađena automatska nadogradnja
+  plugina.
+- Apple pretplata i dalje ima samo Store listing/setup i unit dokaze; nema
+  sandbox/TestFlight checkout-a. Obe platforme ostaju bez potvrđene kupovine i
+  restore-a na uređaju.
