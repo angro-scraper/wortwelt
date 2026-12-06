@@ -30,7 +30,11 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(html).toContain('application/ld+json');
     expect(html).toContain('"@type":"MobileApplication"');
     expect(html).toContain('"operatingSystem":"Android, iOS, Web"');
-    expect(html).toContain('"offers":{"@type":"Offer","price":"3.99","priceCurrency":"EUR"}');
+    const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+    expect(jsonLd).toBeTruthy();
+    const structuredData = JSON.parse(jsonLd!);
+    expect(structuredData.offers).toMatchObject({ '@type': 'Offer', price: 0, priceCurrency: 'EUR' });
+    expect(JSON.stringify(structuredData)).not.toContain('3.99');
   });
 
   it('nudi zasebnu javnu roditeljsku stranicu i objavljuje je u sitemap-u', () => {
@@ -41,6 +45,8 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(landing).toContain('href="/"');
     expect(landing).toContain('href="/privacy"');
     expect(landing).toContain('href="https://play.google.com/store/apps/details?id=de.wortwelt.app"');
+    expect(landing).toContain('href="https://apps.apple.com/de/app/wortwelt/id6799439071"');
+    expect(landing).toContain('WortWelt im App Store laden');
     expect(landing).toContain('name="robots" content="index,follow"');
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsch-lernen/</loc>');
   });

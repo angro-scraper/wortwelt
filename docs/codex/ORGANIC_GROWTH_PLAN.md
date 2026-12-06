@@ -96,3 +96,16 @@ zahteva dečjih prodavnica.
 - Za Search Console, App Store Connect ili Play Console promene potrebni su
   odobren nalog/domen i potvrda vlasnika ako se radi o spoljašnjoj objavi.
 - Cilj 10.000/500 ostaje aktivan dok ga stvarni agregatni podaci ne potvrde.
+
+## Provera stanja — 2026-12-06
+
+- Organski sadržaj i četiri roditeljska objavna nacrta postoje lokalno; nijedna
+  društvena objava nije poslata.
+- Metricool trenutno vraća da nijedna društvena mreža nije povezana za izabrani
+  brand. Za analitiku i zakazivanje vlasnik mora povezati zvanični roditeljski
+  kanal; deca nisu ciljana.
+- Landing stranica sada uključuje direktne Google Play i App Store CTA linkove.
+  Structured data cenu preuzimanja postavljaju na 0 EUR; Premium cena je samo u
+  vidljivom tekstu, odvojena od cene same aplikacije.
+- Ove izmene su lokalne. Nije potvrđen Render deploy, Search Console vlasništvo,
+  indeksacija niti početni agregat iz prodavnica.

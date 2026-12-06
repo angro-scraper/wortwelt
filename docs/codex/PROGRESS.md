@@ -173,3 +173,20 @@
   vlasnika o destinaciji za slanje potvrda/transaction tokena (sopstveni
   backend ili treća strana) i odgovarajuće store credentials; nijedan secret
   nije pregledan ili menjan u ovom auditu.
+
+## 2026-12-06 — ispravka organskih SEO ulaza
+
+- Google Search Central pravilo za SoftwareApplication traži `offers.price=0`
+  kada je samo preuzimanje aplikacije besplatno; mesečna pretplata ne sme biti
+  predstavljena kao cena same aplikacije:
+  https://developers.google.com/search/docs/appearance/structured-data/software-app
+- Test-first: testovi za cenu preuzimanja i Apple CTA prvo su pali (2 neuspešna,
+  7 uspešnih). `index.html` sada označava aplikaciju kao besplatnu, a
+  `/deutsch-lernen/` nudi zasebne direktne Google Play i App Store linkove.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism
+  src/organicMetadata.test.ts` — 9/9 prošlo; `npm run typecheck` — prošao;
+  `npm run build` — prošao; proveren je stvarni `dist/` izlaz; `git diff
+  --check` — prošao.
+- Metricool brand proverom nije pronađena nijedna povezana društvena mreža;
+  zato nema kanala za analitiku ili zakazivanje. Nije objavljena nijedna objava.
+- SEO izmene su lokalne; Render deploy i Google indeksacija nisu potvrđeni.
