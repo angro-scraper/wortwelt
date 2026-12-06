@@ -586,3 +586,21 @@
   nema (izvorni test proverava odsustvo `VoicePractice` i dozvole za mikrofon).
   Dodat je tačan zamenski tekst u `docs/codex/STORE_LISTING_DRAFT.md`. Listing
   u konzoli nije menjan.
+
+## 2026-12-06 — ispravan redosled Android/iOS kupovine
+
+- Test-first regresioni test je prvo pao jer lifecycle handler nije postojao.
+  Izvorni kod je ranije pozivao `transaction.finish()` odmah na `approved`,
+  bez `transaction.verify()`. Dokumentacija dependency-ja
+  `cordova-plugin-purchase@13.18.0` pokazuje redosled
+  `approved → transaction.verify() → verified → receipt.finish()`.
+- Dodata je funkcija `registerPurchaseLifecycle`, a nativni gateway sada
+  proverava odobrenu transakciju i završava račun tek u `verified` callback-u.
+  Novi test proverava da `finish()` nije pozvan pre `verified` događaja.
+- Provera posle izmene: 13 test fajlova, 88/88 prolazi; `npm run typecheck`,
+  `CI=true npm run build` (PWA 20 precache stavki) i `git diff --check` prolaze.
+- Ovo je dokaz ispravnog klijentskog redosleda, ne dokaz stvarne Apple/Google
+  kupovine. Validator nije konfigurisan; sam plugin upozorava da `store.owned()`
+  bez validacije može ostati netačan na nekim platformama. Potrebni su testovi
+  kupovine/restore-a na uređaju, a za sigurnu serversku potvrdu ostaje potrebna
+  vlasnička odluka o validator endpoint-u, privatnosti i server tajnama.

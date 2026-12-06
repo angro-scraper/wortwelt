@@ -3,6 +3,7 @@ import {
   WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID,
   createSubscriptionManager,
   purchaseOfferFromProduct,
+  registerPurchaseLifecycle,
   waitForStoreOwnership,
   type SubscriptionGateway
 } from './subscriptions';
@@ -17,6 +18,25 @@ function gateway(overrides: Partial<SubscriptionGateway> = {}): SubscriptionGate
 }
 
 describe('WortWelt Premium pretplata', () => {
+  it('proverava odobrenu kupovinu i završava je tek kad prodavnica emituje verified', () => {
+    let onApproved: ((transaction: { verify: () => Promise<void> }) => void) | undefined;
+    let onVerified: ((receipt: { finish: () => Promise<void> }) => void) | undefined;
+    const when = {
+      approved: vi.fn((callback: typeof onApproved) => { onApproved = callback; }),
+      verified: vi.fn((callback: typeof onVerified) => { onVerified = callback; })
+    };
+    registerPurchaseLifecycle(when);
+
+    const verify = vi.fn().mockResolvedValue(undefined);
+    const finish = vi.fn().mockResolvedValue(undefined);
+    onApproved?.({ verify });
+    expect(verify).toHaveBeenCalledOnce();
+    expect(finish).not.toHaveBeenCalled();
+
+    onVerified?.({ finish });
+    expect(finish).toHaveBeenCalledOnce();
+  });
+
   it('koristi odvojen stabilan identifikator za mesečnu pretplatu', () => {
     expect(WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID).toBe('de.wortwelt.app.premium.monthly');
   });

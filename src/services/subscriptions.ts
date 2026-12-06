@@ -25,6 +25,11 @@ export interface SubscriptionGateway {
   restore(): Promise<RestoreResult>;
 }
 
+export function registerPurchaseLifecycle(when: Pick<CdvPurchase.When, 'approved' | 'verified'>): void {
+  when.approved((transaction) => { void transaction.verify(); });
+  when.verified((receipt) => { void receipt.finish(); });
+}
+
 type PricingPhaseLike = { price?: string; billingPeriod?: string; paymentMode?: string };
 type StoreProductLike = {
   pricing?: { price?: string };
@@ -126,7 +131,7 @@ function nativeGateway(): SubscriptionGateway {
   const initialize = async (): Promise<PurchaseOffer> => {
     if (!registered) {
       store.register({ id: WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID, type: CdvPurchase.ProductType.PAID_SUBSCRIPTION, platform });
-      store.when().approved((transaction) => transaction.finish());
+      registerPurchaseLifecycle(store.when());
       registered = true;
     }
     const errors = initialized ? (await refresh(), []) : await store.initialize([platform]);
