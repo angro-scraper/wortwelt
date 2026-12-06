@@ -105,4 +105,23 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(words).toContain('href="/deutsche-geschichten/"');
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsche-geschichten/</loc>');
   });
+
+  it('nudi oba store ulaza iz svakog besplatnog roditeljskog vodiča', () => {
+    const guides = [
+      'static/deutsches-alphabet/index.html',
+      'static/erste-deutsche-woerter/index.html',
+      'static/buchstaben-schreiben/index.html',
+      'static/deutsche-geschichten/index.html'
+    ];
+
+    for (const path of guides) {
+      const guide = readFileSync(path, 'utf8');
+      expect(guide, `${path} mora da vodi do Google Play-a`).toContain(
+        'href="https://play.google.com/store/apps/details?id=de.wortwelt.app"'
+      );
+      expect(guide, `${path} mora da vodi do App Store-a`).toContain(
+        'href="https://apps.apple.com/de/app/wortwelt/id6799439071"'
+      );
+    }
+  });
 });

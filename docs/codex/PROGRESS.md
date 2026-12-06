@@ -344,3 +344,18 @@
   https://purchase.cordova.fovea.cc/introduction ;
   https://developer.android.com/google/play/billing/security ;
   https://developer.apple.com/documentation/appstoreserverapi .
+
+## 2026-12-06 — organski vodiči vode na obe prodavnice
+
+- Regresioni test za četiri besplatna roditeljska vodiča prvo je pao: svi su
+  vodili u Google Play, nijedan nije imao App Store CTA. Dodati su jasni Apple
+  App Store linkovi uz postojeće Play linkove u vodičima za alfabet, prve reči,
+  pisanje i priče. Nema novih trackera niti promena u aplikaciji.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism
+  src/organicMetadata.test.ts` — 10/10; puna baterija — 13 fajlova, 85/85;
+  `npm run typecheck` — prošao; `npm run build` — prošao (PWA precache 19
+  fajlova, 595.34 KiB); `git diff --check` — prošao.
+- Efekat je sada simetričan za iOS i Android nameru posle čitanja besplatnog
+  sadržaja. To je poboljšanje funnel-a, ne dokaz instalacija, indeksacije ili
+  rasta korisnika; platformne metrike ostaju nepoznate dok se ne otvore prave
+  vlasničke konzole.
