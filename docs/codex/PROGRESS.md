@@ -1596,3 +1596,11 @@
   Puna `npm test -- --run` prolazi (14 fajlova / 105 testova),
   `npm run build` i `git diff --check` prolaze. Potpisani AAB i Play upload
   nisu pokrenuti; uređajski billing ostaje nepotvrđen.
+- Ponovljeno direktno Play Console očitavanje pretplate 2026-12-06: proizvod
+  `de.wortwelt.app.premium.monthly`, mesečni `premium-monthly` i ponuda
+  `trial-7d` su aktivni; Nemačka je 3,99 EUR, osnovni paket i proba su u
+  173/173 zemalja/regija, a proba traje 7 dana i cilja nove kupce pretplate.
+  Ovo potvrđuje prodavničku konfiguraciju, ne uspešan checkout ili korišćenu
+  probu. App Store Connect provera je preusmerena na `authResult=FAILED`, pa
+  ovog puta nije potvrđen svež Apple status; ni za jednu prodavnicu nema nove
+  sandbox transakcije.
