@@ -41,6 +41,37 @@ WortWelt kann kostenlos heruntergeladen werden. Zusätzliche Inhalte sind über
 WortWelt Premium erhältlich. Preis, Probezeit und Verlängerung werden vor dem
 Kauf in Google Play angezeigt. Das Abonnement wird über Google Play verwaltet.
 
+## Google Play — englischer Fallback (Entwurf, nicht eingereicht)
+
+**App title (30 characters max.)**
+
+WortWelt: German for Kids
+
+**Short description (80 characters max.)**
+
+Help children learn German letters, writing, numbers and stories—ad-free.
+
+**Full description (4,000 characters max.)**
+
+WortWelt is a German-language learning app for families. Children explore all
+30 German letters (A–Z, Ä, Ö, Ü and ß), trace uppercase and lowercase letters,
+practice counting to 100, and enjoy short stories and fairy tales.
+
+The app includes recorded German audio, picture games, memory and quizzes.
+Learning progress and child profiles stay on the device. No account,
+advertising, tracking or microphone permission is required.
+
+The first three stories and fairy tales are free. Additional library content
+is available through an optional monthly WortWelt Premium subscription. Price,
+trial availability and renewal terms are shown by Google Play before purchase.
+The subscription renews unless canceled in the Google Play account settings.
+
+This English fallback describes a German-language product rather than implying
+that the app itself is available in English. It omits the public-crawl claim of
+a speaking exercise because that feature and microphone access are not present
+in the current product. Check the actual US/English Play Console preview before
+submitting any update; no text in this draft has been sent to Play Console.
+
 ## App Store — nemački listing
 
 **Möglicher App-Name (28/30 Zeichen; Eigentümerentscheidung erforderlich)**

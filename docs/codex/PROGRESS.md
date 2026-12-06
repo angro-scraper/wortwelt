@@ -1793,3 +1793,15 @@
   konzole.
 - `git diff --check` prolazi. Izmene su dokumentacione; prethodni test/build
   rezultat ostaje 14 fajlova / 109 testova i uspešan TypeScript/Vite/PWA build.
+
+## 2026-12-06 — engleski Play fallback nacrt
+
+- `store-listing/google-play` sadrži nemačku i srpsku lokalizaciju, ali ne i
+  engleski fallback. Dodan je jasno označen, nepredat US/English nacrt u
+  `docs/codex/STORE_LISTING_DRAFT.md`, sa nemačkim jezikom proizvoda vidljivim
+  već u naslovu/opisu i bez nepostojeće govorne vežbe/mikrofona.
+- Izmereno: naziv 25/30, kratak opis 73/80, dugačak opis 741/4.000 znakova.
+  Provereni su lokalni workflow-i; nijedan ne sinhronizuje listing direktno sa
+  konzolom. Nije izvršena Store Console izmena.
+- Provera dokumenta: `git diff --check` — bez grešaka. Nije bilo izmena koda;
+  testovi i build nisu ponavljani u ovom dokumentacionom koraku.
