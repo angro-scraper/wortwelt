@@ -651,3 +651,18 @@
 - Ovo je spremno za objavu kao sledeći organski SEO/share-preview korak, ali
   još nije javno potvrđeno na Render-u. Korisnički cilj (10.000 korisnika i
   500 aktivnih pretplata) i stvarne konverzije ostaju bez dostupne analitike.
+- Render Settings prikazuje servis `wortwelt` na dozvoljenoj WortWelt grani i
+  poslednji uspešan commit `5a770f70bccdb4a57077cc972d8a88eb3b51fcc7` kao Live.
+  Pri direktnoj navigaciji na `/deutsches-alphabet/` browser je ipak prešao na
+  `/`; isporuka javnih statičkih vodiča zato traži dodatnu proveru rute/cache-a.
+- Android IAP kod je uključen u Codemagic i AAB workflow-u. U izvoru se
+  `approved` kupovina prosleđuje u `transaction.verify()`, a pristup i
+  `transaction.finish()` čekaju `.verified`; biblioteka dokumentuje da
+  `.verified` nastaje tek nakon uspešne receipt validacije, a pretraga projekta
+  ne nalazi podešen `store.validator`. Dakle sandbox kupovina trenutno nije
+  dokazana i tok je verovatno blokiran pre otključavanja Premium-a. Potrebna je
+  eksplicitna odluka o prenosu potvrda na WortWelt Render validator i bezbedan
+  unos server kredencijala; nijedan secret nije čitan.
+- Pokušaj Android QA: ADB daemon nije uspeo da se pokrene (`could not read ok
+  from ADB Server`), pa nije bilo pristupa emulatoru; iOS StoreKit test nije
+  izvršen. Nema transakcijskog dokaza ni aktivnih pretplata.
