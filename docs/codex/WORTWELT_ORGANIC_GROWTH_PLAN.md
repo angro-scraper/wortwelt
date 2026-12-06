@@ -162,8 +162,9 @@ Play listing-u, pre nego što se testiraju male promene konverzije.
 
 1. **Naplata:** Play proizvod/plan/7-dnevna proba su u Play Console-u aktivni,
    ali stvarni checkout, restore i aktivni platioci nisu potvrđeni. Apple
-   transakcija nije potvrđena zbog `authResult=FAILED`; Android test je
-   onemogućen jer izolovani ADB daemon nije startovao.
+   transakcija nije potvrđena zbog `authResult=FAILED`; Android `adb devices`
+   izlistao je samo generički `emulator-5554`, ali identitet WortWelt uređaja
+   nije mogao bezbedno da se potvrdi, pa shell i kupovni test nisu pokrenuti.
 2. **Distribucija:** raniji snapshot Play produkcije imao je dostupnost samo u
    AT/DE/CH; proveriti da li to i dalje važi pre očekivanja o međunarodnom rastu.
 3. **Merenje:** WortWelt nema povezane društvene kanale u Metricool i nema
