@@ -1825,11 +1825,12 @@
   kupovine, otkazivanja/isteka, povraćaja ili restore-a. Apple prijava vraća
   `authResult=FAILED`, pa ASC status nije moguće proveriti.
 - Android QA: read-only `adb devices -l` iz odobrenog konteksta izlistao je
-  `emulator-5554` generičkog identiteta. Pre nego što je uređaj potvrđen kao
-  WortWelt, bezbednosna provera odbila je pristup njegovom shell-u zbog rizika
-  da bude Slovolov emulator. Nije pokrenuta aplikacija, menjano stanje uređaja
-  niti obavljena kupovina. Potreban je zaseban emulator sa potvrđenim
-  WortWelt identitetom.
+  `emulator-5554` generičkog identiteta. Lokalno postoji i odvojeni `Pixel_7`
+  AVD, ali njegovo pokretanje pada na Windows `Access denied` za
+  `C:\Users\49162\.android\emu-last-feature-flags.protobuf.lock` (error 5).
+  Nije pristupljeno shell-u neidentifikovanog uređaja, nije brisan lock niti
+  resetovan AVD, i nije obavljena kupovina. Potrebno je rešiti dozvolu za
+  `Pixel_7` ili vlasniku da ga pokrene iz Android Studio-a.
 - Verifikacija lokalnog koda: `npm test -- --run` — 14 fajlova / 109 testova
   prolazi; `npm run build` — TypeScript, Vite i PWA build prolaze;
   `git diff --check` — bez grešaka. Nisu menjani store nalozi, objave,
