@@ -1813,6 +1813,12 @@
   `de.wortwelt.app.premium.monthly`, odvojeno usmeravanje na Google Play / Apple
   App Store, učitavanje cene i ponude iz prodavnice, Google izbor probne ponude,
   čekanje vlasništva, `restorePurchases()` i završavanje transakcije.
+- Native bridge je prisutan u lokalnom projektu: Android registruje
+  `cc.fovea.PurchasePlugin` i zavisi od Google BillingClient 9.0.0; iOS
+  `config.xml` registruje Cordova `InAppPurchase`, a `cordova-plugin-purchase`
+  npm paket nosi iOS implementaciju. Codemagic workflow izvršava `cap:sync` i
+  `pod install` pre Xcode build-a. Ovo potvrđuje izvorni build wiring, ne
+  sadržaj već objavljenog binary-ja niti uspeh prodavničkog checkout-a.
 - Testovi gateway-a koriste simuliranu prodavnicu; prolaz testa nije dokaz
   stvarne naplate. Aplikacija ne konfiguriše `store.validator`. U toj
   konfiguraciji SDK koristi lokalne račune transakcija i kompatibilni dummy
