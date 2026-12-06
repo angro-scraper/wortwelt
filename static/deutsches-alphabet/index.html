@@ -26,6 +26,14 @@
       .alphabet-illustration img { display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 12px 32px #263b6717; }
       .alphabet-illustration figcaption { margin-top: 10px; color: #56627a; font-size: .95rem; text-align: center; }
       .activity { padding: 20px; border-radius: 18px; background: #fff8df; }
+      .app-cta { margin: 28px 0; padding: 24px; border: 1px solid #dedcff; border-radius: 22px; background: linear-gradient(135deg, #f3f1ff, #edf9ff); }
+      .app-cta h2 { margin-top: 0; }
+      .app-cta p { max-width: 62ch; }
+      .store-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+      .store-link { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 14px; background: #5145df; color: white; font-weight: 850; text-align: center; text-decoration: none; }
+      .store-link.secondary { background: white; color: #3026a8; border: 1px solid #d5d2ff; }
+      @media (max-width: 600px) { main { margin: 12px; padding: 20px; } .store-links { flex-direction: column; } .store-link { width: 100%; } }
+      @media print { .app-cta { display: none; } }
     </style>
   </head>
   <body>
@@ -52,12 +60,20 @@
         </ol>
         <p>Ein kurzes, positives Üben reicht. Folgt dem Tempo und Interesse eures Kindes.</p>
       </section>
+      <section class="app-cta" aria-labelledby="app-cta-title">
+        <h2 id="app-cta-title">WortWelt nach der Übung entdecken</h2>
+        <p>Entdeckt A bis Z, Ä, Ö, Ü und ß mit deutschen Audioaufnahmen, Schreibübungen, Spielen und Geschichten – kindgerecht und ohne Konto, Werbung oder Mikrofon.</p>
+        <p>Die App kann kostenlos geladen werden. Preis und verfügbare Probezeit zeigt der jeweilige Store vor dem Kauf.</p>
+        <div class="store-links">
+          <a class="store-link" href="https://play.google.com/store/apps/details?id=de.wortwelt.app" target="_blank" rel="noopener noreferrer">WortWelt bei Google Play laden</a>
+          <a class="store-link secondary" href="https://apps.apple.com/de/app/wortwelt/id6799439071" target="_blank" rel="noopener noreferrer">WortWelt im App Store laden</a>
+        </div>
+      </section>
       <h2>Mit WortWelt weiterüben</h2>
       <p>Für Schreibideen besucht unseren Guide <a href="/buchstaben-schreiben/">Buchstaben schreiben üben</a>.</p>
       <p>Ihr möchtet mit Karten spielen? Hier gibt es <a href="/buchstaben-karten/">30 kostenlose Buchstabenkarten zum Ausdrucken</a>.</p>
       <p>Für weitere Alltagswörter findet ihr unseren Guide <a href="/erste-deutsche-woerter/">Die ersten deutschen Wörter spielerisch lernen</a>.</p>
       <p>WortWelt bietet deutsche Buchstaben, lokale Audioaufnahmen, Schreibübungen, Spiele und Geschichten. Die App hat kein Konto, keine Werbung und keinen Mikrofonzugriff; Lernfortschritt bleibt auf dem Gerät.</p>
-      <p><a href="/">WortWelt öffnen</a> · <a href="https://play.google.com/store/apps/details?id=de.wortwelt.app" rel="noopener">Bei Google Play ansehen</a> · <a href="https://apps.apple.com/de/app/wortwelt/id6799439071" rel="noopener">Im App Store ansehen</a></p>
       <p><a href="/privacy">Datenschutz</a> · <a href="/support">Hilfe und Support</a></p>
     </main>
   </body>

@@ -66,6 +66,17 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsches-alphabet/</loc>');
   });
 
+  it('nudi roditeljima jasan nastavak iz besplatnog vodiča ka obe prodavnice', () => {
+    const guide = readFileSync('static/deutsches-alphabet/index.html', 'utf8');
+    expect(guide).toContain('class="app-cta"');
+    expect(guide).toContain('WortWelt nach der Übung entdecken');
+    expect(guide).toContain('WortWelt bei Google Play laden');
+    expect(guide).toContain('WortWelt im App Store laden');
+    expect(guide).toContain('href="https://play.google.com/store/apps/details?id=de.wortwelt.app"');
+    expect(guide).toContain('href="https://apps.apple.com/de/app/wortwelt/id6799439071"');
+    expect(guide).toContain('ohne Konto, Werbung oder Mikrofon');
+  });
+
   it('prikazuje dostupnu, pristupačnu ilustraciju sa posebnim nemačkim slovima', () => {
     const guide = readFileSync('static/deutsches-alphabet/index.html', 'utf8');
     const illustrationPath = 'static/images/wortwelt-special-letters-social-portrait.png';

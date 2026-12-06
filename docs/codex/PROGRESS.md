@@ -867,3 +867,22 @@
   typecheck` — prošao; `$env:CI = 'true'; npm run build` — prošao, PWA precache
   21 stavka; `git diff --check` — prošao nakon uklanjanja whitespace greške.
   Izmene koda aplikacije nije bilo.
+
+## 2026-12-06 — jasniji CTA iz nemačkog vodiča
+
+- Organski pretraživački pregled pokazao je da su besplatni nemački alfabet/
+  radni listovi već konkurentna kategorija; zato nije dodata nova tanka SEO
+  stranica. Poboljšan je postojeći vodič `static/deutsches-alphabet/` tako da
+  posle besplatne vežbe ima vidljivu, mobilno prilagodljivu roditeljsku karticu
+  sa odvojenim Google Play i App Store dugmićima.
+- Tekst navodi proverene funkcije (30 slova, nemački snimljeni audio, pisanje,
+  igre i priče), nedostatak naloga/oglasa/mikrofona i upućuje da cenu/probu
+  prikaže odgovarajući store; ne obećava da će svaki korisnik dobiti probu.
+- Test-first dokaz: `src/organicMetadata.test.ts` prvo je pao jer CTA nije
+  postojao; nakon izmene ciljani test prolazi 15/15. `npm run typecheck` prolazi;
+  `$env:CI = 'true'; npm run build` prolazi sa PWA precache od 21 stavke;
+  `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` prolazi sa
+  13 fajlova / 94 testa; `git diff --check` prolazi.
+- Ovo je spremno za objavu na dozvoljenom WortWelt Render kanalu. Tek nakon
+  deploy-a proveriti javni HTML, oba izlazna store linka i mobilni prikaz;
+  objava ne znači da je SEO indeksiranje niti instalaciona konverzija porasla.
