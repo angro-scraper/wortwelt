@@ -1491,3 +1491,9 @@
   Regresioni test je prvo pao zbog nedostajućeg predloga, pa prolazi posle
   izmene. `npm test -- --run` sada prolazi sa 14 fajlova / 103 testa, a
   `git diff --check` prolazi. Nije izvršena objava.
+- Identifikacija Android emulatora: lista Windows aplikacija pokazuje da je
+  jedini vidljivi AVD `Slovolov_QA_Pixel_7_Clean_20261206`, dakle emulator
+  `emulator-5554` nije WortWelt testni uređaj. Raniji pokušaji su bili samo
+  čitalni (`getprop`, lista paketa) i visili bez izlaza; nije instaliran APK,
+  pokrenuta aplikacija ni izmenjen Slovolov. WortWelt billing QA mora da sačeka
+  namenski WortWelt emulator.
