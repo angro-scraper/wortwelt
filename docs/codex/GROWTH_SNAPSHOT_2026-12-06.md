@@ -135,3 +135,8 @@ koji profil/permission nedostaje.
   da bi se rangiranje, klikovi ili konverzija pripisali tim vodičima.
 - Javni izvori ponovnog očitavanja: [Google Play](https://play.google.com/store/apps/details?id=de.wortwelt.app)
   i [App Store DE](https://apps.apple.com/de/app/wortwelt/id6799439071).
+- Search Console je sada otvoren direktno pod prijavljenim Google nalogom, ali
+  URL-prefix property `https://wortwelt.onrender.com/` vraća „nemate pristup ovom
+  proizvodu” i nudi verifikaciju vlasništva. To potvrđuje da SEO upiti, klikovi,
+  impresije i indeksacija nisu dostupni ovom nalogu. Verifikacija nije pokrenuta;
+  potreban je vlasnikov korak u Google-u.

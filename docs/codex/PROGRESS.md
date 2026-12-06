@@ -1193,3 +1193,18 @@
   stariji od lokalnog 1.4 kandidata; Android/Apple checkout i broj aktivnih
   plaćenih pretplatnika nisu dokazani. Nema potvrđenog organskog reach-a jer
   izvori analitike i društveni kanali nisu povezani.
+
+## 2026-12-06 — Search Console zahteva verifikaciju vlasništva
+
+- Direktno otvoren Search Console za URL-prefix property
+  `https://wortwelt.onrender.com/` pod prijavljenim Google nalogom
+  `ivicatrajkov702@gmail.com`. Console vraća „nemate pristup ovom proizvodu” i
+  nudi korak „Verifikujte vlasništvo”. Nisu menjana podešavanja niti pokrenuta
+  verifikacija.
+- Sada je precizno poznato zašto SEO metrike nisu dostupne: property nije
+  verifikovan za ovaj nalog. Impresije, klikovi, upiti i indeksaciono stanje
+  ostaju nepoznati. Sledeći korak je vlasnička verifikacija preko Search
+  Console-a; zatim možemo ponovo očitati organski učinak i prilagoditi postojeće
+  vodiče stvarnim pretragama.
+- Izvor: Search Console URL-prefix property, očitan 2026-12-06 u aktivnoj
+  korisničkoj sesiji. Samo pročitano stanje, bez spoljne izmene.
