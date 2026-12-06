@@ -1820,6 +1820,12 @@
   serverski potvrđen receipt. To ne dokazuje da native checkout ne radi, ali
   ne daje nezavisnu serversku potvrdu niti omogućava autoritativno objedinjeno
   stanje pretplate među uređajima.
+- Play Console snapshot od 6. decembra beleži produkcioni release 1.3 /
+  `versionCode 6`, dok je lokalni billing-enabled kandidat 1.4 /
+  `versionCode 7` i nije uploadovan. To je najverovatniji razlog što instalirana
+  Play verzija nema novi kupovni tok, ali bez poređenja potpisa/hash-a live AAB-a
+  ne proglašavati ga dokazanim uzrokom. Prvo poslati code 7 u zatvoreni test,
+  kupovinu proveriti Play license tester-om, pa tek zatim razmatrati produkciju.
 - Konzola potvrđuje konfiguraciju Google ponude (3,99 €/mesec, 7 dana probe,
   173 regiona); nije pronađen dokaz uspešne realne sandbox transakcije, Apple
   kupovine, otkazivanja/isteka, povraćaja ili restore-a. Apple prijava vraća
