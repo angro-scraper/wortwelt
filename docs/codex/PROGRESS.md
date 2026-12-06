@@ -114,3 +114,12 @@
 - Pripremljena su četiri nemačka objavna nacrta za roditelje (alfabet, prve reči, pisanje slova, zajedničko čitanje), sa vezama ka odgovarajućim besplatnim vodičima. Nacrti nisu objavljeni; nema spoljnog posta.
 - `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism src/organicMetadata.test.ts` — 1 fajl, 9/9 testova prošlo. `git diff --check` — prolazi.
 - `render.yaml` opisuje Static Site build `npm ci && npm run build` i `dist` publish folder, ali ne beleži dashboard branch/deploy status. Javni Render URL nije bio dostupan kroz web proveru; javna objava vodiča nije potvrđena i nije izvršen deploy.
+
+## 2026-12-06 — dodatna provera store listinga i Android sandbox okruženja
+
+- Ponovo otvoreni javni listingi: Apple App Store prikazuje WortWelt Premium kao In-App Purchase za 3,99 € u Nemačkoj i 7 dana probe; Google Play listing je dostupan i prikazuje 1+ preuzimanja, ali javna stranica ne potvrđuje da je Play billing transakcija uspešna.
+- `sdkmanager.bat --list_installed` potvrđuje instaliranu sliku `system-images;android-35;google_apis_playstore;x86_64`.
+- Napravljen je odvojen privremeni AVD `WortWelt_Subscription_QA` pod `%TEMP%\WortWelt-AndroidQA`; nijedan postojeći AVD profil nije menjan.
+- Emulator prvo nije mogao da kreira flag lock u zajedničkom `%USERPROFILE%\.android` direktorijumu (`error: 5`). Posle preusmeravanja emulator podataka u privremeni direktorijum, ADB i dalje nije mogao da pokrene daemon (`could not read ok from ADB Server`). Proces je završio; nije instalirana aplikacija i nije izvršena Play sandbox kupovina.
+- Zaključak ostaje nepromenjen: Apple in-app purchase i probni period postoje u javnom listing-u, a aplikacija sadrži native tok kupovine/restore, ali stvarna naplata, probni period i restore nisu potvrđeni ni na Apple sandbox-u ni na Google Play license tester-u. Listing ili prolazni unit test nisu dokaz uspešne transakcije.
+- Cilj je već aktivan: 10.000 first-time preuzimanja kao proxy dosega i 500 aktivnih plaćenih pretplata; trenutni iznosi pretplatnika nisu javno dostupni. Ne objavljivati nijedan broj aktivnih pretplata bez agregatnog izveštaja iz prodavnice.
