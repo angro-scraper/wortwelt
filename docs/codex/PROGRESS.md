@@ -457,3 +457,22 @@
 - Ovo je dokaz da je organski landing objavljen, ne dokaz indeksacije, organskog
   saobraćaja, instalacija ili pretplata. Search Console i prodajni KPI ostaju
   potrebni za merenje uticaja.
+
+## 2026-12-06 — Android emulator billing QA prepreka
+
+- `adb devices -l` kratkotrajno navodi stare emulatore, ali nema funkcionalnog
+  ADB endpoint-a. Server na podrazumevanom `127.0.0.1:5037` ne može da se
+  pokrene zbog zauzetog/rezervisanog porta; server na alternativnom portu 5038
+  se pokrene, ali nema povezanih uređaja.
+- SDK sadrži Play Store AVD `Pixel_7` (`google_apis_playstore`, Android 35), ali
+  njegovo pokretanje ne prolazi: emulator prijavljuje `error: 5` pri kreiranju
+  `C:\Users\49162\.android\emu-last-feature-flags.protobuf.lock`. Proces je
+  zaustavljen, bez menjanja ACL-a ili postojećih podataka AVD-a.
+- Nije moguće potvrditi Play billing ekran, cenu koju vraća Play Billing,
+  probni period u uređaju ni otključavanje Premium-a. Nije izvršena kupovina.
+- Sledeći bezbedan korak: vlasnik ili administrator treba da obezbedi
+  funkcionalan Play Store emulator/uređaj sa test nalogom ili izolovan AVD
+  direktorijum koji može da upisuje; zatim ponoviti test kupovine bez finalne
+  potvrde i odvojeno restore/entitlement testove.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` — 13 fajlova,
+  86/86 prolazi; regresije u lokalnom kodu nisu nađene.
