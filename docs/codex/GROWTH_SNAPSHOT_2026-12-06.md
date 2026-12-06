@@ -4,6 +4,8 @@
 **Cilj:** 10.000 korisnika i 500 aktivnih plaćenih pretplata  
 **Status:** cilj aktivan; brojke nisu potvrđene
 
+**Dodatno javno očitavanje:** 2026-12-06, direktni Google Play i App Store listingi.
+
 | Pokazatelj | Apple | Google Play | Zbir / napomena |
 | --- | ---: | ---: | --- |
 | Prva preuzimanja / first-time downloads | Nepoznato — App Store Connect nije očitan | Nepoznato — izveštaj „publika koja je instalirala“ nije isto što i first-time downloads | Nepoznato; ne može se porediti sa ciljem |
@@ -32,13 +34,20 @@
   To potvrđuje konfiguraciju proizvoda, ne izvršenu kupovinu, dostupnost
   naplate korisniku niti broj aktivnih pretplata/proba.
 - Javni Apple listing prikazuje verziju 1.2 (25. oktobar), IAP „WortWelt
-  Premium“ za 3,99 € i opis koji navodi 7 dana besplatno; ovo je potvrda
-  javnog metadata prikaza, ne transakcije, ispravnosti restore-a ni broja
-  aktivnih pretplata. App Store Connect je i dalje tražio prijavu, pa stvarni
-  billing/pretplatnički izveštaji nisu očitani.
-- Apple listing prikazuje jezik kao „EN Englisch“, iako je opis na nemačkom.
-  To je vidljiv ASO/localization problem koji treba proveriti u App Store
-  Connect-u; ne menjati listing bez dostupnog vlasničkog pristupa.
+  Premium“ za 3,99 € i opis koji navodi 7 dana besplatno. Listing trenutno
+  navodi iOS 15+, dakle ranije ITMS upozorenje o minimumu 14.0 više se ne
+  odražava u javnom zahtevu za kompatibilnost. Ovo ne potvrđuje transakciju,
+  restore niti broj pretplatnika; App Store Connect statistika nije očitana.
+- Apple listing i dalje prikazuje jezik kao „EN Englisch“, iako je opis na
+  nemačkom, a prikazuje i da nema dovoljno ocena za pregled. To su prioriteti
+  za ASO/localization i vidljiv društveni dokaz; korekcija zahteva vlasnički
+  App Store Connect pristup i nije automatski primenjena.
+- Direktni Google Play listing za `de.wortwelt.app` javno prikazuje `1+`
+  preuzimanja, datum ažuriranja 25. oktobar 2026. i potvrde developera „No
+  data shared with third parties“ / „No data collected“. Oznaka `1+` je širok
+  prag, ne tačan broj ljudi; za analitiku korisnika i dalje treba Play Console.
+  Javni opis na dohvaćenom engleskom storefront-u ne potvrđuje kako izgleda
+  nemačka lokalizacija listinga.
 - U ovoj sesiji Apple javni prikaz oglašava 7-dnevnu probu, ali nije moguće
   testirati checkout bez prijavljenog iOS/TestFlight uređaja.
 - Bez Search Console-a, izveštaja akvizicije i povezanog društvenog kanala
@@ -50,6 +59,9 @@
 
 - Google Play javni listing: https://play.google.com/store/apps/details?id=de.wortwelt.app
 - App Store javni listing: https://apps.apple.com/de/app/wortwelt/id6799439071
+- Direktno javno očitavanje oba listinga 2026-12-06: Play `1+` oznaka, bez
+  podataka o tačnom broju korisnika; App Store jezik „EN Englisch“, iOS 15+,
+  bez dovoljnog broja ocena za pregled i oferta 7 dana + 3,99 € mesečno.
 - WortWelt landing: https://wortwelt.onrender.com/deutsch-lernen/
 - Google Play Console: WortWelt aplikacija `de.wortwelt.app`, developerski
   dashboard i izveštaj za poslednjih 28 dana, očitano 2026-12-06.

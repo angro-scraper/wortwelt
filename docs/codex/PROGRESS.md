@@ -577,3 +577,8 @@
 - Pripremljena je i deljiva Open Graph slika koristeći postojeću WortWelt
   ilustraciju lisice. SEO test proverava punu sliku i large-image preview za
   X/Twitter; testovi/typecheck/build su ponovo uspešni nakon izmene.
+- Ponovo direktno očitani javni listingi: Google Play prikazuje `1+` (nije
+  tačan broj ljudi), a App Store prikazuje verziju 1.2, iOS 15+, „EN Englisch“,
+  7 dana probe + 3,99 €/mesec i nedovoljno ocena za pregled. Zabeleženo u
+  `docs/codex/GROWTH_SNAPSHOT_2026-12-06.md`; ovo ne zamenjuje ASC/Play
+  analitiku ni probnu transakciju.
