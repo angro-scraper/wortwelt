@@ -12,8 +12,10 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content="WortWelt" />
-    <meta property="og:image" content="https://wortwelt.onrender.com/images/wortwelt-fox-hero.png" />
-    <meta property="og:image:alt" content="Der freundliche WortWelt-Fuchs lädt Kinder zum Deutschlernen ein." />
+    <meta property="og:image" content="https://wortwelt.onrender.com/images/wortwelt-family-reading-social-portrait.png" />
+    <meta property="og:image:width" content="1122" />
+    <meta property="og:image:height" content="1402" />
+    <meta property="og:image:alt" content="Der orangefarbene WortWelt-Fuchs mit violetter Brille liest ein Bilderbuch an einem warm beleuchteten Tisch; daneben liegen bunte Karten." />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Deutsch spielerisch lernen für Kinder | WortWelt</title>
     <style>
@@ -24,21 +26,34 @@
       h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.12; margin: 12px 0; }
       h2 { margin-top: 32px; }
       .lead { font-size: 1.2rem; color: #53627d; }
+      .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); align-items: center; gap: 22px; }
+      .hero-art { width: 100%; max-width: 360px; justify-self: center; margin: 0; }
+      .hero-art img { display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 16px 38px #263b6724; }
+      .hero-art figcaption { margin-top: 8px; color: #65728a; font-size: .88rem; text-align: center; }
       li { margin: 8px 0; }
       a { color: #4438ca; }
       .button { display: inline-block; margin: 18px 8px 8px 0; padding: 12px 20px; border-radius: 16px; background: #5145df; color: white; font-weight: 800; text-decoration: none; }
       .secondary { background: #e9edff; color: #3026a8; }
       footer { margin-top: 36px; border-top: 1px solid #e8ebf3; padding-top: 18px; }
+      @media (max-width: 680px) { main { margin: 14px; padding: 20px; } .hero { grid-template-columns: minmax(0, 1fr); gap: 12px; } .hero-art { max-width: 420px; } }
     </style>
   </head>
   <body>
     <main>
-      <p class="brand">WORTWELT · DEUTSCH LERNEN</p>
-      <h1>Deutsch spielerisch lernen mit WortWelt</h1>
-      <p class="lead">Buchstaben entdecken, erste Wörter üben, Zahlen verstehen und Geschichten erleben – in einer kindgerechten Lernwelt für kleine Deutsch-Anfänger.</p>
-      <a class="button" href="/">WortWelt öffnen</a>
-      <a class="button secondary" href="https://play.google.com/store/apps/details?id=de.wortwelt.app" rel="noopener">WortWelt bei Google Play laden</a>
-      <a class="button secondary" href="https://apps.apple.com/de/app/wortwelt/id6799439071" rel="noopener">WortWelt im App Store laden</a>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="brand">WORTWELT · DEUTSCH LERNEN</p>
+          <h1 id="page-title">Deutsch spielerisch lernen mit WortWelt</h1>
+          <p class="lead">Buchstaben entdecken, erste Wörter üben, Zahlen verstehen und Geschichten erleben – in einer kindgerechten Lernwelt für kleine Deutsch-Anfänger.</p>
+          <a class="button" href="/">WortWelt öffnen</a>
+          <a class="button secondary" href="https://play.google.com/store/apps/details?id=de.wortwelt.app" rel="noopener">WortWelt bei Google Play laden</a>
+          <a class="button secondary" href="https://apps.apple.com/de/app/wortwelt/id6799439071" rel="noopener">WortWelt im App Store laden</a>
+        </div>
+        <figure class="hero-art">
+          <img src="/images/wortwelt-family-reading-social-portrait.png" alt="Der orangefarbene WortWelt-Fuchs mit violetter Brille liest ein Bilderbuch an einem warm beleuchteten Tisch; daneben liegen bunte Karten." width="1122" height="1402" fetchpriority="high" />
+          <figcaption>Zusammen entdecken, ganz ohne Zeitdruck.</figcaption>
+        </figure>
+      </section>
       <h2>Was Kinder mit WortWelt lernen</h2>
       <ul>
         <li>Das deutsche Alphabet mit Ä, Ö, Ü und ß kennenlernen.</li>

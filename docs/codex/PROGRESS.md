@@ -1262,3 +1262,26 @@
   prolazi. Potvrđeno je da je slika kopirana u `dist/images/`.
 - Ovo je spreman organski sadržaj, ne objava niti dokaz novih instalacija;
   metrike i cilj 10.000 korisnika / 500 pretplata ostaju nepromenjeni.
+
+## 2026-12-06 — nova ilustracija povezana sa javnim ulazom
+
+- Nova 4:5 ilustracija lisice sada je prikazana na `/deutsch-lernen/` uz
+  roditeljsku poruku i CTA-e ka obe prodavnice. Ista slika je postavljena kao
+  Open Graph preview za deljenje; deklarisane su stvarne dimenzije 1122×1402
+  i tekstualni opis slike.
+- Render dashboard potvrđuje servis `wortwelt` povezan sa GitHub repozitorijumom
+  `angro-scraper/wortwelt` i granom
+  `codex/autonomous-stabilization/wortwelt-subscription-links-20260913`, sa
+  Auto-Deploy uključenim. Pre promene je poslednji uspešan deploy bio commit
+  `fe11fad`, tako da je live stranica tada imala staru ilustraciju.
+- Regresiona provera je prvo pala na starom OG assetu/markup-u, pa prolazi posle
+  izmene: `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism
+  src/organicMetadata.test.ts` — 17 testova. `npm test -- --reporter=dot
+  --maxWorkers=1 --no-file-parallelism` prolazi: 13 fajlova / 96 testova.
+  `npm run build` prolazi, uključujući TypeScript i PWA; novi PNG je prisutan u
+  `dist/images/`; `git diff --check` prolazi.
+- Izmena je spremna za push na postojeću WortWelt deploy granu; javni deploy će
+  se proglasiti tek nakon provere Render statusa i stvarnog live markup-a.
+- Rast još nije izmeren niti dokazan: Search Console verifikacija i zvanični
+  društveni kanal i dalje nedostaju; korisnički/pretplatnički ciljevi ostaju
+  aktivni.

@@ -43,7 +43,7 @@ describe('WortWelt organische Suchmetapodaci', () => {
     const landing = readFileSync('static/deutsch-lernen/index.html', 'utf8');
     const sitemap = readFileSync('static/sitemap.xml', 'utf8');
     expect(landing).toContain('<html lang="de">');
-    expect(landing).toContain('<h1>Deutsch spielerisch lernen mit WortWelt</h1>');
+    expect(landing).toContain('<h1 id="page-title">Deutsch spielerisch lernen mit WortWelt</h1>');
     expect(landing).toContain('property="og:image"');
     expect(landing).toContain('name="twitter:card" content="summary_large_image"');
     expect(landing).toContain('href="/"');
@@ -219,5 +219,15 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(calendar).toContain('offiziellen Elternkanal');
     expect(existsSync(imagePath)).toBe(true);
     expect(readFileSync(imagePath).subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  });
+
+  it('povezuje novu lisicu sa roditeljskom landing stranicom i share preview-om', () => {
+    const landing = readFileSync('static/deutsch-lernen/index.html', 'utf8');
+
+    expect(landing).toContain('property="og:image" content="https://wortwelt.onrender.com/images/wortwelt-family-reading-social-portrait.png"');
+    expect(landing).toContain('<figure class="hero-art">');
+    expect(landing).toContain('src="/images/wortwelt-family-reading-social-portrait.png"');
+    expect(landing).toContain('width="1122" height="1402"');
+    expect(landing).toContain('alt="Der orangefarbene WortWelt-Fuchs mit violetter Brille liest ein Bilderbuch an einem warm beleuchteten Tisch; daneben liegen bunte Karten."');
   });
 });
