@@ -85,16 +85,14 @@ Kandidaten liegen innerhalb der Limits.
   bleibt mit 69 Zeichen im 80-Zeichen-Limit. Beides ist nur ein lokaler
   Vorschlag und wurde nicht in Play Console gespeichert.
 
-- Direkte Play-UI-Prüfung am 2026-12-06: Kurzbeschreibung und sichtbarer
-  Teaser behaupten keine Sprech-/Mikrofonfunktion. Eine frühere
-  Textextraktion zeigte den englischen Satz „A local speaking exercise is only
-  available after parental approval“, die vollständige öffentliche
-  Beschreibungssektion ließ sich bei der neuesten Kontrolle nicht öffnen.
-  Deshalb vor dem nächsten Play-Update die vollständige Beschreibung im
-  Console-Preview und im öffentlichen Listing abgleichen. Nur falls die
-  Sprechfunktion dort noch steht, durch den tatsächlichen Funktionsumfang
-  ersetzen; das wäre eine Eigentümeränderung im Play Console. Das Produkt
-  fordert keinen Mikrofonzugriff an.
+- Direkte Play-Listing-Gegenprobe am 2026-12-06 im öffentlich gerenderten
+  US-English-Storefront: Die vollständige Beschreibung enthält weiterhin
+  „A local speaking exercise is only available after parental approval“.
+  Das passt nicht zum aktuellen Produkt: Es gibt keine VoicePractice-Funktion
+  und keine Mikrofonberechtigung. Der deutsche Play-Storefront ließ sich mit
+  dem Web-Lesewerkzeug nicht öffnen; vor der Eigentümeränderung muss deshalb
+  die aktive `de-DE`-Lokalisierung zusätzlich in der Console-Preview geprüft
+  werden. Der obige deutsche Text lässt die unzutreffende Sprachübung weg.
 - Keine festen Preise in den Play-Beschreibungstext schreiben; die Storepreise
   unterscheiden sich nach Land. Preis und Probe dynamisch im Kaufdialog zeigen.
 - Vor Veröffentlichung Zeilen zu Probezeit/Auto-Verlängerung gegen die in Play
@@ -106,14 +104,14 @@ Kandidaten liegen innerhalb der Limits.
 ## Direkt bestätigte Listing-Hinweise — 2026-12-06
 
 - Apple DE zeigt öffentlich weiter `EN Englisch` als Sprache bei deutschem
-  Beschreibungstext. Die deutsche Store-Lokalisierung muss in App Store
-  Connect überprüft und nach Apple-Verarbeitung erneut kontrolliert werden.
-- Apple DE zeigt Version 1.2, iOS/iPadOS 15+, IAP 3,99 € und eine 7-Tage-Probe
-  in der Beschreibung. Das beweist keinen erfolgreichen Kauf oder aktive
-  Abonnenten.
-- Google Play UI zeigt `1+ Downloads`, Update 25.10.2026, Entwickler
-  `Amia Technologies`, deutschen Kurztext ohne Mikrofonversprechen und zwei
-  Screenshots. Ganze Beschreibung war in der Prüfung nicht lesbar.
+  Beschreibungstext. Es zeigt Version 1.2, iOS/iPadOS 15+, IAP 3,99 € und eine
+  7-Tage-Probe im Beschreibungstext. Das beweist keinen erfolgreichen Kauf
+  oder aktive Abonnenten.
+- Google Play öffentlich: Titel nur `WortWelt`, `1+` Downloads, zwei
+  Screenshots und Update 25.10.2026. Beim Live-Crawl war die ausgewählte
+  Storefront `United States (English)`; das deutsche Listing muss separat in
+  der Play Console Preview verifiziert werden. Keine exakte Gesamtzahl oder
+  eindeutige Nutzerzahl wird offengelegt.
 
 ## Quellen
 

@@ -1605,3 +1605,17 @@
   probu. App Store Connect provera je preusmerena na `authResult=FAILED`, pa
   ovog puta nije potvrđen svež Apple status; ni za jednu prodavnicu nema nove
   sandbox transakcije.
+- Javni store crawl 2026-12-06: Google Play URL se prikazao u `United States
+  (English)` storefront-u sa nazivom `WortWelt`, oznakom `1+`, poslednjim
+  ažuriranjem 25.10.2026. i potpunim engleskim opisom koji još obećava
+  „local speaking exercise“. Pokušaj eksplicitnog `hl=de&gl=DE` storefront-a
+  nije bio dostupan alatu, zato nema tvrdnje da je DE listing identičan.
+  Nemački Play draft već uklanja nepostojeću govornu vežbu.
+- Apple javni DE listing potvrđuje verziju 1.2 od 25.10.2026, jezik
+  `EN Englisch`, nemački opis sa 7 dana probe / 3,99 EUR i prikazanim
+  privacy/EULA URL-ovima; to ostaje lokalizacioni ASO problem, ne nova prijava.
+  Izvori: https://play.google.com/store/apps/details?id=de.wortwelt.app i
+  https://apps.apple.com/de/app/wortwelt/id6799439071.
+- Verifikacija ovog pregleda: `npm test` — 14 fajlova, 105 testova prošlo;
+  `npm run build` — TypeScript i Vite/PWA build prošli; `git diff --check` —
+  bez grešaka. Samo lokalna dokumentacija je promenjena, ne store listingi.
