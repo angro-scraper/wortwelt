@@ -33,6 +33,9 @@ describe('WortWelt PWA i native osnova', () => {
     expect(privacy).toContain('<title>WortWelt Datenschutz</title>');
     expect(privacy).toContain('keine Werbung');
     expect(privacy).toContain('kein Tracking');
+    expect(privacy).toContain('WortWelt verwendet kein Mikrofon');
+    expect(privacy).toContain('href="/support/"');
+    expect(privacy.toLowerCase()).not.toContain('slovolov');
   });
 
   it('native omoti koriste isti lokalni dist, bez udaljenog WebView URL-a', () => {

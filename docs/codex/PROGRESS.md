@@ -277,6 +277,20 @@
 - Posle ovog zapisa: `npm test -- --reporter=dot --maxWorkers=1
   --no-file-parallelism src/services/subscriptions.test.ts` — 1 fajl, 7/7;
   `npm run typecheck` — prošao; `git diff --check` — prošao.
+
+## 2026-12-06 — usklađivanje privacy funnel-a
+
+- Dodan je test-first regression za fizičku WortWelt privacy stranicu: mora da
+  vodi na WortWelt podršku, da tačno kaže da nema mikrofona i da ne pominje
+  Slovolov. Prvo pokretanje je palo na nedostajućem `/support/` linku.
+- Ispravljena je živa statička privacy stranica. Kontakt sada vodi na WortWelt
+  support, a tvrdnje o mikrofonu i privatnosti odgovaraju aktuelnom kodu
+  aplikacije. Ignorisani `public/` folder nije deo builda i nije menjan.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism
+  src/pwa.wortwelt.test.ts` — 10/10; puna baterija istom komandom bez putanje —
+  13 fajlova, 84/84; `npm run typecheck` — prošao; `npm run build` — prošao.
+- Deploy ove ispravke i provera javne `/privacy/` stranice slede nakon commita;
+  pretplata i organski rast ostaju zasebno neostvareni ciljevi.
 - Google Play i App Store listingi direktno dostupni su preko javnih URL-ova;
   četiri SEO vodiča iz nacrta za roditeljske objave nisu dostupni ovom web
   proverivaču, pa njihova javna dostupnost nije potvrđena (to samo po sebi nije
