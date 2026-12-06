@@ -1287,3 +1287,28 @@
 - Rast još nije izmeren niti dokazan: Search Console verifikacija i zvanični
   društveni kanal i dalje nedostaju; korisnički/pretplatnički ciljevi ostaju
   aktivni.
+
+## 2026-12-06 — ponovna provera billing-a i Android QA blokada
+
+- Ciljani testovi `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism src/services/subscriptions.test.ts
+  src/subscriptionDisclosure.test.tsx` prolaze: 2 fajla / 14 testova. Oni
+  pokrivaju prikaz ponude, verified/pending/cancelled/failed stanja, restore i
+  obelodanjivanje uslova. Ovo su testovi upravljačkog koda, ne StoreKit/Play
+  checkout transakcije.
+- Read-only `adb devices -l` nije mogao da pokrene ADB server (`failed to check
+  server version: cannot connect to daemon`); nije resetovan daemon i nije
+  diran trenutno otvoren Slovolov emulator. Zato nema novog uređajskog dokaza
+  za Google Play checkout.
+- Apple App Store Connect checkout nije ponovljen: u ovom toku nije dostupan
+  potvrđen iOS sandbox/TestFlight uređaj i korisnik. Stvarni trial, naplata,
+  restore i stanje pretplatnika i dalje su nepotvrđeni na obe platforme.
+- U lokalnom, Git-ignorisanom `.github/` sadržaju
+  uočen je Google Play AAB workflow koji referencira `SLOVOLOV_*` keystore
+  tajne i Slovolov naziv artefakta. Taj sadržaj nije praćen u Git-u, pa nije
+  forsiran u commit ni objavljen. Ne sme se koristiti za WortWelt potpisivanje;
+  potreban je odvojeni WortWelt upload ključ i zasebno versionisano odobrenje
+  pre nego što se napravi/pošalje Play AAB.
+- Organski cilj ostaje 10.000 korisnika i 500 aktivnih plaćenih pretplata;
+  broj korisnika i pretplatnika nema pouzdanu novu vrednost. Search Console
+  vlasništvo i zvanični roditeljski kanal još nisu dostupni.
