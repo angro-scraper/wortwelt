@@ -1239,3 +1239,8 @@
 - Izvori: direktni Google Play Console production i subscription stranice,
   direktni App Store Connect subscriptions ekran, Windows Android SDK
   preflight i lokalni test/build komandni izlazi; očitano 2026-12-06.
+- Jednokratna javna pretraga `site:wortwelt.onrender.com/deutsch-lernen
+  WortWelt` i `site:wortwelt.onrender.com/deutsches-alphabet WortWelt` nije
+  vratila rezultate. Ovo nije dovoljan dokaz da stranice nisu indeksirane;
+  Search Console vlasništvo i dalje nedostaje, pa impresije, upiti i stanje
+  indeksacije ostaju nepoznati.
