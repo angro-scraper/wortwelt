@@ -862,3 +862,8 @@
   Google Play `1+`, a aktivni korisnici/plaćene pretplate nepoznati. Metricool
   nema povezan WortWelt nalog, pa nije objavljen post; Google indeksiranje
   nije potvrđeno.
+- Verifikacija ove dokumentacione dopune: `npm test -- --reporter=dot
+  --maxWorkers=1 --no-file-parallelism` — 13 fajlova / 93 testa; `npm run
+  typecheck` — prošao; `$env:CI = 'true'; npm run build` — prošao, PWA precache
+  21 stavka; `git diff --check` — prošao nakon uklanjanja whitespace greške.
+  Izmene koda aplikacije nije bilo.
