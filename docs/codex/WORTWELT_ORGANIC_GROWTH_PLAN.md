@@ -34,6 +34,16 @@ slanje sitemap-a i status indeksacije nisu potvrđeni.
 
 ## Kanal 2 — konverzija na prodavnicama
 
+- **Apple lokalizacija je prioritet pre eksperimenata.** Javni nemački App Store
+  prikaz sadrži nemački opis, ali trenutno navodi „Sprache: Englisch“ i nema
+  dovoljno ocena za prikaz pregleda. To je javni listing, ne dokaz o lokalizaciji
+  unutar ASC-a; može zbuniti nemačke roditelje i otežati organsko otkrivanje.
+  U lokalnom native bundle-u `CFBundleDevelopmentRegion` i
+  `CFBundleLocalizations` već navode `de`, pa prvo treba proveriti/nadopuniti
+  **nemačku storefront lokalizaciju u App Store Connect-u**, a ne naslepo menjati
+  aplikacioni kod. Za nemački storefront koristiti postojeći paket
+  `store-listing/apple/de-DE/` i posle objave ponovo potvrditi javnu stranicu.
+  Javna stranica: [WortWelt — App Store DE](https://apps.apple.com/de/app/wortwelt/id6799439071).
 - U Play Console-u testirati jednu lokalizovanu nemačku varijantu ikone,
   grafike i screenshot-ova, sa jasnim prikazom stvarne vrednosti aplikacije.
   Menjati samo mali broj elemenata po eksperimentu; primarna metrika je
@@ -91,6 +101,9 @@ optimizacije samo za tražilicu: [Google Search SEO Starter Guide](https://devel
 4. **Izdanje:** Render sajt prati stariju granu, a novi branch push trenutno
    blokira DNS ka `github.com`. Ne predstavljati lokalni SEO ili UI rad kao
    aktivan javni sajt dok deploy nije proverен.
+5. **Apple ASO:** javni DE listing trenutno navodi engleski kao jedini jezik,
+   iako su opis i aplikacija na nemačkom; nema dovoljno ocena. ASC login nije
+   dostupan u ovoj sesiji, zato storefront lokalizacija nije menjana.
 
 Nijedan broj korisnika ili pretplatnika se ne može obećati: rezultat zavisi od
 stvarne distribucije, relevantnosti ponude, prodavničke konverzije i zadržavanja.

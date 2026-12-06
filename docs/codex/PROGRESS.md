@@ -1717,3 +1717,10 @@
   pretplate od proba, predlaže SEO/store-listing/referral eksperimente i
   beleži izvore zvaničnih Apple/Google/Search Central preporuka. To je plan,
   ne izvršena kampanja; nema slanja poruka ni objava.
+- Javni Apple DE listing read-only pregled pokazuje nemački opis, ali u polju
+  „Sprachen“ navodi samo engleski i nema dovoljan broj ocena za prikaz
+  pregleda. Lokalni iOS `Info.plist` već navodi `de` u
+  `CFBundleDevelopmentRegion` i `CFBundleLocalizations`; verovatno relevantniji
+  sledeći korak je potvrda/nedostajuća nemačka App Store Connect lokalizacija,
+  a ne nasumična izmena runtime koda. ASC login u ovoj sesiji vraća
+  `authResult=FAILED`, pa ništa nije menjano.
