@@ -1584,3 +1584,15 @@
 - Render produkciono podešavanje nije menjano: eksplicitni odgovor na pitanje
   o prebacivanju praćene grane i deploy-u nove WortWelt web verzije još nije
   stigao. To je nezavisno od lokalnog/testnog build dokaza.
+- Dijagnostika Android AAB putanje: lokalno postoji ignorisani
+  `.github/workflows/store-aab.yml`, ali `.github/` je isključen iz Git-a.
+  Fajl koristi Slovolov-nazvane upload tajne i Slovolov naziv artefakta, ne
+  priprema `android/keystore.properties` koji Gradle release očekuje, pa ne
+  dokazuje da postoji upotrebljiva WortWelt AAB putanja. Fajl je vraćen u
+  zatečeno stanje i nije dodat u repozitorijum; distribucija ostaje po
+  dogovorenom Android Studio toku. Nisu korišćene ni prikazane tajne.
+- Provere za prateći kod: privremeni test je dokazao lokalni workflow problem,
+  ali je uklonjen jer bi u čistom klonu test zavisio od ignorisanog fajla.
+  Puna `npm test -- --run` prolazi (14 fajlova / 105 testova),
+  `npm run build` i `git diff --check` prolaze. Potpisani AAB i Play upload
+  nisu pokrenuti; uređajski billing ostaje nepotvrđen.
