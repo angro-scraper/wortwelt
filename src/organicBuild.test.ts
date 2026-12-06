@@ -12,6 +12,8 @@ const completeFiles = [
   'index.html',
   'robots.txt',
   'sitemap.xml',
+  'share.js',
+  'share.css',
   'deutsch-lernen/index.html',
   'deutsches-alphabet/index.html'
 ];
@@ -32,5 +34,10 @@ describe('organski build artefakt', () => {
   it('zahteva robots i sitemap sa javnim WortWelt URL-om', () => {
     const errors = verifyOrganicOutput(completeFiles, sitemap, 'User-agent: *');
     expect(errors).toContain('robots.txt ne upućuje na javni WortWelt sitemap.');
+  });
+
+  it('ne prihvata build bez skripte i stila za roditeljsko deljenje', () => {
+    const errors = verifyOrganicOutput(completeFiles.filter((file) => file !== 'share.js'), sitemap, robots);
+    expect(errors).toContain('Nedostaje obavezni javni fajl: share.js');
   });
 });

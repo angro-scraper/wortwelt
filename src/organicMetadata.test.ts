@@ -79,6 +79,30 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(landing).not.toContain('facebook.com/tr');
   });
 
+  it('omogućava deljenje svakog roditeljskog vodiča bez analitike ili naloga', () => {
+    const guides = [
+      'static/deutsches-alphabet/index.html',
+      'static/erste-deutsche-woerter/index.html',
+      'static/buchstaben-schreiben/index.html',
+      'static/deutsche-geschichten/index.html',
+      'static/buchstaben-karten/index.html',
+      'static/deutsch-im-alltag/index.html'
+    ];
+    const shareScript = readFileSync('static/share.js', 'utf8');
+
+    for (const path of guides) {
+      const guide = readFileSync(path, 'utf8');
+      expect(guide, `${path} mora da ima dugme za deljenje`).toContain('data-share-guide');
+      expect(guide, `${path} mora da ima pristupačan status deljenja`).toContain('data-share-guide-status');
+      expect(guide, `${path} mora da učita zajednički share kod`).toContain('<script src="/share.js" defer></script>');
+    }
+
+    expect(shareScript).toContain('navigator.share');
+    expect(shareScript).toContain('navigator.clipboard.writeText');
+    expect(shareScript).not.toContain('google-analytics.com');
+    expect(shareScript).not.toContain('facebook.com/tr');
+  });
+
   it('nudi koristan vodič za nemačku abecedu sa canonical linkom i aktivnošću', () => {
     const guide = readFileSync('static/deutsches-alphabet/index.html', 'utf8');
     const sitemap = readFileSync('static/sitemap.xml', 'utf8');

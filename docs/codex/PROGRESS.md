@@ -1873,3 +1873,23 @@
   zakazana niti poslata. Za stvarnu organsku distribuciju potreban je vlasnikov
   pristup/povezivanje zvaničnog WortWelt kanala ili vlasničko odobrenje za drugi
   dozvoljeni kanal.
+
+## 2026-12-06 — deljenje besplatnih roditeljskih vodiča
+
+- Dodato je dugme za deljenje na šest besplatnih vodiča: nemačka abeceda, prve
+  reči, pisanje slova, priče, kartice za štampu i sedmodnevni plan za porodice.
+  Koristi Web Share API, a gde nije dostupan kopira kanonski URL u clipboard.
+- Tok ne šalje događaje analitici, ne dodaje kolačiće i ne traži nalog. Dugme se
+  prikaže samo kada browser podržava deljenje ili clipboard.
+- Regresioni test je prvo pao jer je nedostajala zajednička skripta; posle
+  implementacije `npm test -- --run src/organicMetadata.test.ts` prolazi (20/20).
+  `npm test -- --run` prolazi (15 fajlova / 114 testova).
+- Organski build guard sada zahteva `share.js` i `share.css` u `dist`, uz sve
+  sitemap stranice. Test koji simulira nedostajući JS prvo je pao; posle izmene
+  `scripts/verify-organic-build.mjs` prolazi. `npm run build` prolazi i javlja
+  `Organic build check passed (8 sitemap URLs)`; generisani artefakt uključuje
+  oba share resursa. `git diff --check` prolazi (samo očekivana LF/CRLF
+  upozorenja).
+- Ovo je spremno za objavu, ali samo lokalno na ovoj Codex grani; nije
+  potvrđen Render deploy, indeksacija ni organski rast. Ne pripisivati buduće
+  korisnike ovom zahvatu bez merenja i poređenja izvora.

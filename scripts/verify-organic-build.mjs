@@ -7,7 +7,7 @@ export function verifyOrganicOutput(filePaths, sitemapXml, robotsTxt) {
   const files = new Set(filePaths.map((file) => file.replaceAll('\\', '/').replace(/^\.\//, '')));
   const errors = [];
 
-  for (const required of ['index.html', 'robots.txt', 'sitemap.xml']) {
+  for (const required of ['index.html', 'robots.txt', 'sitemap.xml', 'share.js', 'share.css']) {
     if (!files.has(required)) errors.push(`Nedostaje obavezni javni fajl: ${required}`);
   }
 
