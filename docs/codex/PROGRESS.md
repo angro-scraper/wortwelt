@@ -481,3 +481,23 @@
   `emulator -accel-check` potvrđuju da x86_64 emulator ne može da startuje jer
   hardverska virtualizacija nije dostupna: Hyper-V / Windows Hypervisor
   Platform treba da budu omogućeni. Nije promenjena nijedna Windows funkcija.
+
+## 2026-12-06 — besplatne štampive kartice za organski funnel
+
+- Dodata je nemačka javna stranica `/buchstaben-karten/` sa svih 30 kartica
+  (A–Z, Ä, Ö, Ü, ß), primerima reči, kratkom roditeljskom aktivnošću i
+  štampom preko browser dijaloga. Sadržaj je dostupan bez naloga i bez
+  prikupljanja podataka; stranica vodi ka postojećim vodičima i store listingima.
+- Stranica je dodata u sitemap i povezana iz vodiča za nemačku abecedu.
+- Test-first: novi SEO test je prvo pao jer stranica nije postojala; posle
+  implementacije `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism`
+  prolazi sa 13 fajlova i 87/87 testova. `npm run typecheck` prolazi.
+- `npm run build` prolazi (Vite 7.3.6 i PWA generisanje; 20 precache stavki);
+  prvo pokretanje je izgradilo bundle ali nije završilo PowerShell sesiju,
+  ponovljeno sa `CI=true` završilo je sa exit code 0.
+- `git diff --check` prolazi; build artefakt `dist/buchstaben-karten/index.html`
+  je prisutan. Nije urađeno indeksiranje u Search Console-u, jer vlasnički
+  property/pristup nije potvrđen.
+- Ovo je organski sadržajni resurs, ne dokaz da ga je Google indeksirao niti da
+  donosi klikove, instalacije ili pretplate. Te metrike i dalje zahtevaju
+  Search Console / store analitiku i naredna poređenja.

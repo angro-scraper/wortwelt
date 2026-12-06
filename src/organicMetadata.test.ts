@@ -124,4 +124,18 @@ describe('WortWelt organische Suchmetapodaci', () => {
       );
     }
   });
+
+  it('nudi besplatne štampive kartice za svih 30 nemačkih slova', () => {
+    const cards = readFileSync('static/buchstaben-karten/index.html', 'utf8');
+    const sitemap = readFileSync('static/sitemap.xml', 'utf8');
+    expect(cards).toContain('<html lang="de">');
+    expect(cards).toContain('<h1>30 Buchstabenkarten zum Ausdrucken</h1>');
+    expect(cards).toContain('window.print()');
+    expect(cards.match(/class="letter-card"/g)).toHaveLength(30);
+    for (const letter of ['Ä', 'Ö', 'Ü', 'ß']) expect(cards).toContain(letter);
+    expect(cards).toContain('name="robots" content="index,follow"');
+    expect(cards).toContain('href="https://play.google.com/store/apps/details?id=de.wortwelt.app"');
+    expect(cards).toContain('href="https://apps.apple.com/de/app/wortwelt/id6799439071"');
+    expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/buchstaben-karten/</loc>');
+  });
 });
