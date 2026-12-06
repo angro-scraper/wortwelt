@@ -1484,3 +1484,10 @@
   kandidata, a Apple nema sandbox/TestFlight transakciju u dokazima. Za sada
   nije potvrđeno da checkout, 7-dnevna proba, restore ili naplata rade stvarnim
   nalogom na ijednoj platformi.
+- Organski ASO predlog: pošto lokalni Google Play naslov ostaje samo „WortWelt“,
+  dodat je testiran kandidat „WortWelt: Deutsch für Kinder“ (28/30 znakova) i
+  kratki opis „Deutsch lernen für Kinder: Buchstaben, Zahlen, Spiele und
+  Geschichten.“ (69/80 znakova). Kandidat je samo u nacrtu; nije unet u Play.
+  Regresioni test je prvo pao zbog nedostajućeg predloga, pa prolazi posle
+  izmene. `npm test -- --run` sada prolazi sa 14 fajlova / 103 testa, a
+  `git diff --check` prolazi. Nije izvršena objava.

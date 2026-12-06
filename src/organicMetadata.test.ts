@@ -4,6 +4,17 @@ import { describe, expect, it } from 'vitest';
 describe('WortWelt organische Suchmetapodaci', () => {
   const html = readFileSync('index.html', 'utf8');
 
+  it('sadrži Play naziv i kratki opis koji objašnjavaju nemačku dečju aplikaciju u limitima prodavnice', () => {
+    const draft = readFileSync('docs/codex/STORE_LISTING_DRAFT.md', 'utf8');
+    const title = draft.match(/\*\*App-Titel-Kandidat \(Google Play, 30 Zeichen max\.\)\*\*\n\n([^\n]+)/)?.[1] ?? '';
+    const shortDescription = draft.match(/\*\*Kurzer Play-Beschreibungstext \(80 Zeichen max\.\)\*\*\n\n([^\n]+)/)?.[1] ?? '';
+
+    expect(title).toBe('WortWelt: Deutsch für Kinder');
+    expect([...title].length).toBeLessThanOrEqual(30);
+    expect(shortDescription).toMatch(/Deutsch lernen für Kinder/i);
+    expect([...shortDescription].length).toBeLessThanOrEqual(80);
+  });
+
   it('koristi nemački jezik i opis namenjen nemačkim roditeljima', () => {
     expect(html).toMatch(/<html lang="de">/);
     expect(html).toContain('<title>Deutsch lernen für Kinder: Buchstaben &amp; Geschichten | WortWelt</title>');

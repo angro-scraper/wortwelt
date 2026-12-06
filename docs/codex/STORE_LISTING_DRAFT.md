@@ -5,6 +5,14 @@ ili App Store Connect.
 
 ## Google Play — nemački listing
 
+**App-Titel-Kandidat (Google Play, 30 Zeichen max.)**
+
+WortWelt: Deutsch für Kinder
+
+**Kurzer Play-Beschreibungstext (80 Zeichen max.)**
+
+Deutsch lernen für Kinder: Buchstaben, Zahlen, Spiele und Geschichten.
+
 **Kratak opis**
 
 Deutsch lernen für Kinder: Buchstaben, Schreiben, Spiele und Geschichten.
@@ -70,6 +78,12 @@ einholen. Apple und Google begrenzen App-Namen auf 30 Zeichen; die obigen
 Kandidaten liegen innerhalb der Limits.
 
 ## Prüfhinweise
+
+- Der Play-Titel ist derzeit nur „WortWelt“. Der Titelkandidat ergänzt die
+  Suchabsicht „Deutsch für Kinder“, bleibt mit 28 Zeichen im 30-Zeichen-Limit
+  und vermeidet ein unbelegtes Lernversprechen. Der kurze Beschreibungstext
+  bleibt mit 69 Zeichen im 80-Zeichen-Limit. Beides ist nur ein lokaler
+  Vorschlag und wurde nicht in Play Console gespeichert.
 
 - Direkte Play-UI-Prüfung am 2026-12-06: Kurzbeschreibung und sichtbarer
   Teaser behaupten keine Sprech-/Mikrofonfunktion. Eine frühere
