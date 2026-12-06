@@ -1841,3 +1841,9 @@
   prikazanom izveštaju. Nema dozvoljenog kanala za slanje objava/kontakata niti
   povezanog Search Console izveštaja, pa nema dokaza o rastu ka 10.000 korisnika
   i 500 aktivnih pretplata.
+- Read-only Metricool provera u trenutno izabranom brand kontekstu vraća da
+  nijedna društvena mreža nije povezana; identitet tog brenda nije bio potvrđen
+  kao WortWelt, pa se nalaz ne pripisuje proizvodu. Nijedna objava nije
+  zakazana niti poslata. Za stvarnu organsku distribuciju potreban je vlasnikov
+  pristup/povezivanje zvaničnog WortWelt kanala ili vlasničko odobrenje za drugi
+  dozvoljeni kanal.
