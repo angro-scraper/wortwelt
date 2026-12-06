@@ -208,4 +208,16 @@ describe('WortWelt organische Suchmetapodaci', () => {
       expect(guide, `${path} mora da koristi veliki preview format`).toContain('name="twitter:card" content="summary_large_image"');
     }
   });
+
+  it('čuva nov roditeljski post i proverljivu 4:5 WortWelt ilustraciju', () => {
+    const calendar = readFileSync('docs/codex/ORGANIC_CONTENT_CALENDAR.md', 'utf8');
+    const imagePath = 'static/images/wortwelt-family-reading-social-portrait.png';
+
+    expect(calendar).toContain('Ein ruhiger Start ins Deutschlernen zuhause');
+    expect(calendar).toContain('Kostenlose Ideen für Familien und die WortWelt-App: https://wortwelt.onrender.com/deutsch-lernen/');
+    expect(calendar).toContain(imagePath);
+    expect(calendar).toContain('offiziellen Elternkanal');
+    expect(existsSync(imagePath)).toBe(true);
+    expect(readFileSync(imagePath).subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  });
 });

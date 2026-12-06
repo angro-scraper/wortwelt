@@ -1244,3 +1244,21 @@
   vratila rezultate. Ovo nije dovoljan dokaz da stranice nisu indeksirane;
   Search Console vlasništvo i dalje nedostaje, pa impresije, upiti i stanje
   indeksacije ostaju nepoznati.
+
+## 2026-12-06 — pripremljen novi organski materijal
+
+- Kreirana je originalna vertikalna 4:5 ilustracija WortWelt lisice uz knjigu,
+  koristeći postojeću lokalnu maskotu samo kao identitetsku referencu. Asset je
+  sačuvan u `static/images/wortwelt-family-reading-social-portrait.png`.
+- Dodat je šesti nemački nacrt objave namenjen roditeljima, sa alt tekstom i
+  linkom ka `/deutsch-lernen/`. Nije objavljen; nedostaje potvrđen zvanični
+  roditeljski kanal i provera da li je javni link indeksiran.
+- Dodata je regresiona provera da nacrt, odredišni link i PNG asset ostanu
+  povezani. Ciljani test: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism src/organicMetadata.test.ts` — 16 testova prolazi.
+- Potpuna lokalna provera: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism` — 13 fajlova / 95 testova prolaze; `npm run build`
+  prolazi, uključujući TypeScript, Vite i PWA generisanje; `git diff --check`
+  prolazi. Potvrđeno je da je slika kopirana u `dist/images/`.
+- Ovo je spreman organski sadržaj, ne objava niti dokaz novih instalacija;
+  metrike i cilj 10.000 korisnika / 500 pretplata ostaju nepromenjeni.

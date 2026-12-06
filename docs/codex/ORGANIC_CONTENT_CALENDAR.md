@@ -73,6 +73,26 @@ Die kostenlosen Karten zum Ausdrucken: https://wortwelt.onrender.com/buchstaben-
 
 **Status:** erst nach Bestätigung des Render-Live-Deploys veröffentlichen.
 
+## Nedelja 6 — miran početak učenja
+
+**Naslov:** Ein ruhiger Start ins Deutschlernen zuhause
+
+Für Eltern: Eine kurze Deutschrunde muss kein Arbeitsblatt-Test sein. Wählt
+einen Buchstaben aus einem Bilderbuch, entdeckt gemeinsam ein vertrautes Wort
+und lasst danach Raum für eine Geschichte. Zehn entspannte Minuten sind ein
+Anfang — Pausen sind genauso in Ordnung.
+
+Kostenlose Ideen für Familien und die WortWelt-App: https://wortwelt.onrender.com/deutsch-lernen/
+
+**Bild:** `static/images/wortwelt-family-reading-social-portrait.png` — Hochformat
+4:5, eigens für WortWelt erstellt.
+
+**Alternativtext:** Der orangefarbene WortWelt-Fuchs mit violetter Brille liest
+ein Bilderbuch an einem warm beleuchteten Tisch; daneben liegen bunte Karten.
+
+**Status:** noch nicht veröffentlicht. Vor einer öffentlichen Veröffentlichung
+offiziellen Elternkanal und Live-Link prüfen.
+
 ## Uputstvo za objavljivanje i merenje
 
 - Pre objave vlasnik proverava ton, link i da li je sadržaj i dalje tačan.
