@@ -197,6 +197,13 @@ dostupnost za 2 korisnika. Zatvoreni test nema 1.4 kandidat; aktivni su stari
 trackovi iz septembra i jedan bez izdanja. Lokalni kandidat 1.4 / `versionCode
 7` nije vidljiv kao objavljeno test izdanje.
 
+**Sveža provera kanala:** ciljana tržišta produkcije su Austrija, Nemačka i
+Švajcarska. Pretplata je konfigurisana u 173 regiona, ali to ne povećava
+raspoloživost same aplikacije. Play početni pregled trenutno prikazuje `-` za
+akvizicije, prihod i aktivne mesečne uređaje; release ekran prikazuje 2
+instalacije za verziju 1.3. To su različiti prikazi/metrike i ne treba ih
+izjednačavati sa brojem jedinstvenih korisnika ili kupaca.
+
 **Apple, poslednjih 90 dana:** 17 first-time downloads, 2,3k impressions, 51
 product-page view, conversion rate 1,09% (daily average) i 13 updates. Proceeds,
 paying users, in-app purchases, active/paid subscription plans, offer starts i

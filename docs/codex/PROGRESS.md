@@ -1635,3 +1635,7 @@
   emulator za Slovolov, pa nije korišćen za WortWelt test. App Store Connect je
   preusmerio na `authResult=FAILED`; Apple pretplata i sandbox transakcija nisu
   sveže proverene.
+- Read-only prikaz zemalja na Google Play produkcionom kanalu pokazuje samo
+  Austriju, Nemačku i Švajcarsku (3 ciljana tržišta), dok sam proizvod
+  pretplate ima dostupnost u 173 regiona. Ova razlika je ograničenje dosega;
+  dostupnost aplikacije nije menjana.
