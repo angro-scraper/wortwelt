@@ -1013,3 +1013,21 @@
   ostaje nemerljiv bez početnih agregatnih konzolskih metrika i povezanog
   zvaničnog roditeljskog kanala; cilj 10.000 korisnika / 500 plaćenih
   pretplata ostaje aspiracioni, ne ostvaren rezultat.
+
+## 2026-12-06 — javna pretraga i listing provera
+
+- Direktni Google Play listing i dalje prikazuje `1+` (nije precizan broj
+  korisnika), update 25. oktobra 2026. i netačnu tvrdnju „local speaking
+  exercise“ iako aplikacija ne koristi mikrofon. Listing još nije ispravljen;
+  ovo je prioritet za vlasnički Store unos pre skaliranja promocije.
+- Zvanični nemački Apple listing danas potvrđuje verziju 1.2, iOS/iPadOS 15+,
+  cenu Premium 3,99 € i prikaz probnog perioda od 7 dana; prikazuje i jezik
+  „Englisch“, nema dovoljno ocena za pregled i donosi samo osnovno ime
+  „WortWelt“. Jezik lokalizacije listinga je zato važan ASO zadatak.
+- Pretraga `site:wortwelt.onrender.com WortWelt Deutsch lernen Kinder` nije
+  vratila nijednu WortWelt stranicu u dostupnim rezultatima. Ovo nije dokaz
+  neindeksiranja, ali potvrđuje da nemamo vidljiv SERP dokaz; Search Console
+  impresije i indeksacija ostaju nepoznati.
+- Javni listingi i njihova pretraga provereni su 2026-12-06; izvori su navedeni
+  u `docs/codex/ORGANIC_GROWTH_PLAN.md`. Nije menjano ništa u App Store
+  Connect-u, Play Console-u ili na Render-u.
