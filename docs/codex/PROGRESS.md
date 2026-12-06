@@ -799,3 +799,33 @@
   PNG ilustraciju (1122×1402; HTML width/height odgovaraju zaglavlju fajla);
   sitemap ruta vodiča već postoji. Javni deploy i indeksacija i dalje nisu
   potvrđeni, a društvena objava nije poslata.
+
+## 2026-12-06 — javni deploy i billing prepreke ponovo provereni
+
+- Render dashboard sada prikazuje `966bd94` kao `Live` za WortWelt Static Site,
+  na dozvoljenoj grani `codex/autonomous-stabilization/wortwelt-subscription-links-20260913`.
+- Javni `https://wortwelt.onrender.com/deutsches-alphabet/` nakon osvežavanja
+  prikazuje novu ilustraciju; HTML `<img>` se učitava kao 1122×1402 i ima
+  nemački alt tekst. Prva provera pre završetka deploy-a videla je staru
+  verziju; ponovljena provera kanoničke rute posle statusa `Live` potvrdila je
+  novu verziju. Indeksiranje u Google-u i dalje nije potvrđeno.
+- Javno očitavanje prodavnica istog dana: Google Play prikazuje `1+ Downloads`
+  i netačnu rečenicu o nepostojećoj govornoj vežbi; Apple prikazuje iOS 15+,
+  premium cenu 3,99 € i nemački tekst, ali je storefront jezik i dalje English.
+  Apple navodi da nema dovoljno ocena za pregled. Nije izmenjen nijedan listing.
+- Provera Android QA okruženja: APK postoji, ali `adb devices -l` ne uspeva;
+  Android Emulator prijavljuje da ne prepoznaje ADB putanju, a `adb nodaemon
+  server` prijavljuje da je `127.0.0.1:5037` zauzet. Pokušaj izolovanog porta
+  5039 takođe nije pokrenuo ADB. Nije zaustavljen niti menjan proces koji drži
+  port; zato nema instalacionog ili Play checkout testa.
+- Apple sandbox kupovina nije testirana. Javni IAP opis, kod i unit testovi ne
+  dokazuju uspešan checkout, podobnost za 7-dnevnu probu, restore ili aktivan
+  broj pretplatnika. Status ostaje `nepotvrđeno` za obe prodavnice.
+- Komande ovog očitavanja: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism` — 13 fajlova / 93 testa; `npm run typecheck` — prošao;
+  `$env:CI = 'true'; npm run build` — prošao, PWA precache 21 stavka.
+  Nijedna aplikaciona izmena nije napravljena u ovom očitavanju.
+- Organski cilj 10.000 korisnika / 500 aktivnih plaćenih pretplata ostaje
+  aktivan, bez verifikovanih početnih Store Console metrika. Nema povezanog
+  društvenog kanala niti Search Console podataka; nacrti i asset su pripremljeni,
+  ali nijedna objava nije poslata.
