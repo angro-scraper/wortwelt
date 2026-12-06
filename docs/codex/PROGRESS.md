@@ -829,3 +829,6 @@
   aktivan, bez verifikovanih početnih Store Console metrika. Nema povezanog
   društvenog kanala niti Search Console podataka; nacrti i asset su pripremljeni,
   ali nijedna objava nije poslata.
+- Javni `robots.txt` dozvoljava crawling i navodi `https://wortwelt.onrender.com/sitemap.xml`;
+  sitemap je dostupan i sadrži osam URL-ova (početna strana i sedam vodiča).
+  Ovo potvrđuje tehničko izlaganje URL-ova, ne Google indeksiranje ili rang.
