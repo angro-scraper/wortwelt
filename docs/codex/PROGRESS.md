@@ -1084,3 +1084,21 @@
 - Izmena je lokalna i još nije objavljena na Render-u. Nema dokaza da će
   naslov promeniti rangiranje; treba ga proveriti nakon javnog deploy-a i
   Search Console očitavanja.
+
+## 2026-12-06 — potvrđena Render objava i pretplatni rizik
+
+- Render servis `wortwelt` automatski je objavio commit
+  `3f90cb0181e220fb8844b17563b78ad318082ca3` sa statusom „Deploy succeeded | Live“
+  (6. decembar 2026, 15:59 CET). Produkcioni `https://wortwelt.onrender.com/`
+  vraća novu nemačku naslovnu stranicu i aplikacioni početni ekran. Time se
+  ispravlja prethodna napomena da naslov još nije objavljen; objava je sada
+  potvrđena, ali Search Console impresije/rangiranje ostaju nepoznati.
+- Render build log prijavio je 19 npm audit nalaza: 1 low, 7 moderate, 8 high,
+  3 critical. Nije pokrenut automatski `npm audit fix`; potrebno je pregledati
+  konkretne advisories i transitive putanje pre bezbedne nadogradnje.
+- Lokalni release AAB ostaje stari paket bez ID-a pretplate, dok noviji debug
+  paket ima ID. Izvršni kod registruje Google Play/Apple pretplatu i otključava
+  pristup samo posle verifikacije; unit testovi prolaze, ali nema dokazive
+  StoreKit/Play licencne transakcije. Release nije zamenjen niti poslat u
+  prodavnice. Sledeći bezbedan korak je test na instaliranom sandbox/licencnom
+  paketu; stvarnu kupovinu ne potvrđivati bez vlasnika.
