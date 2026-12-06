@@ -306,3 +306,41 @@
   dokaz da su nedostupni).
 - `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` — 13
   fajlova, 84/84 prošlo; `git diff --check` — prošao.
+
+## 2026-12-06 — revizija naplate i početnih metrika
+
+- Ponovljen audit `src/services/subscriptions.ts`: native tok registruje
+  `approved(transaction => transaction.finish())`; nema `transaction.verify()`,
+  `.verified()` listener-a niti `store.validator` endpoint-a. Zato ne možemo
+  da potvrdimo bezbedno proverenu kupovinu ili aktivnu pretplatu. Ovo samo po
+  sebi ne dokazuje da store nikada ne obradi plaćanje, ali aplikacija trenutno
+  nema dokazanu validaciju/entitlement proceduru za Android ni Apple.
+- Zvanična dokumentacija `cordova-plugin-purchase` v13 propisuje
+  `approved -> transaction.verify() -> verified -> receipt.finish()` i
+  validator servis. Google preporučuje backend validaciju purchase token-a;
+  Apple nudi App Store Server API / potpisane podatke transakcije. Ne šaljemo
+  receipt/token trećoj strani dok vlasnik ne potvrdi endpoint i obradu tih
+  podataka.
+- Google Play Console sesija ovog pregleda prikazuje samo lični developerski
+  profil ID `7856085751621195506`, koji nije istorijski WortWelt profil
+  `6025228147019082292`; taj profil u konzoli označen je kao uklonjen zbog
+  verifikacije naloga. Pošto su ID-jevi različiti, ovo nije dokaz da je
+  WortWelt nalog uklonjen. Pokušaj otvaranja starog WortWelt dashboard URL-a
+  preusmeren je na izbor profila; stvarni WortWelt brojevi nisu dostupni.
+- Javni Play listing prikazuje samo grubu oznaku `1+` preuzimanja; to nije broj
+  aktivnih ili jedinstvenih korisnika i ne prikazuje pretplatnike. Apple/Google
+  aktivne uređaje, first-time downloads i aktivne plaćene pretplate za ciljnu
+  aplikaciju ostavljamo kao `nepoznato` dok se ne otvore ispravne vlasničke
+  konzole.
+- Pregledana je organska landing stranica `/deutsch-lernen/`: ima direktne
+  Google Play i App Store CTA linkove, jasno navodi funkcije bez mikrofona/
+  oglasa i povezana je sa roditeljskim sadržajem. Sitemap sadrži pet javnih
+  ulaznih ruta. To dokazuje implementaciju ulaznog sadržaja, ne indeksaciju,
+  doseg niti instalacije.
+- Nema povezanih društvenih kanala u ranijem Metricool pregledu, pa nacrti
+  sadržaja nisu objavljeni i nema organske analitike. Ne tvrdimo da je cilj
+  10.000 korisnika/500 pretplata ostvaren; nema početne metrike.
+- Izvori za tok validacije pregledani 2026-12-06:
+  https://purchase.cordova.fovea.cc/introduction ;
+  https://developer.android.com/google/play/billing/security ;
+  https://developer.apple.com/documentation/appstoreserverapi .
