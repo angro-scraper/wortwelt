@@ -91,8 +91,11 @@ zahteva dečjih prodavnica.
 ## Granice i zavisnosti
 
 - Nijedna objava ili izmena store listinga nije poslata u ovom planu.
-- Render deploy ni javna dostupnost SEO stranica nisu potvrđeni; `render.yaml`
-  opisuje Static Site build, ali ne beleži dashboard branch/deploy status.
+- Javni Google Play listing i Render support/privacy stranice su dostupni.
+  Dostupnost `/deutsch-lernen/` i njegova indeksacija još nisu potvrđene.
+- `render.yaml` opisuje Static Site build, ali ne beleži dashboard branch/
+  deploy status; javna ruta sama po sebi ne dokazuje da je poslednji commit
+  deployovan.
 - Za Search Console, App Store Connect ili Play Console promene potrebni su
   odobren nalog/domen i potvrda vlasnika ako se radi o spoljašnjoj objavi.
 - Cilj 10.000/500 ostaje aktivan dok ga stvarni agregatni podaci ne potvrde.
@@ -109,3 +112,22 @@ zahteva dečjih prodavnica.
   vidljivom tekstu, odvojena od cene same aplikacije.
 - Ove izmene su lokalne. Nije potvrđen Render deploy, Search Console vlasništvo,
   indeksacija niti početni agregat iz prodavnica.
+
+## Provera javnih listinga — 2026-12-06
+
+- Google Play listing `de.wortwelt.app` trenutno prikazuje `1+` preuzimanja
+  (gruba javna oznaka, ne ciljna metrika), poslednje ažuriranje 25. oktobra
+  2026. i novosti za vizuelnu avanturu 1.2. Aktivne instalacije i pretplate
+  nisu javno prikazane.
+- Google Play opis i dalje kaže da postoji lokalna govorna vežba uz odobrenje
+  roditelja, ali živa privacy/support stranica i trenutni kod kažu da aplikacija
+  ne koristi mikrofon. To je netačan listing-tekst koji treba ispraviti u Play
+  Console-u; izmena nije poslata.
+- Apple listing prikazuje verziju 1.2, iOS/iPadOS 15+, IAP od 3,99 € u
+  Nemačkoj i 7-dnevnu probu opisanu u tekstu. Listing i dalje navodi jezik
+  English, iako je aplikacija na nemačkom; treba lokalizovati store metadata.
+- Brojevi first-time downloads za Apple, aktivnih uređaja i aktivnih plaćenih
+  pretplata na obe platforme nisu očitani iz vlasničkih konzola. Trenutni
+  javni indikator `1+` nije dovoljan da izračuna rast prema 10.000/500.
+- Metricool API i dalje javlja da za izabrani brand nema povezanih društvenih
+  mreža, pa ne može da objavi niti analizira zvanični WortWelt sadržaj.

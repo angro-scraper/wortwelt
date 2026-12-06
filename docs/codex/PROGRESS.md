@@ -193,3 +193,35 @@
 - Metricool brand proverom nije pronađena nijedna povezana društvena mreža;
   zato nema kanala za analitiku ili zakazivanje. Nije objavljena nijedna objava.
 - SEO izmene su lokalne; Render deploy i Google indeksacija nisu potvrđeni.
+
+## 2026-12-06 — javni listing i funnel status
+
+- Provereni su zvanični javni store listingi i linkovi sa samih listinga.
+  Google Play za `de.wortwelt.app` prikazuje `1+` downloads, ažuriran je
+  25. oktobra 2026. i prikazuje napomenu za verziju 1.2. To nije broj aktivnih
+  korisnika niti dokaz o pretplatama.
+- Google Play opis još tvrdi da aplikacija ima lokalnu govornu vežbu uz
+  roditeljsko odobrenje. Trenutne privacy/support stranice izričito navode da
+  mikrofon nije korišćen; aplikacija više nema mikrofon. Listing treba ispraviti
+  u Play Console-u, ali javni store metadata nije menjan.
+- Apple javni listing prikazuje 1.2, zahtev iOS/iPadOS 15+, Premium 3,99 € u
+  Nemačkoj i 7 dana probe; istovremeno listing prikazuje jezik English umesto
+  nemačkog. Nijedan od ovih javnih listinga ne prikazuje aktivne pretplatnike.
+- Žive Render privacy/support rute dostupne su preko Play listinga; direktni
+  SEO `/deutsch-lernen/` i Search Console indeksacija nisu potvrđeni.
+- `mcp__codex_apps__metricool_getbrandsettings` — brand nema povezane društvene
+  mreže; zakazivanje/objava i analitika zato nisu mogući. GitHub commit check i
+  push workflow lista za `6b4ccd0` prazni su, što nije dokaz Render deploy-a.
+- Android SDK navodi tri emulatora, uključujući namenski `emulator-5560`, ali
+  `adb shell` komande na njemu su ostale bez odgovora i prekinute bez izmene
+  emulatora. Nije pokrenut purchase flow. Za obe prodavnice i dalje važi:
+  transakcija/restore nisu runtime potvrđeni.
+- Sledeće konkretne stavke za vlasnika: povezati zvanični WortWelt roditeljski
+  kanal u Metricool, prijaviti namenski emulator Play license tester nalogom,
+  potvrditi sigurno odredište za transakcione tokene/receipt validaciju i
+  odobriti tačan tekst pre javne izmene Play/Apple listinga.
+- Javni izvori: https://play.google.com/store/apps/details?id=de.wortwelt.app ;
+  https://apps.apple.com/de/app/wortwelt/id6799439071 ;
+  https://wortwelt.onrender.com/support ; https://wortwelt.onrender.com/privacy/ .
+- Posle ovog dokumentacionog ažuriranja, `npm test -- --reporter=dot
+  --maxWorkers=1 --no-file-parallelism` — 13 fajlova, 84/84 prošlo.
