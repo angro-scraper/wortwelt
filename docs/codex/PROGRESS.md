@@ -1451,6 +1451,11 @@
   `PurchasePlugin.java` i `:app:assembleDebug`. Gradle je upozorio da AGP
   8.7.2 još nije testiran sa compileSdk 36; build ipak prolazi. Nije pokrenut
   drugi emulator niti store kupovina.
+- Iz lokalnog debug APK-a `aapt` potvrđuje package `de.wortwelt.app`,
+  `versionName=1.4`, `versionCode=7`, `compileSdkVersion=36` i uključenu
+  dozvolu `com.android.vending.BILLING`. Ovo potvrđuje sastavljanje native
+  kandidata i billing dozvole, ne ponudu dostupnu u Play Store-u, cenu, testnu
+  naplatu, trial podobnost ili restore.
 - Nije izvršena Store/Play/Render/social promena. Cilj 10.000 korisnika i 500
   aktivnih plaćenih pretplata ostaje aktivan; metrički napredak ostaje daleko od
   cilja i sa nepoznatim aktivnim korisnicima/platiocima.
