@@ -1688,3 +1688,26 @@
 - Posle ove istraživačke dopune ponovljeni `npm test -- --run` prolazi sa
   14 fajlova / 109 testova, `npm run build` prolazi (TypeScript + Vite/PWA),
   a `git diff --check` prolazi nakon uklanjanja jednog markdown trailing-space.
+- 2026-12-06 — nova read-only provera Play Console-a, nalog Ivica Trajkov:
+  pretplata `de.wortwelt.app.premium.monthly` i paket `premium-monthly` su
+  aktivni, mesečno se automatski obnavljaju i imaju dostupnost 173/173 regiona.
+  Za Nemačku je prikazana cena 3,99 EUR mesečno. Ponuda `trial-7d` je aktivna,
+  dostupna u 173/173 regiona, namenjena korisnicima koji nikada nisu imali ovu
+  pretplatu i sadrži 7 dana besplatnog probnog perioda. To potvrđuje Play
+  konfiguraciju; ne potvrđuje da je checkout uspeo niti da postoje aktivni
+  pretplatnici.
+- Ista provera za Apple App Store Connect preusmerava na login sa
+  `authResult=FAILED`, pa trenutni status Apple pretplate/transakcije nije
+  dostupan. Nije pokušavana prijava, promena ili slanje u prodavnici.
+- Lokalna ponovljena verifikacija: `npm test -- --run` — 14 test fajlova,
+  109 testova prošlo; `npm run build` — TypeScript, Vite i PWA service worker
+  uspešno izgrađeni; `git diff --check` — bez grešaka.
+- Android stvarni checkout i dalje nije testiran: namenski emulator nije
+  mogao da uspostavi zaseban ADB daemon na portu 5038 (`could not read ok from
+  ADB Server`). Postojeći `emulator-5554` je Slovolov QA i nije korišćen.
+  Nema dokaza o stvarnoj Android transakciji, StoreKit sandbox kupovini,
+  uspešnom restore-u, niti broju aktivnih platiša.
+- Organski rast ostaje bez povezane WortWelt društvene mreže u Metricool,
+  Search Console dokaza i kanalskih referral/konverzionih metrika. Nijedna
+  objava ili kontakt nije poslat; nije moguće pripisati instalacije organskim
+  kanalima. Ciljevi od 10.000 korisnika i 500 aktivnih pretplata nisu ostvareni.
