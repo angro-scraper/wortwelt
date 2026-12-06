@@ -1577,10 +1577,11 @@
   nijedan post. Za SEO/GSC live proveru web alat nije mogao da otvori Render
   URL-ove, pa je poslednje poznato stanje iz prethodnog snapshot-a, ne nova
   potvrda live dostupnosti.
-- Nova read-only provera Windows procesa nije našla pokrenut Android Studio,
-  emulator ili ADB. Ponovljeni `adb devices -l` nije vratio rezultat i
-  zaustavljen je kao naš sopstveni viseći proces; nema uređajskog checkout
-  dokaza. Apple StoreKit takođe nema novu sandbox/TestFlight transakciju.
+- Ponovljeni `adb devices -l` nije vratio rezultat i zaustavljen je kao naš
+  sopstveni viseći proces. Read-only CUA inventar potom je našao pokrenut
+  emulator `Slovolov_QA_Pixel_7_Clean_20261206:5554`; to nije WortWelt uređaj
+  i nije korišćen. Android Studio nije pokrenut; nema WortWelt checkout dokaza.
+  Apple StoreKit takođe nema novu sandbox/TestFlight transakciju.
 - Render produkciono podešavanje nije menjano: eksplicitni odgovor na pitanje
   o prebacivanju praćene grane i deploy-u nove WortWelt web verzije još nije
   stigao. To je nezavisno od lokalnog/testnog build dokaza.
