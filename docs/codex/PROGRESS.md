@@ -766,3 +766,18 @@
   i impresije; i obezbedi funkcionalan Android License Tester uređaj i iOS
   StoreKit sandbox/TestFlight nalog. Ne slati račune niti dodavati store tajne
   u Render bez posebne potvrde vlasnika.
+- Dodatna Android/iOS paket-provera: `npm run cap:sync` uspeo je; sync je
+  pronašao `cordova-plugin-purchase@13.18.0`, a release build helper nalaže
+  `VITE_COMMERCE_ENABLED=true` i odbija paket bez
+  `de.wortwelt.app.premium.monthly`. Isti ID se vidi u svežim Android/iOS
+  public JS bundle-ovima. Ovo dokazuje da je purchase kod uključen u native
+  web assets, ne da StoreKit/Play Billing handshake ili eligible free trial
+  uspeva na uređaju.
+- iOS native sync je završio sa upozorenjima: CocoaPods i `xcodebuild` nisu
+  instalirani, pa nije napravljen IPA ni proverena App Store transakcija.
+  Android `assembleDebug` nije stigao do Gradle taskova jer wrapper nije mogao
+  da razreši `services.gradle.org` (`UnknownHostException`). ADB daemon nije
+  mogao da startuje ni na portu 5037 ni na izolovanom 5038, pa nije instaliran
+  APK niti izvršena Play test kupovina. Unapred postojeći root `.gradle-home/`
+  i `.qa-android-avd-codex/` ostali su netaknuti; obrisan je samo prazan
+  `android/.gradle-home/wrapper` cache koji je napravio ovaj pokušaj.
