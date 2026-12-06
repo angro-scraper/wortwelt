@@ -42,6 +42,8 @@ describe('WortWelt organische Suchmetapodaci', () => {
     const sitemap = readFileSync('static/sitemap.xml', 'utf8');
     expect(landing).toContain('<html lang="de">');
     expect(landing).toContain('<h1>Deutsch spielerisch lernen mit WortWelt</h1>');
+    expect(landing).toContain('property="og:image"');
+    expect(landing).toContain('name="twitter:card" content="summary_large_image"');
     expect(landing).toContain('href="/"');
     expect(landing).toContain('href="/privacy"');
     expect(landing).toContain('href="https://play.google.com/store/apps/details?id=de.wortwelt.app"');

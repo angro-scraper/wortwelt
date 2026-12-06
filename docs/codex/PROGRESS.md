@@ -640,8 +640,8 @@
 ## 2026-12-06 — preview deljenja za roditeljske vodiče
 
 - Dodati su Open Graph naslov, opis, kanonski URL, ilustracija lisice i Twitter
-  large-image preview za četiri vodiča koji su ih ranije izostavljali; vodič
-  sa karticama je već imao ove oznake.
+  large-image preview za četiri vodiča koji su ih ranije izostavljali i za
+  roditeljsku landing stranicu; vodič sa karticama je već imao ove oznake.
 - Test-first regresioni test `svi roditeljski vodiči imaju potpun preview za
   deljenje` prvo je pao na nedostajućem `og:title`, a zatim prolazi.
 - Dokazi: `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism
