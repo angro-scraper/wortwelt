@@ -34,7 +34,8 @@ export default defineConfig({
           cacheableResponse: { statuses: [0, 200] }
         }
       }],
-      navigateFallback: '/index.html'
+      navigateFallback: '/index.html',
+      navigateFallbackDenylist: [/^\/(?:sitemap\.xml|robots\.txt)$/]
     }
   })],
   build: { sourcemap: true }

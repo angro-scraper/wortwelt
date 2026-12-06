@@ -705,3 +705,22 @@
 - Aktivni pretplatnici i realne Android/iOS kupovine i dalje nisu dokazani.
   Javno pretraživanje i lokalni testovi nisu zamena za testiranje prodavnice na
   uređaju.
+
+## 2026-12-06 — ispravka PWA fallback-a za robots i sitemap
+
+- Render dashboard prikazuje commit `720dc23` kao `Live`, a javna ruta
+  `/deutsch-im-alltag/` učitava novi sedmodnevni vodič.
+- Pri direktnom otvaranju `/sitemap.xml` u PWA-kontrolisanom browseru pojavio se
+  početni ekran aplikacije umesto XML-a. Uzrok je `navigateFallback: /index.html`
+  bez denylist-e za statične crawler resurse; `robots.txt` je bio izložen istom
+  riziku.
+- Test-first regresioni test prvo je pao jer u PWA konfiguraciji nije bilo
+  izuzetaka. Dodata je `navigateFallbackDenylist` za `/sitemap.xml` i
+  `/robots.txt`; produkcioni `dist/sw.js` sada sadrži očekivanu Workbox
+  `NavigationRoute` denylist-u. SEO/metadata test 13/13, PWA test 11/11,
+  kompletan paket 13 fajlova/92 testa, typecheck, `CI=true npm run build`
+  (precache 21 stavka) i `git diff --check` prolaze.
+- Ova korekcija je lokalna i još čeka dozvoljeni WortWelt Render deploy; nakon
+  toga proveriti sitemap preko browsera bez starog service-worker keša.
+- I dalje nema Search Console podataka, Android/iOS transakcije ni broja
+  pretplata. Goal od 10.000 korisnika i 500 plaćenih pretplata ostaje aktivan.

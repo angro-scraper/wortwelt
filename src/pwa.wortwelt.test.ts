@@ -21,6 +21,12 @@ describe('WortWelt PWA i native osnova', () => {
     expect(vite).toContain('wortwelt-icon-512.png');
   });
 
+  it('ne zamenjuje sitemap i robots.txt PWA početnom stranicom', () => {
+    const vite = read('vite.config.ts');
+    expect(vite).toContain('navigateFallbackDenylist');
+    expect(vite).toContain('/^\\/(?:sitemap\\.xml|robots\\.txt)$/');
+  });
+
   it('preusmerava javne privacy i support rute na PWA ulaz na Renderu', () => {
     const render = read('render.yaml');
     expect(render).toContain('type: rewrite');
