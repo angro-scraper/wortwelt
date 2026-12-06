@@ -48,6 +48,11 @@
   prag, ne tačan broj ljudi; za analitiku korisnika i dalje treba Play Console.
   Javni opis na dohvaćenom engleskom storefront-u ne potvrđuje kako izgleda
   nemačka lokalizacija listinga.
+- Isti engleski Google Play opis i dalje obećava lokalnu vežbu govora posle
+  roditeljskog odobrenja, ali trenutni kod/testovi potvrđuju da `VoicePractice`
+  ne postoji i da se ne traži mikrofon. To je konkretna neusklađenost store
+  teksta sa proizvodom; ispravljen engleski predlog je dodat u
+  `docs/codex/STORE_LISTING_DRAFT.md`, a vlasnik treba da ga unese u Play Console.
 - U ovoj sesiji Apple javni prikaz oglašava 7-dnevnu probu, ali nije moguće
   testirati checkout bez prijavljenog iOS/TestFlight uređaja.
 - Bez Search Console-a, izveštaja akvizicije i povezanog društvenog kanala

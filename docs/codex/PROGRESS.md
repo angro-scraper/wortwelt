@@ -582,3 +582,7 @@
   7 dana probe + 3,99 €/mesec i nedovoljno ocena za pregled. Zabeleženo u
   `docs/codex/GROWTH_SNAPSHOT_2026-12-06.md`; ovo ne zamenjuje ASC/Play
   analitiku ni probnu transakciju.
+- Javni engleski Google Play opis još obećava vežbu govora koju aplikacija više
+  nema (izvorni test proverava odsustvo `VoicePractice` i dozvole za mikrofon).
+  Dodat je tačan zamenski tekst u `docs/codex/STORE_LISTING_DRAFT.md`. Listing
+  u konzoli nije menjan.

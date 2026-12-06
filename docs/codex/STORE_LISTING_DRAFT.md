@@ -74,6 +74,15 @@ Kandidaten liegen innerhalb der Limits.
 - Mikrofon-/Sprechübungsversprechen aus dem aktuellen Play-Text entfernen:
   App und Privacy-/Support-Seiten sagen, dass keine Mikrofonberechtigung
   verwendet wird.
+- Die am 2026-12-06 öffentlich abrufbare englische Google-Play-Fassung sagt
+  ausdrücklich: „A local speaking exercise is only available after parental
+  approval.“ Im aktuellen Repository gibt es keine `VoicePractice`-Komponente
+  und der Regressionstest verlangt deren Abwesenheit. Diese Aussage daher
+  nicht nur abschwächen, sondern durch die echte Funktion ersetzen. Vorschlag
+  für den englischen Store-Text: „Children explore the German alphabet,
+  practise tracing letters, count to 100 and enjoy short stories. Learning
+  progress stays on the device. No account, ads, tracking or microphone access.“
+  Das ist ein Owner-Schritt im Play Console; hier nicht extern geändert.
 - Keine festen Preise in den Play-Beschreibungstext schreiben; die Storepreise
   unterscheiden sich nach Land. Preis und Probe dynamisch im Kaufdialog zeigen.
 - Vor Veröffentlichung Zeilen zu Probezeit/Auto-Verlängerung gegen die in Play
