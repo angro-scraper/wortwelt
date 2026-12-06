@@ -79,3 +79,17 @@ proverom. Ne tvrdimo da je tekst ispravljen dok se listing javno ne osveži.
 - Organski cilj ostaje 10.000 korisnika i 500 aktivnih pretplata. Trenutna
   javna metrika je samo `1+ Downloads` na Google Play-u; broj korisnika i
   aktivnih pretplata je nepoznat i zahteva agregatni izvoz iz konzola.
+
+## Novije javno očitavanje — 6. decembar 2026.
+
+- Play UI: `1+ Downloads`, update 25.10.2026, dve slike, developer
+  `Amia Technologies`, kratki opis bez mikrofona/govorne vežbe i deklaracije
+  „Keine Daten erhoben/geteilt“. Neuspelo je otvoriti celu sekciju opisa, zato
+  ranije pronađena tvrdnja o govornoj vežbi nije potvrđena kao trenutni javni
+  tekst.
+- App Store DE: verzija 1.2 (25. oktobar), iOS/iPadOS 15+, 3,99 € IAP,
+  sedmodnevna proba u opisu, jezik English. Nema dovoljno ocena za rezime.
+- Nijedan javni listing ne pokazuje broj aktivnih pretplatnika niti validira
+  checkout. `1+` nije merilo cilja 10.000 korisnika.
+- Provereno: https://play.google.com/store/apps/details?id=de.wortwelt.app&hl=de
+  i https://apps.apple.com/de/app/wortwelt/id6799439071.

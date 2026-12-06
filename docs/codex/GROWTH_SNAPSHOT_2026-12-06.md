@@ -140,3 +140,25 @@ koji profil/permission nedostaje.
   proizvodu” i nudi verifikaciju vlasništva. To potvrđuje da SEO upiti, klikovi,
   impresije i indeksacija nisu dostupni ovom nalogu. Verifikacija nije pokrenuta;
   potreban je vlasnikov korak u Google-u.
+
+## Novije direktno javno očitavanje — 2026-12-06
+
+- Google Play UI prikazuje WortWelt, `1+ Downloads`, poslednje ažuriranje
+  25.10.2026, dva screenshota, developer `Amia Technologies`, i deklaracije
+  „Keine Daten erhoben“ / „Keine Daten werden mit Drittunternehmen geteilt“.
+  Kratki opis glasi „Deutsch für Kinder: Buchstaben, Schreiben, Spiele,
+  Geschichten – ohne Werbung.“ Ovo je bolji/noviji dokaz od ranijeg tekstualnog
+  indeksnog očitavanja koje je navelo govornu vežbu.
+- Puna Play sekcija „Über diese App“ nije uspela da se otvori tokom ovog
+  očitavanja, pa tvrdnju o mikrofonu u punom opisu treba smatrati
+  **nepotvrđenom**, ne već ispravljenom. Raniji zapis ostaje istorijski trag,
+  ali nije dokaz trenutnog punog teksta.
+- Direktna nemačka App Store stranica prikazuje verziju 1.2 (25. oktobar),
+  iOS/iPadOS 15+, IAP `WortWelt Premium` po 3,99 €, sedmodnevnu probu opisanu u
+  metapodacima, jezik `EN Englisch` i nedovoljno ocena za rezime. Ovo potvrđuje
+  javni listing i ponudu, ne kupovinu ili aktivne pretplate.
+- Play `1+` ostaje samo širok javni prag. Broj korisnika, store conversion,
+  aktivne probe i plaćene pretplate nisu javno očitani; cilj 10.000/500 ostaje
+  bez pouzdane početne vrednosti.
+- Izvori: https://play.google.com/store/apps/details?id=de.wortwelt.app&hl=de
+  i https://apps.apple.com/de/app/wortwelt/id6799439071.

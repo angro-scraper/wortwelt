@@ -1336,3 +1336,23 @@
 - Cilj ostaje aktivan. Sledeći merljiv korak zahteva: vlasnički GSC verifikacioni
   fajl ili nalog (bez deljenja lozinke), jedan WortWelt uređaj/tester po platformi
   sa sandbox/test access-om, i agregatne prodavnica metrike sa istim periodom.
+
+## 2026-12-06 — direktna provera javnih prodavnica i ispravka listing audita
+
+- Direktni Google Play UI prikazuje `1+ Downloads`, update 25.10.2026, dva
+  screenshota, developer `Amia Technologies`, kratak nemački opis bez
+  mikrofonske/govorne funkcije, i deklaracije „Keine Daten erhoben“ / „Keine
+  Daten werden mit Drittunternehmen geteilt“. Dugme pune sekcije opisa se nije
+  otvorilo; raniji nalaz da puna verzija opisuje govornu vežbu zato trenutno
+  nije potvrđen. Ažurirani su snapshot, organic plan i listing audit da ne daju
+  zastareo zaključak kao činjenicu.
+- Javni App Store DE prikazuje WortWelt 1.2 (25. oktobar), iOS/iPadOS 15+,
+  Premium IAP 3,99 €, 7-dnevnu probu u opisu, nedovoljno ocena za rezime i
+  lokalizaciju jezika `EN Englisch`. To je konkretna ASO mana; nije bilo izmene
+  App Store Connect metapodataka.
+- Storelisting nacrt sada razdvaja potvrđeni kratki Play opis od
+  nepotvrđene pune verzije i predlaže proveru Console preview-a umesto da traži
+  slepu izmenu.
+- Provere posle dokumentacionih izmena: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism` prolazi (13 fajlova / 96 testova), `npm run build`
+  prolazi, `git diff --check` prolazi. Nije izvršena store/social spoljna izmena.

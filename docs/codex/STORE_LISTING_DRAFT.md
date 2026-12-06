@@ -71,18 +71,16 @@ Kandidaten liegen innerhalb der Limits.
 
 ## Prüfhinweise
 
-- Mikrofon-/Sprechübungsversprechen aus dem aktuellen Play-Text entfernen:
-  App und Privacy-/Support-Seiten sagen, dass keine Mikrofonberechtigung
-  verwendet wird.
-- Die am 2026-12-06 öffentlich abrufbare englische Google-Play-Fassung sagt
-  ausdrücklich: „A local speaking exercise is only available after parental
-  approval.“ Im aktuellen Repository gibt es keine `VoicePractice`-Komponente
-  und der Regressionstest verlangt deren Abwesenheit. Diese Aussage daher
-  nicht nur abschwächen, sondern durch die echte Funktion ersetzen. Vorschlag
-  für den englischen Store-Text: „Children explore the German alphabet,
-  practise tracing letters, count to 100 and enjoy short stories. Learning
-  progress stays on the device. No account, ads, tracking or microphone access.“
-  Das ist ein Owner-Schritt im Play Console; hier nicht extern geändert.
+- Direkte Play-UI-Prüfung am 2026-12-06: Kurzbeschreibung und sichtbarer
+  Teaser behaupten keine Sprech-/Mikrofonfunktion. Eine frühere
+  Textextraktion zeigte den englischen Satz „A local speaking exercise is only
+  available after parental approval“, die vollständige öffentliche
+  Beschreibungssektion ließ sich bei der neuesten Kontrolle nicht öffnen.
+  Deshalb vor dem nächsten Play-Update die vollständige Beschreibung im
+  Console-Preview und im öffentlichen Listing abgleichen. Nur falls die
+  Sprechfunktion dort noch steht, durch den tatsächlichen Funktionsumfang
+  ersetzen; das wäre eine Eigentümeränderung im Play Console. Das Produkt
+  fordert keinen Mikrofonzugriff an.
 - Keine festen Preise in den Play-Beschreibungstext schreiben; die Storepreise
   unterscheiden sich nach Land. Preis und Probe dynamisch im Kaufdialog zeigen.
 - Vor Veröffentlichung Zeilen zu Probezeit/Auto-Verlängerung gegen die in Play
@@ -90,6 +88,18 @@ Kandidaten liegen innerhalb der Limits.
 - Apple empfiehlt relevante, nicht duplizierte Suchbegriffe und untersagt
   fremde App-Namen oder irrelevante Keywords. Die Apple-Zeichenlimits sind
   lokalisiert; Keywords auf Byte-Limit prüfen.
+
+## Direkt bestätigte Listing-Hinweise — 2026-12-06
+
+- Apple DE zeigt öffentlich weiter `EN Englisch` als Sprache bei deutschem
+  Beschreibungstext. Die deutsche Store-Lokalisierung muss in App Store
+  Connect überprüft und nach Apple-Verarbeitung erneut kontrolliert werden.
+- Apple DE zeigt Version 1.2, iOS/iPadOS 15+, IAP 3,99 € und eine 7-Tage-Probe
+  in der Beschreibung. Das beweist keinen erfolgreichen Kauf oder aktive
+  Abonnenten.
+- Google Play UI zeigt `1+ Downloads`, Update 25.10.2026, Entwickler
+  `Amia Technologies`, deutschen Kurztext ohne Mikrofonversprechen und zwei
+  Screenshots. Ganze Beschreibung war in der Prüfung nicht lesbar.
 
 ## Quellen
 

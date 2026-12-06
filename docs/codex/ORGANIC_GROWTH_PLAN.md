@@ -204,3 +204,18 @@ zahteva dečjih prodavnica.
   indeksacija i aktivni korisnici/pretplatnici nisu poznati. Dozvoljeni sledeći
   korak je povezivanje zvaničnog roditeljskog društvenog kanala i Search Console
   naloga, zatim agregatno mesečno merenje; bez profila nema javnog objavljivanja.
+
+## Korekcija posle direktnog UI očitavanja — 2026-12-06
+
+- Google Play direktna nemačka stranica prikazuje 1+ Downloads, update
+  25.10.2026, kratki opis bez tvrdnje o govornoj vežbi, developer
+  `Amia Technologies`, i deklaracije „Keine Daten erhoben“ / „Keine Daten
+  werden mit Drittunternehmen geteilt“.
+- Puna Play store-description sekcija nije mogla da se proširi; stoga raniji
+  nalaz o zastareloj mikrofon/govornoj tvrdnji nije ponovo potvrđen i treba ga
+  tretirati kao nepoznat dok vlasnik ne proveri Console preview/public listing.
+- App Store DE uživo prikazuje iOS 15+, verziju 1.2, 3,99 € IAP i 7 dana u
+  nemačkom opisu, ali je jezik listinga i dalje English. Ovo je potvrđen ASO
+  prioritet; ispravka zahteva App Store Connect, nije poslata.
+- Nema novog očitavanja prodavnica/pretplata ni GSC metrike; ne menjati rastuću
+  strategiju dok ne dobijemo impresije, store visits/installs i plaćene kohorte.
