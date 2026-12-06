@@ -123,3 +123,33 @@
 - Emulator prvo nije mogao da kreira flag lock u zajedničkom `%USERPROFILE%\.android` direktorijumu (`error: 5`). Posle preusmeravanja emulator podataka u privremeni direktorijum, ADB i dalje nije mogao da pokrene daemon (`could not read ok from ADB Server`). Proces je završio; nije instalirana aplikacija i nije izvršena Play sandbox kupovina.
 - Zaključak ostaje nepromenjen: Apple in-app purchase i probni period postoje u javnom listing-u, a aplikacija sadrži native tok kupovine/restore, ali stvarna naplata, probni period i restore nisu potvrđeni ni na Apple sandbox-u ni na Google Play license tester-u. Listing ili prolazni unit test nisu dokaz uspešne transakcije.
 - Cilj je već aktivan: 10.000 first-time preuzimanja kao proxy dosega i 500 aktivnih plaćenih pretplata; trenutni iznosi pretplatnika nisu javno dostupni. Ne objavljivati nijedan broj aktivnih pretplata bez agregatnog izveštaja iz prodavnice.
+
+## 2026-12-06 — runtime provera pretplate, Android
+
+- Android SDK ima Google Play system image API 35. Pokrenut je namenski AVD
+  `WortWelt_Subscription_QA` na `emulator-5560`; postojeći AVD profili nisu
+  menjani. AVD je podignut softverskim GPU režimom nakon problema sa Intel
+  OpenGL drajverom.
+- `npm run cap:sync` — prošao; `android/gradlew.bat assembleDebug --no-daemon
+  --console=plain` iz `android/` — `BUILD SUCCESSFUL` (88 zadataka). Gradle
+  prijavljuje upozorenje da AGP 8.7.2 nije testiran sa compileSdk 36 i postojeće
+  upozorenje za deprecated API u PurchasePlugin.
+- Debug APK WortWelt 1.3, `versionCode 6`, paket `de.wortwelt.app`, uspešno je
+  instaliran samo na namenski QA AVD; pokretanje `de.wortwelt.app.MainActivity`
+  je evidentirano u ActivityManager logu. Play Store paket je prisutan.
+- Stvarna Play ponuda/cena i kupovina još nisu proverene: AVD nije prijavljen
+  na Play license tester nalog. Na emulatoru je ostavljeno njegovo ADB putanja
+  upozorenje; vlasniku je zatraženo da ga zatvori i prijavi se nalogom koji je
+  dodat kao license tester. Nije pokrenuta kupovina niti je moguće naplatiti
+  stvarni novac ovim testom.
+- Ponovljena lokalna provera: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism` — 13 fajlova, 84/84 prošlo; `npm run typecheck` —
+  prošao; `git diff --check` — prošao.
+- Apple listing potvrđuje dostupnost proizvoda/ponude, ne transakciju. IPA,
+  TestFlight sandbox kupovina i restore nisu provereni: ovo Windows okruženje
+  nema Xcode/CocoaPods, a nema potvrđene sandbox transakcije sa Apple uređaja.
+  Zaključak za obe prodavnice zato ostaje „transakcija nije dokazana”, ne
+  „pretplata radi”.
+- Aktivni cilj je nepromenjen: 10.000 first-time preuzimanja kao proxy dosega i
+  500 aktivnih plaćenih pretplata. To nije ostvarena metrika; trenutne brojke
+  moraju se očitati agregatno iz Play Console i App Store Connect-a.
