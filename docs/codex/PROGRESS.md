@@ -893,3 +893,26 @@
   i proverene HTTPS linkove ka Google Play (`de.wortwelt.app`) i App Store
   (`id6799439071`). Dakle objava je aktivna; prvi zastareo prikaz nije bio
   trenutni server HTML. Organski efekat/konverzija još nisu izmereni.
+
+## 2026-12-06 — dodatna provera naplate
+
+- Aktuelni lokalni Android debug artefakt `android/app/build/outputs/apk/debug/app-debug.apk`
+  ima `applicationId` `de.wortwelt.app`, `versionName` 1.3 i `versionCode` 6
+  (prema `output-metadata.json`, izmena 6. decembra). Izveštaj spajanja
+  manifesta uključuje `com.android.vending.BILLING` i zavisnost Google Play
+  Billing 9.0.0. Ovo je dokaz za lokalni debug paket, ne za transakciju niti
+  nužno za paket dostupan korisnicima.
+- Sačuvani release `app-release.aab` je od 25. oktobra 2026; bez čitanja
+  produkcionog paketa iz Play Console-a ne može se potvrditi da li se poklapa sa
+  današnjim debug kodom. ADB server nije se pokrenuo (`adb.exe: failed to check
+  server version: cannot connect to daemon`), a u ovoj sesiji nema aktivnog
+  WortWelt emulatora; aktivni emulator je za Slovolov i nije korišćen.
+- Direktni Play Console URL za poznati WortWelt developer/app ID u `/u/0` i
+  `/u/2` vratio je izbor developer naloga. Jedini izabrani profil pokazuje da
+  su profil i aplikacije uklonjeni 12. septembra 2024; nije potvrđeno da je to
+  WortWelt nalog, pa status WortWelt aplikacije/pretplate ostaje nepoznat.
+- Apple pretplata ima ranije očitanu konfiguraciju, ali ovaj lokalni pregled ne
+  sadrži sandbox/StoreKit transakciju; Apple checkout i dalje nije potvrđen.
+- Verifikacija lokalnog koda: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism` — 13 fajlova / 94 testa; `npm run typecheck` — prošao;
+  `git diff --check` — prošao. Nije bilo izmena aplikacionog koda.
