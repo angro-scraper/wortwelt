@@ -443,3 +443,17 @@
 - U ovom pokušaju `adb devices -l` je nakratko prikazao tri emulatora, ali
   naredna ADB komanda nije mogla da se poveže (`could not read ok from ADB
   Server`). Nije pokrenut billing dijalog niti probna/realna kupovina.
+
+## 2026-12-06 — potvrđen Render organski funnel
+
+- Render dashboard prikazuje servis `wortwelt` povezan sa repozitorijumom
+  `angro-scraper/wortwelt` i granom
+  `codex/autonomous-stabilization/wortwelt-subscription-links-20260913`.
+  Deploy `8d11a9b` ima status `Live`; automatski deploy se završio za 21,5 s.
+- Javni `https://wortwelt.onrender.com/` se otvara, a
+  `https://wortwelt.onrender.com/deutsch-lernen/` prikazuje roditeljski vodič,
+  direktan CTA za Google Play i CTA za App Store. Stranica navodi da Premium
+  cenu/ probu određuje sam store; nema netačnog obećanja govorne funkcije.
+- Ovo je dokaz da je organski landing objavljen, ne dokaz indeksacije, organskog
+  saobraćaja, instalacija ili pretplata. Search Console i prodajni KPI ostaju
+  potrebni za merenje uticaja.
