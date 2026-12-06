@@ -1619,3 +1619,7 @@
 - Verifikacija ovog pregleda: `npm test` — 14 fajlova, 105 testova prošlo;
   `npm run build` — TypeScript i Vite/PWA build prošli; `git diff --check` —
   bez grešaka. Samo lokalna dokumentacija je promenjena, ne store listingi.
+- Android QA proba: `adb devices -l` vidi samo generički `emulator-5554`
+  (`sdk_gphone64_x86_64`), bez oznake WortWelt uređaja. Sledeći pokušaj
+  `pm list packages` / `resolve-activity` nije vratio rezultat i morao je biti
+  prekinut; zato nema dokaza o instaliranom WortWelt buildu ili checkout-u.
