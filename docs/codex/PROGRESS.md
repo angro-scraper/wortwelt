@@ -1738,3 +1738,23 @@
 - Nakon dokumentovanja baseline-a: `npm test -- --run` prolazi (14 fajlova,
   109 testova), `git diff --check` prolazi. Samo lokalna dokumentacija je
   izmenjena; nije promenjen listing, release ili nalog prodavnice.
+
+## 2026-12-06 — Play izvor akvizicije bez dovoljnog uzorka
+
+- Ponovljena read-only provera Play Console-a u Growth Overview: poslednjih
+  28 dana prikazano je 12 pregleda na uređaju, promena `-48%`; device
+  acquisitions, first-open devices, monthly active devices i 7-day retention
+  su nedostupni. Konzola prikazuje istraživački zbir `+1` user acquisition
+  tokom poslednjih 90 dana.
+- Otvoren je izveštaj Store Analysis. Sam UI navodi da su detalji o izvorima
+  akvizicije sada u Growth Overview; tamo nema dostupne podele izvora za ovaj
+  obim podataka. Statistics metrika `User acquisition` takođe prikazuje
+  `Data unavailable` u raspoloživom periodu. Zato se jedina prijavljena
+  akvizicija ne može pripisati Play Search-u, browse-u ili spoljnem linku.
+- Store listing prikazuje 100% conversion bez dostupnog imenitelja; ne koristiti
+  ga kao dokazanu stopu. Prioritet je relevantan rast listing poseta i merenje
+  izvora, a ne optimizacija na osnovu jedne instalacije.
+- Samo je dokumentacija promenjena; nije bilo objava, kontakata niti promena u
+  Play/App Store nalogu.
+- Verifikacija dokumentacionog checkpoint-a: `npm test -- --run` — 14 fajlova,
+  109 testova prošlo; `git diff --check` — bez grešaka.
