@@ -1,6 +1,6 @@
 # WortWelt — organski sadržaj za roditelje
 
-Četiri nemačka nacrta za nedeljno objavljivanje na zvaničnom roditeljskom
+Pet nemačkih nacrta za nedeljno objavljivanje na zvaničnom roditeljskom
 kanalu. Nisu objavljeni. Svaki je usmeren odraslima, vodi do korisnog besplatnog
 vodiča i izbegava obećanja o rezultatima učenja.
 
@@ -14,6 +14,19 @@ einem Einkaufszettel und lest die Wörter gemeinsam. Ohne Eile — fünf Minuten
 reichen für einen schönen Einstieg.
 
 Mehr Ideen für Familien: https://wortwelt.onrender.com/deutsches-alphabet/
+
+**Bild:** `marketing-assets/organic/wortwelt-special-letters-social-portrait.png`
+
+**Alternativtext:** Ein freundlicher orangefarbener Fuchs mit violetter Brille
+legt gemeinsam mit einer Familie die Buchstabenkarten Ä, Ö, Ü und ß auf einen
+Tisch.
+
+**Bildunterschrift für den Elternkanal:**
+
+Für Eltern: Neben A bis Z gibt es im Deutschen vier besondere Zeichen — Ä, Ö,
+Ü und ß. Macht daraus eine kleine Schatzsuche: Findet sie gemeinsam in einem
+Bilderbuch oder auf einem Einkaufszettel. Ohne Zeitdruck und ganz nebenbei.
+Unser kostenloser Familienguide: https://wortwelt.onrender.com/deutsches-alphabet/
 
 ## Nedelja 2 — prve reči
 

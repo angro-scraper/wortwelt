@@ -781,3 +781,9 @@
   APK niti izvršena Play test kupovina. Unapred postojeći root `.gradle-home/`
   i `.qa-android-avd-codex/` ostali su netaknuti; obrisan je samo prazan
   `android/.gradle-home/wrapper` cache koji je napravio ovaj pokušaj.
+- Pripremljen je novi portrait vizual za roditeljski organski kanal: lisica
+  sa karticama Ä/Ö/Ü/ß, bez slogana ili netačnih funkcionalnih tvrdnji. Fajl
+  `marketing-assets/organic/wortwelt-special-letters-social-portrait.png`
+  povezan je sa prvim nemačkim kalendarskim postom, uz nemački opis za screen
+  reader i roditeljsku caption verziju ka besplatnom alfabet vodiču. Asset je
+  samo pripremljen; nije poslat niti zakazan jer još nema povezanog kanala.
