@@ -1472,3 +1472,15 @@
   src/WortWeltApp.test.tsx` prolazi (2 fajla / 33 testa); puna komanda
   `npm test -- --run` prolazi (14 fajlova / 102 testa); `npm run build`
   prolazi (TypeScript + Vite/PWA). Izmena je lokalna i nije objavljena.
+- Ponovljen Android QA pokušaj: `adb devices -l` jednom je naveo
+  `emulator-5554` kao povezan, ali naredni `adb shell` pozivi i novo listanje
+  uređaja nisu vratili rezultat ni nakon čekanja. Nije instaliran APK, nije
+  pokrenuta kupovina i nijedan drugi emulator nije menjan. Zato i dalje nema
+  uređajskog dokaza za Play Billing.
+- Billing status ostaje: lokalni native kandidat je statički sastavljen uz
+  plugin i `BILLING` dozvolu, a unit testovi proveravaju pretplatni lifecycle;
+  Play Console konfiguracija osnovnog paketa/probe je potvrđena iz ranijeg
+  očitavanja. Produkcioni Play listing/version snapshot je stariji od lokalnog
+  kandidata, a Apple nema sandbox/TestFlight transakciju u dokazima. Za sada
+  nije potvrđeno da checkout, 7-dnevna proba, restore ili naplata rade stvarnim
+  nalogom na ijednoj platformi.
