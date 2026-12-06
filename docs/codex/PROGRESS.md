@@ -395,3 +395,13 @@
   https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundlelocalizations .
 - Javni listingi: https://play.google.com/store/apps/details?id=de.wortwelt.app ;
   https://apps.apple.com/de/app/wortwelt/id6799439071 .
+
+## 2026-12-06 — početni snapshot dosega i pretplata
+
+- Kreiran `docs/codex/GROWTH_SNAPSHOT_2026-12-06.md` kao početni agregatni
+  snapshot sa odvojenim Apple/Google kolonama, javnim grubljim signalima i
+  eksplicitnim `Nepoznato` za nedostupne first-time downloads, aktivne uređaje,
+  paid subscribers, trials, store conversion, Search Console i social reach.
+- Jedina javna brojka za Android je `1+`, koja nije korišćena za izmišljanje
+  korisničkog broja ili stope rasta. Apple javno nema dovoljno ocena za pregled.
+- Sledeće očitavanje predviđeno je za 2027-01-06 uz ispravne vlasničke profile.
