@@ -1312,3 +1312,27 @@
 - Organski cilj ostaje 10.000 korisnika i 500 aktivnih plaćenih pretplata;
   broj korisnika i pretplatnika nema pouzdanu novu vrednost. Search Console
   vlasništvo i zvanični roditeljski kanal još nisu dostupni.
+
+## 2026-12-06 — aktuelna kontrolna provera rasta i billing kandidata
+
+- Ponovljena puna lokalna provera na grani
+  `codex/autonomous-stabilization/wortwelt-subscription-links-20260913`:
+  `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` prolazi
+  (13 fajlova / 96 testova), a `npm run build` prolazi (TypeScript, Vite i PWA).
+- Proveren native build tok: `scripts/native-build-env.mjs` forsira
+  `VITE_COMMERCE_ENABLED=true`; sync zatim proverava da bundle sadrži
+  `de.wortwelt.app.premium.monthly`. Codemagic YAML takođe uključuje commerce
+  flag. Android lokalni kandidat je 1.4 / `versionCode 7`; iOS projekat je
+  1.2 / build 7. Ovo je lokalna konfiguracija, ne potvrda da su ti binari
+  dostupni testerima ili da je kupovina uspešna.
+- Ponovo utvrđena granica validacije: nema WortWelt Android emulatora/uređaja
+  (otvoren je samo Slovolov emulator, koji nije diran), nema iOS sandbox uređaja
+  i nema otvorene vlasničke Play/App Store konzole. Ne može se potvrditi stvarni
+  checkout, 7-dnevna trial podobnost, obnova, otkazivanje ili restore.
+- Nije dostupno novo pouzdano očitavanje korisnika, store konverzije ili plaćenih
+  pretplata; javna Play oznaka `1+` nije pogodna za praćenje cilja 10.000/500.
+  Nema Search Console/GSC podataka ni povezanog zvaničnog WortWelt roditeljskog
+  kanala, zato impresije, klikovi i doseg ostaju nepoznati i objave nisu slane.
+- Cilj ostaje aktivan. Sledeći merljiv korak zahteva: vlasnički GSC verifikacioni
+  fajl ili nalog (bez deljenja lozinke), jedan WortWelt uređaj/tester po platformi
+  sa sandbox/test access-om, i agregatne prodavnica metrike sa istim periodom.
