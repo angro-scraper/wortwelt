@@ -658,14 +658,22 @@
   `/erste-deutsche-woerter/`, `/buchstaben-schreiben/`, `/deutsche-geschichten/`
   i `/buchstaben-karten/`; prethodni povratak na `/` bio je tokom prelaza
   deploy-a.
-- Android IAP kod je uključen u Codemagic i AAB workflow-u. U izvoru se
-  `approved` kupovina prosleđuje u `transaction.verify()`, a pristup i
-  `transaction.finish()` čekaju `.verified`; biblioteka dokumentuje da
-  `.verified` nastaje tek nakon uspešne receipt validacije, a pretraga projekta
-  ne nalazi podešen `store.validator`. Dakle sandbox kupovina trenutno nije
-  dokazana i tok je verovatno blokiran pre otključavanja Premium-a. Potrebna je
-  eksplicitna odluka o prenosu potvrda na WortWelt Render validator i bezbedan
-  unos server kredencijala; nijedan secret nije čitan.
+- Korekcija billing analize nakon direktne inspekcije `cordova-plugin-purchase`
+  13.18.0: `transaction.verify()` bez konfigurisanog validatora koristi
+  kompatibilni lokalni fallback i može emitovati `verified` sa dummy response;
+  `store.owned()` tada proverava lokalne potvrde. Zato odsustvo
+  `store.validator` samo po sebi ne dokazuje da se Premium ne otključava. Ono
+  znači da receipt nema serversku verifikaciju; stvarni Android/iOS sandbox
+  test je i dalje potreban. Prethodnu procenu da je tok verovatno blokiran
+  smatram netačnom i ne treba je koristiti.
 - Pokušaj Android QA: ADB daemon nije uspeo da se pokrene (`could not read ok
   from ADB Server`), pa nije bilo pristupa emulatoru; iOS StoreKit test nije
   izvršen. Nema transakcijskog dokaza ni aktivnih pretplata.
+- Javni Google Play URL za aplikaciju `de.wortwelt.app` vraća listing sa
+  dugmetom „Install“, kupovinama u aplikaciji i oznakom „1+ downloads“; listing
+  navodi poslednje ažuriranje 25.10.2026. „1+“ je prag, ne tačan broj instalacija.
+  Konzola se u otvorenom Edge profilu preusmerila na drugi developer ID i
+  prikazala poruku da su taj profil i njegove aplikacije uklonjeni; pošto se ID
+  ne poklapa sa ranije WortWelt putanjom, ovo nije dokaz da je WortWelt uklonjen.
+  Google Play interne metrike i status pretplate zato ostaju nedostupni iz te
+  sesije.
