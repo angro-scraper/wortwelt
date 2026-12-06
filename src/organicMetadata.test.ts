@@ -67,6 +67,18 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsch-lernen/</loc>');
   });
 
+  it('omogućava roditelju da podeli landing stranicu bez analitike ili naloga', () => {
+    const landing = readFileSync('static/deutsch-lernen/index.html', 'utf8');
+
+    expect(landing).toContain('data-share-wortwelt');
+    expect(landing).toContain('aria-live="polite"');
+    expect(landing).toContain('navigator.share');
+    expect(landing).toContain('navigator.clipboard.writeText');
+    expect(landing).toContain('https://wortwelt.onrender.com/deutsch-lernen/');
+    expect(landing).not.toContain('google-analytics.com');
+    expect(landing).not.toContain('facebook.com/tr');
+  });
+
   it('nudi koristan vodič za nemačku abecedu sa canonical linkom i aktivnošću', () => {
     const guide = readFileSync('static/deutsches-alphabet/index.html', 'utf8');
     const sitemap = readFileSync('static/sitemap.xml', 'utf8');

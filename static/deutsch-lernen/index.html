@@ -33,6 +33,8 @@
       li { margin: 8px 0; }
       a { color: #4438ca; }
       .button { display: inline-block; margin: 18px 8px 8px 0; padding: 12px 20px; border-radius: 16px; background: #5145df; color: white; font-weight: 800; text-decoration: none; }
+      button.button { border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+      .share-status { min-height: 1.65em; color: #53627d; }
       .secondary { background: #e9edff; color: #3026a8; }
       footer { margin-top: 36px; border-top: 1px solid #e8ebf3; padding-top: 18px; }
       @media (max-width: 680px) { main { margin: 14px; padding: 20px; } .hero { grid-template-columns: minmax(0, 1fr); gap: 12px; } .hero-art { max-width: 420px; } }
@@ -48,6 +50,8 @@
           <a class="button" href="/">WortWelt öffnen</a>
           <a class="button secondary" href="https://play.google.com/store/apps/details?id=de.wortwelt.app" rel="noopener">WortWelt bei Google Play laden</a>
           <a class="button secondary" href="https://apps.apple.com/de/app/wortwelt/id6799439071" rel="noopener">WortWelt im App Store laden</a>
+          <button class="button secondary" type="button" data-share-wortwelt aria-describedby="share-status" hidden>Mit anderen Eltern teilen</button>
+          <p class="share-status" id="share-status" aria-live="polite"></p>
         </div>
         <figure class="hero-art">
           <img src="/images/wortwelt-family-reading-social-portrait.png" alt="Der orangefarbene WortWelt-Fuchs mit violetter Brille liest ein Bilderbuch an einem warm beleuchteten Tisch; daneben liegen bunte Karten." width="1122" height="1402" fetchpriority="high" />
@@ -69,5 +73,36 @@
       <a class="button" href="/">Jetzt WortWelt entdecken</a>
       <footer><a href="/privacy">Datenschutz</a> · <a href="/">Zur App</a></footer>
     </main>
+    <script>
+      const shareButton = document.querySelector('[data-share-wortwelt]');
+      const shareStatus = document.getElementById('share-status');
+      const shareUrl = 'https://wortwelt.onrender.com/deutsch-lernen/';
+
+      if (shareButton && shareStatus && (navigator.share || navigator.clipboard?.writeText)) {
+        shareButton.hidden = false;
+        shareButton.addEventListener('click', async () => {
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: 'WortWelt – Deutsch lernen für Kinder',
+                text: 'Entdecke WortWelt: eine spielerische, werbefreie Lernwelt für Kinder, mit Buchstaben, Geschichten und kleinen Abenteuern.',
+                url: shareUrl
+              });
+              shareStatus.textContent = 'Danke, dass du WortWelt mit anderen Eltern teilst!';
+              return;
+            } catch (error) {
+              if (error instanceof DOMException && error.name === 'AbortError') return;
+            }
+          }
+
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            shareStatus.textContent = 'Link kopiert — teile ihn gern mit anderen Eltern.';
+          } catch {
+            shareStatus.textContent = 'Teilen war nicht möglich. Du kannst den Link aus der Adresszeile kopieren.';
+          }
+        });
+      }
+    </script>
   </body>
 </html>

@@ -1,5 +1,26 @@
 # WortWelt release readiness
 
+## 2026-12-06 — roditeljsko deljenje landing stranice
+
+- Organski funnel je imao javnu roditeljsku landing stranicu i store CTA, ali
+  nije imao direktan način da roditelj podeli vodič sa drugom porodicom.
+- Test-first: dodat test deljenja koji je prvo pao jer stranica nije imala
+  `data-share-wortwelt`; implementirana je progresivna Web Share/clipboard
+  akcija sa `aria-live` povratnom porukom. Dugme je skriveno kada browser ne
+  podržava nijedan način deljenja. Ne šalju se analitika, podaci o detetu,
+  tracking parametri niti se automatski otvara spoljna aplikacija.
+- `npm test -- --run src/organicMetadata.test.ts` — 19/19 prošlo posle izmene
+  (pre izmene 18 prošlo, novi test pao); `npm test -- --run` — 14 fajlova,
+  105/105 prošlo; `npm run build` — prošao; `git diff --check` — prošao.
+- Promena je lokalna u `static/deutsch-lernen/index.html`; nije deployovana na
+  Render, pa javni posetioci još nemaju novo dugme. Objavljivanje sa ove grane
+  bi aktiviralo zaseban Codemagic iOS upload workflow; nisam pokretao taj
+  upload bez potvrđenog native billing checkout-a.
+- Metricool ponovno očitanje i dalje javlja da brand nema povezanu društvenu
+  mrežu. Javno indeksiranje stranica nije potvrđeno Search Console-om. Dakle,
+  dugme je pripremljeno za organsko preporučivanje, ali još nema dokaz o
+  deljenjima, dosegu, korisničkom rastu ili pretplatama.
+
 ## 2026-12-06 — Play ponuda za probu i stanje billing dokaza
 
 - Direktna Play Console provera: `de.wortwelt.app.premium.monthly` ima aktivan
