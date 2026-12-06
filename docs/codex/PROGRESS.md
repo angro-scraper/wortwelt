@@ -916,3 +916,25 @@
 - Verifikacija lokalnog koda: `npm test -- --reporter=dot --maxWorkers=1
   --no-file-parallelism` — 13 fajlova / 94 testa; `npm run typecheck` — prošao;
   `git diff --check` — prošao. Nije bilo izmena aplikacionog koda.
+
+## 2026-12-06 — javni Store listingi i prioriteti rasta
+
+- Javni [Google Play listing](https://play.google.com/store/apps/details?id=de.wortwelt.app)
+  očitan 6. decembra prikazuje `1+` preuzimanja (neprecizna oznaka), poslednje
+  ažuriranje 25. oktobra 2026. i engleski opis. Opis još tvrdi da aplikacija
+  ima govornu vežbu uz roditeljsko odobrenje; to nije u trenutnom kodu i mora
+  biti uklonjeno iz listinga. Nemački nacrt i korektivna engleska formulacija
+  postoje u `docs/codex/STORE_LISTING_DRAFT.md`; nije poslat u Console.
+- Javni [App Store listing za Nemačku](https://apps.apple.com/de/app/wortwelt/id6799439071)
+  prikazuje verziju 1.2 (25. oktobar), IAP `WortWelt Premium` od 3,99 €,
+  sedmodnevnu probu opisanu u metapodacima, privacy/EULA URL-ove i iOS/iPadOS
+  15+. To potvrđuje javnu konfiguraciju i opis, ne checkout, podobnost naloga,
+  restore ili aktivne pretplatnike. App Store ipak klasifikuje jezik kao
+  engleski, mada je opis na nemačkom — lokalizacija listinga je konkretan
+  organski ASO zadatak za vlasnički nalog.
+- Tačan broj korisnika i pretplatnika i dalje nije javan; `1+` nije dovoljan
+  početni KPI. Nema ovlašćenog Play naloga u ovoj sesiji (otvara se drugi,
+  uklonjeni developerski profil), a Metricool nema povezan zvanični kanal.
+  Zato se ne može pouzdano upisati rast, uređivati listing niti objavljivati.
+- Nije rađena spoljna izmena. Dokaz za listinge je javno samo-čitanje; linkovi
+  vode do zvaničnih prodavnica.
