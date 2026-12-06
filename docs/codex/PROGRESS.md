@@ -187,6 +187,9 @@
   src/organicMetadata.test.ts` — 9/9 prošlo; `npm run typecheck` — prošao;
   `npm run build` — prošao; proveren je stvarni `dist/` izlaz; `git diff
   --check` — prošao.
+- Završna regresiona provera celog projekta:
+  `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` —
+  13 fajlova, 84/84 prošlo.
 - Metricool brand proverom nije pronađena nijedna povezana društvena mreža;
   zato nema kanala za analitiku ili zakazivanje. Nije objavljena nijedna objava.
 - SEO izmene su lokalne; Render deploy i Google indeksacija nisu potvrđeni.
