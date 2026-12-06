@@ -501,3 +501,6 @@
 - Ovo je organski sadržajni resurs, ne dokaz da ga je Google indeksirao niti da
   donosi klikove, instalacije ili pretplate. Te metrike i dalje zahtevaju
   Search Console / store analitiku i naredna poređenja.
+- Commit `876d11a` je pushovan na postojeću dozvoljenu GitHub granu. Web alat
+  nije mogao da otvori novi javni URL, a Edge je bio na drugoj stranici; zato
+  Render deployment i live sadržaj nisu potvrđeni u ovoj proveri.
