@@ -1623,3 +1623,15 @@
   (`sdk_gphone64_x86_64`), bez oznake WortWelt uređaja. Sledeći pokušaj
   `pm list packages` / `resolve-activity` nije vratio rezultat i morao je biti
   prekinut; zato nema dokaza o instaliranom WortWelt buildu ili checkout-u.
+- Sveže read-only Play Console očitavanje: pretplatni proizvod
+  `de.wortwelt.app.premium.monthly`, paket `premium-monthly` i ponuda `trial-7d`
+  su Aktivno; ponuda je besplatnih 7 dana za novog korisnika ove pretplate i
+  dostupna u 173/173 regiona. Nemačka cena je 3,99 EUR mesečno. To dokazuje
+  konfiguraciju, ne Play Billing checkout ili aktivnog pretplatnika.
+- Produkcioni kanal i dalje prikazuje `WortWelt 1.3 – Visuelles Abenteuer`,
+  `versionCode 6`, 3 regiona i 2 instalacije. Nema objavljenog 1.4 / code 7
+  dokaza na kanalu; ove brojke su konzolni prikaz, ne broj jedinstvenih ljudi.
+- CUA inventar potvrdio je da je pokrenuti `Slovolov_QA_Pixel_7_Clean_20261206`
+  emulator za Slovolov, pa nije korišćen za WortWelt test. App Store Connect je
+  preusmerio na `authResult=FAILED`; Apple pretplata i sandbox transakcija nisu
+  sveže proverene.
