@@ -724,3 +724,45 @@
   toga proveriti sitemap preko browsera bez starog service-worker keša.
 - I dalje nema Search Console podataka, Android/iOS transakcije ni broja
   pretplata. Goal od 10.000 korisnika i 500 plaćenih pretplata ostaje aktivan.
+
+## 2026-12-06 — ponovna provera store listinga, pretplate i distribucije
+
+- Javno očitavanje Google Play listinga potvrđuje da je WortWelt dostupan i
+  prikazuje `1+ Downloads`, ažuriranje 25.10.2026. i dalje obećanje „A local
+  speaking exercise is only available after parental approval“. U trenutnom
+  proizvodu nema te govorne funkcije ni mikrofona; tekst mora vlasnik da ispravi
+  u Play Console-u. `1+` nije merilo rasta.
+- Javno očitavanje Apple listinga potvrđuje verziju 1.2 od 25. oktobra,
+  Premium 3,99 € mesečno, oglašenu probu od 7 dana, iOS/iPadOS 15+ i privacy/
+  EULA linkove. Store listing i dalje identifikuje jezik kao English, nema
+  dovoljan broj ocena za pregled, a stvarni broj korisnika/pretplata nije javno
+  dostupan. Izvori: https://play.google.com/store/apps/details?id=de.wortwelt.app
+  i https://apps.apple.com/de/app/wortwelt/id6799439071.
+- Lokalna release grana registruje `de.wortwelt.app.premium.monthly` kao
+  `PAID_SUBSCRIPTION`; CodeMagic i Android store workflow grade sa
+  `VITE_COMMERCE_ENABLED=true`. To dokazuje konfiguraciju lokalnog build toka,
+  ne da korisnikov uređaj dobija cenu/probu, da se naplata izvrši ili da
+  entitlement ostane aktivan. Aktuelni javni listingi su 1.2, dok lokalni
+  Android Gradle fajl navodi 1.3 / versionCode 6.
+- Ponovljena lokalna provera: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism` prolazi sa 13 fajlova / 92 testa; `npm run typecheck`
+  prolazi; `$env:CI = 'true'; npm run build` prolazi i generiše Workbox PWA sa
+  21 precache stavkom. Ovo su testovi i web build, ne dokaz prodajnih testova
+  na Apple/Google uređaju.
+- `adb devices -l` je video tri lokalna emulatora, ali poziv `adb -s
+  emulator-5554 shell pm list packages de.wortwelt.app` nije mogao da startuje
+  ADB daemon (`could not read ok from ADB Server`). Nema očitanog instaliranog
+  builda ni pokrenute Play License Tester kupovine.
+- Render ruta za sitemap nije se mogla očitati iz shell/Web alata (DNS
+  `No such host is known`; web alat prijavljuje URL nedostupan). GitHub Actions
+  nema run za commit `d60499a`, a commit status nema check-ove; to nije dokaz
+  Render deploy-a. Dakle deployment denylist-e i javni sitemap ostaju
+  nepotvrđeni.
+- Metricool prijavljuje da nijedna mreža nije povezana; Postiz `auth:status`
+  vraća da nalog nije autentifikovan. Nije objavljen nijedan organski post.
+  Prethodno pripremljeni roditeljski nacrti ostaju lokalni i neciljaju decu.
+- Sledeći merljiv korak zahteva: vlasnik poveže zvanični WortWelt roditeljski
+  kanal u Metricool/Postiz; odobri/pruži Search Console vlasništvo za sitemap
+  i impresije; i obezbedi funkcionalan Android License Tester uređaj i iOS
+  StoreKit sandbox/TestFlight nalog. Ne slati račune niti dodavati store tajne
+  u Render bez posebne potvrde vlasnika.
