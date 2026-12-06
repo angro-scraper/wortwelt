@@ -1162,3 +1162,34 @@
 - Izvori: direktni Play Console app dashboard, production release details,
   production country availability, subscription/base plan i `trial-7d` ponuda;
   Metricool brand settings; Android emulator logovi iz WortWelt QA foldera.
+
+## 2026-12-06 — ponovljena provera prodavnice i kupovnog toka
+
+- Ponovo direktno proverena Google Play produkciona kartica: najnovija aktivna
+  verzija je i dalje `WortWelt 1.3` / `versionCode 6`; Console prikazuje 2
+  instaliranja, dostupnost u 3 zemlje/regije i nema prijavljenih korisničkih
+  crash/ANR podataka. Nije izvršena promena u Play Console-u.
+- Ponovo proverena konfiguracija proizvoda `de.wortwelt.app.premium.monthly`:
+  aktivan mesečni `premium-monthly` i aktivna `trial-7d` ponuda u 173
+  zemlje/regije. Ovo je provera podešavanja, ne sandbox transakcije.
+- Pročitan je lokalni izvršni kupovni tok: registruje isti product ID za
+  Google Play ili Apple StoreKit prema Capacitor platformi; traži verifikaciju
+  receipt-a pre završetka transakcije; Premium se otključava tek za `verified`,
+  a restore radi preko store API-ja. Unit testovi pokrivaju ova pravila, ali
+  ne simuliraju serversku/store naplatu.
+- Apple nalog je autentifikovan, ali i Subscription i Distribution stranice
+  prikazuju samo globalno zaglavlje/podnožje bez App Store sadržaja. Apple
+  status proizvoda, Sandbox kupovina i restore zato ostaju neprovereni.
+- Provereno povezivanje izvora rasta: Windsor.ai/Search Console nije instaliran;
+  prethodna predložena konekcija još nije prihvaćena. Metricool i dalje javlja
+  da nema povezanu društvenu mrežu za bilo koji brend. Nisu zakazivane niti
+  objavljivane objave.
+- Lokalna regresiona provera: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism` — 13 fajlova / 94 testa prošla; `npm run build` —
+  `tsc -b` i Vite build prošli, PWA precache 21 stavka. Izvor: direktni Play
+  Console (pretplata i production), direktni App Store Connect ekran,
+  Metricool brand settings i lokalni WortWelt testovi; očitano 2026-12-06.
+- Zaključak ostaje nepromenjen: Android plan je podešen, ali aktivni binary je
+  stariji od lokalnog 1.4 kandidata; Android/Apple checkout i broj aktivnih
+  plaćenih pretplatnika nisu dokazani. Nema potvrđenog organskog reach-a jer
+  izvori analitike i društveni kanali nisu povezani.
