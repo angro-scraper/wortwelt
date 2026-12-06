@@ -886,3 +886,10 @@
 - Ovo je spremno za objavu na dozvoljenom WortWelt Render kanalu. Tek nakon
   deploy-a proveriti javni HTML, oba izlazna store linka i mobilni prikaz;
   objava ne znači da je SEO indeksiranje niti instalaciona konverzija porasla.
+- Render dashboard posle push-a prikazuje commit `06300e5` kao `Deployed` i
+  `Live` (24,2 s) na `codex/autonomous-stabilization/wortwelt-subscription-links-20260913`.
+  Javni `/deutsches-alphabet/` prvi put je vratio stari tekst iz postojeće
+  service-worker keširane stranice; posle punog reload-a DOM sadrži `.app-cta`
+  i proverene HTTPS linkove ka Google Play (`de.wortwelt.app`) i App Store
+  (`id6799439071`). Dakle objava je aktivna; prvi zastareo prikaz nije bio
+  trenutni server HTML. Organski efekat/konverzija još nisu izmereni.
