@@ -504,3 +504,12 @@
 - Commit `876d11a` je pushovan na postojeću dozvoljenu GitHub granu. Web alat
   nije mogao da otvori novi javni URL, a Edge je bio na drugoj stranici; zato
   Render deployment i live sadržaj nisu potvrđeni u ovoj proveri.
+- Pronađena je moguća urednička evaluacija Stiftung Lesen / lesenmit.app.
+  Zvanična handreichung kaže da mogu da se predlože nemačkojezičke aplikacije
+  za procenu jezičkih/čitalačkih veština. Napisana je datirana poruka-nacrt u
+  `docs/codex/ORGANIC_OUTREACH_2026-12-06.md`; poruka nije poslata, troškovi i
+  aktuelni postupak nisu potvrđeni, a vlasnik mora sam da odobri svaki kontakt.
+- Rezultati javne pretrage za kartice, 6. decembar 2026: roditelji traže
+  materijale za abecedu/predškolce; besplatne štampive kartice su zato
+  relevantan sadržajni ulaz, ali nema Search Console podataka koji bi dokazali
+  stvarnu potražnju ili konverziju WortWelt-a.
