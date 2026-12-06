@@ -524,3 +524,30 @@
   Dakle nije bilo stvarnog emulatora za test Billing-a.
 - GitHub push potvrđen do commit-a `e01792f`; međutim Render URL nije dostupan
   zbog DNS greške, pa poslednji deploy sadržaja kartica ostaje neproveren.
+
+## 2026-12-06 — dodatni ASO i billing rizici
+
+- Javno pretraživanje za tačan package ID `de.wortwelt.app` nije vratilo
+  rezultate u web pretraživaču. Upiti za „WortWelt Deutsch“ prikazuju drugu
+  Android aplikaciju drugog developera sa sličnim imenom, kao i generički
+  „Word World“. Ovo je signal pretraživačke vidljivosti/brand konfuzije, ne
+  dokaz da Play listing nije dostupan direktnim URL-om.
+- Zvanična Apple dokumentacija ističe da ime proizvoda utiče na otkrivanje u
+  pretrazi i savetuje prepoznatljivo ime koje nagoveštava funkciju; i Apple i
+  Google ograničavaju ime na 30 znakova. U `STORE_LISTING_DRAFT.md` dodat je
+  kandidat `WortWelt: Deutsch für Kinder` (28 znakova), uz podnaslov od 24
+  znaka. Nije unet u store i ne predstavlja vlasničku odluku.
+- Pregled zvanične `cordova-plugin-purchase` v13 dokumentacije potvrđuje da je
+  tok `approved → transaction.verify() → verified → receipt.finish()` preporučen
+  uz validaciju; bez validacije `store.owned()` može biti zasnovan na lokalnim
+  podacima i može ostati false u zavisnosti od platforme. WortWelt trenutno
+  poziva `transaction.finish()` odmah u `approved`, ne postavlja `store.validator`
+  i Premium entitlement zasniva na `store.owned()`. To je konkretan rizik u
+  implementaciji, ali stvarni uzrok korisnikovog problema ostaje nepotvrđen
+  dok se kupovina/restore ne reprodukuju. Backend validator ili servis zahteva
+  vlasničku odluku o trećoj strani, privatnosti i tajnim kredencijalima;
+  ništa od toga nije podešavano.
+- Izvori: https://developer.apple.com/app-store/product-page/ ;
+  https://support.google.com/googleplay/android-developer/answer/9859152 ;
+  https://purchase.cordova.fovea.cc/discover/receipt-validation-importance ;
+  https://purchase.cordova.fovea.cc/setup/setup-capacitor .

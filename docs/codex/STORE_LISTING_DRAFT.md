@@ -33,9 +33,13 @@ Kauf in Google Play angezeigt. Das Abonnement wird über Google Play verwaltet.
 
 ## App Store — nemački listing
 
+**Möglicher App-Name (28/30 Zeichen; Eigentümerentscheidung erforderlich)**
+
+WortWelt: Deutsch für Kinder
+
 **Untertitel (30 Zeichen max.)**
 
-Deutsch lernen für Kinder
+Buchstaben & Geschichten
 
 **Werbetext (170 Zeichen max.)**
 
@@ -57,6 +61,13 @@ Premium-Hinweise, Preis-/Probeinformationen, Datenschutz und EULA-Links. Vor
 einem Update sollten die Hauptsprache/Localization auf der Produktseite auf
 Deutsch ausgerichtet und Text sowie Screenshots für dieselbe Sprache geprüft
 werden.
+
+Der derzeit öffentliche Name ist nur „WortWelt“. Die gezielte Ergänzung
+„Deutsch für Kinder“ könnte das Angebot in Store-Suchergebnissen sofort
+verständlicher machen und von gleichnamigen Apps abheben. Vor jeder Änderung
+zuerst Eigentümerentscheidung, bestehende Android-Titel und Markenprüfung
+einholen. Apple und Google begrenzen App-Namen auf 30 Zeichen; die obigen
+Kandidaten liegen innerhalb der Limits.
 
 ## Prüfhinweise
 
