@@ -1805,3 +1805,38 @@
   konzolom. Nije izvršena Store Console izmena.
 - Provera dokumenta: `git diff --check` — bez grešaka. Nije bilo izmena koda;
   testovi i build nisu ponavljani u ovom dokumentacionom koraku.
+
+## 2026-12-06 — statička revizija naplate i pokušaj uređajskog QA
+
+- Lokalna revizija `src/services/subscriptions.ts`, `subscriptions.test.ts` i
+  `cordova-plugin-purchase` 13.18 potvrđuje isti ID proizvoda
+  `de.wortwelt.app.premium.monthly`, odvojeno usmeravanje na Google Play / Apple
+  App Store, učitavanje cene i ponude iz prodavnice, Google izbor probne ponude,
+  čekanje vlasništva, `restorePurchases()` i završavanje transakcije.
+- Testovi gateway-a koriste simuliranu prodavnicu; prolaz testa nije dokaz
+  stvarne naplate. Aplikacija ne konfiguriše `store.validator`. U toj
+  konfiguraciji SDK koristi lokalne račune transakcija i kompatibilni dummy
+  odgovor za verifikaciju; `store.owned()` zatim proverava lokalni račun, a ne
+  serverski potvrđen receipt. To ne dokazuje da native checkout ne radi, ali
+  ne daje nezavisnu serversku potvrdu niti omogućava autoritativno objedinjeno
+  stanje pretplate među uređajima.
+- Konzola potvrđuje konfiguraciju Google ponude (3,99 €/mesec, 7 dana probe,
+  173 regiona); nije pronađen dokaz uspešne realne sandbox transakcije, Apple
+  kupovine, otkazivanja/isteka, povraćaja ili restore-a. Apple prijava vraća
+  `authResult=FAILED`, pa ASC status nije moguće proveriti.
+- Android QA: read-only `adb devices -l` iz odobrenog konteksta izlistao je
+  `emulator-5554` generičkog identiteta. Pre nego što je uređaj potvrđen kao
+  WortWelt, bezbednosna provera odbila je pristup njegovom shell-u zbog rizika
+  da bude Slovolov emulator. Nije pokrenuta aplikacija, menjano stanje uređaja
+  niti obavljena kupovina. Potreban je zaseban emulator sa potvrđenim
+  WortWelt identitetom.
+- Verifikacija lokalnog koda: `npm test -- --run` — 14 fajlova / 109 testova
+  prolazi; `npm run build` — TypeScript, Vite i PWA build prolaze;
+  `git diff --check` — bez grešaka. Nisu menjani store nalozi, objave,
+  produkcioni kod ni Slovolov.
+- Organski cilj ostaje neostvaren. Trenutni pouzdan Play baseline u ovom
+  periodu je 12 pregleda stranice u poslednjih 28 dana i samo jedna
+  neatribuirana akvizicija u 90 dana; aktivne pretplate nisu dostupne u
+  prikazanom izveštaju. Nema dozvoljenog kanala za slanje objava/kontakata niti
+  povezanog Search Console izveštaja, pa nema dokaza o rastu ka 10.000 korisnika
+  i 500 aktivnih pretplata.
