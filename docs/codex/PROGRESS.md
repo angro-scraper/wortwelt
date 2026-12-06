@@ -938,3 +938,32 @@
   Zato se ne može pouzdano upisati rast, uređivati listing niti objavljivati.
 - Nije rađena spoljna izmena. Dokaz za listinge je javno samo-čitanje; linkovi
   vode do zvaničnih prodavnica.
+
+## 2026-12-06 — razlika između Android release-a i ispravljenog lokalnog paketa
+
+- Sačuvani `android/app/build/outputs/bundle/release/app-release.aab`
+  (25. oktobar 2026) skeniran je read-only. Nijedan izvršni `.js`, `.json` ili
+  `.html` fajl u `base/assets/public/` ne sadrži
+  `de.wortwelt.app.premium.monthly`. Manifest release izveštaja ipak uključuje
+  `com.android.vending.BILLING`; biblioteka sama nije dovoljna da registruje
+  aplikacioni proizvod.
+- Današnji `android/app/build/outputs/apk/debug/app-debug.apk` je v1.3 / code 6
+  prema `output-metadata.json` i njegov ugrađeni JS sadrži product ID.
+  Capacitor asset iz 6. decembra sadrži isti ID, a provereni izraz je
+  `Capacitor.isNativePlatform() && !0`, tj. commerce je uključen u taj paket.
+  Ovo je lokalni debug dokaz, ne Google Play checkout.
+- Javni [Google Play listing](https://play.google.com/store/apps/details?id=de.wortwelt.app)
+  prikazuje poslednje ažuriranje 25. oktobra 2026. Datum se poklapa sa starim
+  sačuvanim AAB-om, što čini razliku mogućim uzrokom prijavljenog problema sa
+  kupovinom, ali nema autoritativnog store bundle hash-a da se potvrdi da je
+  baš taj AAB live.
+- Build pipeline `scripts/sync-native.mjs` uključuje
+  `VITE_COMMERCE_ENABLED=true` i prekida sync ako compiled bundle nema ID;
+  `scripts/native-build-env.test.mjs` testira tu zaštitu. Ispravka je zato
+  prisutna u trenutnom lokalnom toku, dok stariji release artefakt ostaje bez
+  proizvoda. AAB nisam regenerisao niti zamenio, jer release potpis koristi
+  keystore poverljive podatke i za stvarni upload je potreban pristup pravom
+  Play nalogu.
+- Ciljani testovi i typecheck za aplikaciju pokrenuti su pre ove dokumentacione
+  dopune; runtime kupovina i dalje zahteva Play license tester/emulator i
+  aktuelni release iz Console-a.
