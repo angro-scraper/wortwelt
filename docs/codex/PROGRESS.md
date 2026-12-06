@@ -651,10 +651,13 @@
 - Ovo je spremno za objavu kao sledeći organski SEO/share-preview korak, ali
   još nije javno potvrđeno na Render-u. Korisnički cilj (10.000 korisnika i
   500 aktivnih pretplata) i stvarne konverzije ostaju bez dostupne analitike.
-- Render Settings prikazuje servis `wortwelt` na dozvoljenoj WortWelt grani i
-  poslednji uspešan commit `5a770f70bccdb4a57077cc972d8a88eb3b51fcc7` kao Live.
-  Pri direktnoj navigaciji na `/deutsches-alphabet/` browser je ipak prešao na
-  `/`; isporuka javnih statičkih vodiča zato traži dodatnu proveru rute/cache-a.
+- Render Settings prikazuje servis `wortwelt` na dozvoljenoj WortWelt grani.
+  Auto-deploy commit-a `8a3176566e3d14bedb53325145eda79ce42b1c08` je završen sa
+  `Deploy succeeded | Live`. Javni browser je potvrdio sadržaj na svih šest
+  roditeljskih ruta: `/deutsch-lernen/`, `/deutsches-alphabet/`,
+  `/erste-deutsche-woerter/`, `/buchstaben-schreiben/`, `/deutsche-geschichten/`
+  i `/buchstaben-karten/`; prethodni povratak na `/` bio je tokom prelaza
+  deploy-a.
 - Android IAP kod je uključen u Codemagic i AAB workflow-u. U izvoru se
   `approved` kupovina prosleđuje u `transaction.verify()`, a pristup i
   `transaction.finish()` čekaju `.verified`; biblioteka dokumentuje da
