@@ -1639,3 +1639,12 @@
   Austriju, Nemačku i Švajcarsku (3 ciljana tržišta), dok sam proizvod
   pretplate ima dostupnost u 173 regiona. Ova razlika je ograničenje dosega;
   dostupnost aplikacije nije menjana.
+- Native pretplatni kod je dodatno pokriven testovima za Android platformu,
+  probnu ponudu, App Store platformu, restore i otkazivanje. `npm test` prolazi
+  sa 14 fajlova / 109 testova; `npm run build` prolazi. Pokrenut je i
+  `npm run cap:sync:stores`, koji je uspešno izgradio i sinhronizovao
+  Android/iOS native assets i pronašao `cordova-plugin-purchase@13.18.0`.
+  Provera generisanih
+  bundle-ova nalazi product ID u oba paketa; Android/iOS putanja je kompajlirana
+  kao `isNativePlatform() && true`, dok običan web build ima `&& false`.
+  Ovo je dokaz native pakovanja i koda, ne StoreKit/Play Billing transakcije.

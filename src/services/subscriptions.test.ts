@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID,
+  createDefaultSubscriptionGateway,
   createSubscriptionManager,
   purchaseOfferFromProduct,
   registerPurchaseLifecycle,
@@ -8,6 +9,16 @@ import {
   waitForStoreOwnership,
   type SubscriptionGateway
 } from './subscriptions';
+
+const nativeMocks = vi.hoisted(() => ({ platform: 'android' }));
+
+vi.mock('@capacitor/core', () => ({
+  Capacitor: {
+    isNativePlatform: () => true,
+    getPlatform: () => nativeMocks.platform
+  }
+}));
+vi.mock('cordova-plugin-purchase', () => ({}));
 
 function gateway(overrides: Partial<SubscriptionGateway> = {}): SubscriptionGateway {
   return {
@@ -138,5 +149,146 @@ describe('WortWelt Premium pretplata', () => {
 
     expect(result.state).toBe('failed');
     expect(syncAccess).not.toHaveBeenCalled();
+  });
+});
+
+type NativeStoreFixture = {
+  store: Record<string, any>;
+  sdk: Record<string, any>;
+  ownership: { active: boolean };
+  paidOffer: Record<string, any>;
+  trialOffer: Record<string, any>;
+};
+
+function nativeStoreFixture(): NativeStoreFixture {
+  const ownership = { active: false };
+  const receiptListeners = new Set<() => void>();
+  const paidOffer = {
+    id: 'premium-monthly',
+    pricingPhases: [{ price: '3,99 €', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }]
+  };
+  const trialOffer = {
+    id: 'trial-7d',
+    pricingPhases: [
+      { price: '0,00 €', billingPeriod: 'P1W', paymentMode: 'FreeTrial' },
+      { price: '3,99 €', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }
+    ]
+  };
+  const product = {
+    offers: [paidOffer, trialOffer],
+    pricing: { price: '3,99 €' },
+    getOffer: () => paidOffer
+  };
+  const when = {
+    approved: vi.fn(),
+    verified: vi.fn(),
+    receiptUpdated: vi.fn((listener: () => void) => receiptListeners.add(listener))
+  };
+  const store = {
+    minTimeBetweenUpdates: 30_000,
+    register: vi.fn(),
+    initialize: vi.fn().mockResolvedValue([]),
+    when: vi.fn(() => when),
+    get: vi.fn(() => product),
+    owned: vi.fn(() => ownership.active),
+    update: vi.fn().mockResolvedValue(undefined),
+    order: vi.fn().mockImplementation(async () => {
+      ownership.active = true;
+      for (const listener of receiptListeners) listener();
+      return undefined;
+    }),
+    restorePurchases: vi.fn().mockImplementation(async () => {
+      ownership.active = true;
+      for (const listener of receiptListeners) listener();
+      return undefined;
+    }),
+    off: vi.fn((listener: () => void) => receiptListeners.delete(listener))
+  };
+
+  return {
+    store,
+    ownership,
+    paidOffer,
+    trialOffer,
+    sdk: {
+      Platform: { GOOGLE_PLAY: 'google-play', APPLE_APPSTORE: 'apple-appstore' },
+      ProductType: { PAID_SUBSCRIPTION: 'paid-subscription' },
+      ErrorCode: { PAYMENT_CANCELLED: 'payment-cancelled' },
+      store
+    }
+  };
+}
+
+describe('WortWelt native subscription gateway', () => {
+  let fixture: NativeStoreFixture;
+
+  beforeEach(() => {
+    vi.stubEnv('VITE_COMMERCE_ENABLED', 'true');
+    fixture = nativeStoreFixture();
+    vi.stubGlobal('CdvPurchase', fixture.sdk);
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it('registruje i naručuje Google Play pretplatu sa dostupnom sedmodnevnom probom', async () => {
+    nativeMocks.platform = 'android';
+    const gateway = createDefaultSubscriptionGateway();
+
+    await expect(gateway.initialize()).resolves.toMatchObject({
+      available: true,
+      owned: false,
+      price: '3,99 €',
+      trialDays: 7
+    });
+    expect(fixture.store.register).toHaveBeenCalledWith({
+      id: WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID,
+      type: 'paid-subscription',
+      platform: 'google-play'
+    });
+    expect(fixture.store.initialize).toHaveBeenCalledWith(['google-play']);
+
+    await expect(gateway.purchase()).resolves.toEqual({ state: 'verified' });
+    expect(fixture.store.order).toHaveBeenCalledWith(fixture.trialOffer);
+    expect(fixture.ownership.active).toBe(true);
+  });
+
+  it('usmerava iOS kupovinu ka Apple App Store-u i koristi ponudu koju vrati Apple', async () => {
+    nativeMocks.platform = 'ios';
+    const gateway = createDefaultSubscriptionGateway();
+
+    await expect(gateway.initialize()).resolves.toMatchObject({
+      available: true,
+      owned: false,
+      price: '3,99 €'
+    });
+    expect(fixture.store.register).toHaveBeenCalledWith({
+      id: WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID,
+      type: 'paid-subscription',
+      platform: 'apple-appstore'
+    });
+    expect(fixture.store.initialize).toHaveBeenCalledWith(['apple-appstore']);
+
+    await expect(gateway.purchase()).resolves.toEqual({ state: 'verified' });
+    expect(fixture.store.order).toHaveBeenCalledWith(fixture.paidOffer);
+  });
+
+  it('vraća kupovine preko native store-a umesto da otključava Premium lokalno', async () => {
+    nativeMocks.platform = 'android';
+    const gateway = createDefaultSubscriptionGateway();
+
+    await expect(gateway.restore()).resolves.toEqual({ owned: true });
+    expect(fixture.store.restorePurchases).toHaveBeenCalledOnce();
+    expect(fixture.ownership.active).toBe(true);
+  });
+
+  it('prepoznaje eksplicitno otkazivanje kroz grešku prodavnice', async () => {
+    nativeMocks.platform = 'android';
+    fixture.store.order.mockResolvedValue({ code: 'payment-cancelled', message: 'Cancelled' });
+    const gateway = createDefaultSubscriptionGateway();
+
+    await expect(gateway.purchase()).resolves.toEqual({ state: 'cancelled', message: 'Cancelled' });
   });
 });
