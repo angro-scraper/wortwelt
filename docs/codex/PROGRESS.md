@@ -225,3 +225,32 @@
   https://wortwelt.onrender.com/support ; https://wortwelt.onrender.com/privacy/ .
 - Posle ovog dokumentacionog ažuriranja, `npm test -- --reporter=dot
   --maxWorkers=1 --no-file-parallelism` — 13 fajlova, 84/84 prošlo.
+
+## 2026-12-06 — priprema nemačkog store listinga
+
+- Pripremljen je privatan, neobjavljen nacrt za nemački Google Play opis i
+  nemačku App Store lokalizaciju u `docs/codex/STORE_LISTING_DRAFT.md`.
+  Uklanja netačnu mikrofon/govornu vežbu tvrdnju, ne obećava rezultate učenja i
+  ne ugrađuje fiksnu cenu u Google opis; tekst još treba vlasnički pregled i
+  proveru aktivne Play ponude pre slanja.
+- Izmereni limiti: Play kratki opis 73 znaka (limit 80); Apple subtitle 25
+  (limit 30), Werbetext 151 (limit 170), keywords 80 UTF-8 bajtova (limit
+  100). Google puni opis je znatno ispod limita 4.000 znakova.
+- Zvanični billing izvori potvrđuju serversku validaciju kao preporučeni tok:
+  Google Play kupovni token preko bezbednog backend-a i App Store signed
+  transaction/receipt provera na serveru. `cordova-plugin-purchase` v13
+  predviđa `transaction.verify()`, `.verified()` i zatim `finish()`; pre
+  podešavanja servera i prenosa transakcionih podataka potrebni su dogovoreni
+  endpoint i odgovarajući store access.
+- Zabrane/ograničenja i reference:
+  https://developer.android.com/google/play/billing/security ;
+  https://developer.apple.com/documentation/appstoreserverapi ;
+  https://purchase.cordova.fovea.cc/discover/receipt-validation-importance ;
+  https://support.google.com/googleplay/android-developer/answer/9859152 ;
+  https://developer.apple.com/app-store/product-page/ .
+- Google Play i App Store listingi direktno dostupni su preko javnih URL-ova;
+  četiri SEO vodiča iz nacrta za roditeljske objave nisu dostupni ovom web
+  proverivaču, pa njihova javna dostupnost nije potvrđena (to samo po sebi nije
+  dokaz da su nedostupni).
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` — 13
+  fajlova, 84/84 prošlo; `git diff --check` — prošao.

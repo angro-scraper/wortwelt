@@ -1,0 +1,82 @@
+# WortWelt — predlog store listinga
+
+Status: interni nacrt za pregled vlasnika; nije poslat niti unet u Play Console
+ili App Store Connect.
+
+## Google Play — nemački listing
+
+**Kratak opis**
+
+Deutsch lernen für Kinder: Buchstaben, Schreiben, Spiele und Geschichten.
+
+**Dugačak opis**
+
+WortWelt macht Deutschlernen spielerisch – mit 30 Buchstaben, passenden Bildern
+und klaren deutschen Audioaufnahmen.
+
+Kinder können:
+
+- die 26 Buchstaben von A bis Z sowie Ä, Ö, Ü und ß kennenlernen;
+- Groß- und Kleinbuchstaben mit dem Finger nachzeichnen;
+- Zahlen und Mengen bis 100 entdecken;
+- mit Hörspielen, Memory, Quiz und täglichen Aufgaben üben;
+- kurze Lesegeschichten und Märchen entdecken;
+- eigene Geschichten gestalten.
+
+Für Eltern: Kindprofile und Lernfortschritt bleiben lokal auf dem Gerät.
+WortWelt benötigt kein Benutzerkonto, zeigt keine Werbung, nutzt kein Tracking
+und fordert keine Mikrofonberechtigung an.
+
+WortWelt kann kostenlos heruntergeladen werden. Zusätzliche Inhalte sind über
+WortWelt Premium erhältlich. Preis, Probezeit und Verlängerung werden vor dem
+Kauf in Google Play angezeigt. Das Abonnement wird über Google Play verwaltet.
+
+## App Store — nemački listing
+
+**Untertitel (30 Zeichen max.)**
+
+Deutsch lernen für Kinder
+
+**Werbetext (170 Zeichen max.)**
+
+30 Buchstaben, Schreiben, Spiele und Geschichten: WortWelt begleitet Kinder
+beim Deutschlernen – werbefrei, ohne Konto und mit lokalem Lernfortschritt.
+
+**Keywords (100 Byte max.)**
+
+Deutsch lernen,Kinder,Buchstaben,Alphabet,Schreiben,Lernspiele,Vorlesen,Märchen
+
+**Erster Absatz der Beschreibung**
+
+WortWelt begleitet Kinder spielerisch beim Deutschlernen. Große Buchstaben,
+klare Bilder und mitgelieferte deutsche Audioaufnahmen machen jeden Schritt
+verständlich und kindgerecht.
+
+Die bestehende Beschreibung enthält bereits die bestätigten Features,
+Premium-Hinweise, Preis-/Probeinformationen, Datenschutz und EULA-Links. Vor
+einem Update sollten die Hauptsprache/Localization auf der Produktseite auf
+Deutsch ausgerichtet und Text sowie Screenshots für dieselbe Sprache geprüft
+werden.
+
+## Prüfhinweise
+
+- Mikrofon-/Sprechübungsversprechen aus dem aktuellen Play-Text entfernen:
+  App und Privacy-/Support-Seiten sagen, dass keine Mikrofonberechtigung
+  verwendet wird.
+- Keine festen Preise in den Play-Beschreibungstext schreiben; die Storepreise
+  unterscheiden sich nach Land. Preis und Probe dynamisch im Kaufdialog zeigen.
+- Vor Veröffentlichung Zeilen zu Probezeit/Auto-Verlängerung gegen die in Play
+  Console aktive Basisplan-/Offer-Konfiguration prüfen.
+- Apple empfiehlt relevante, nicht duplizierte Suchbegriffe und untersagt
+  fremde App-Namen oder irrelevante Keywords. Die Apple-Zeichenlimits sind
+  lokalisiert; Keywords auf Byte-Limit prüfen.
+
+## Quellen
+
+- WortWelt Google Play: https://play.google.com/store/apps/details?id=de.wortwelt.app
+- WortWelt App Store: https://apps.apple.com/de/app/wortwelt/id6799439071
+- WortWelt Privacy: https://wortwelt.onrender.com/privacy/
+- Google Play Listing-Richtlinien und Zeichenlimits:
+  https://support.google.com/googleplay/android-developer/answer/9859152
+- Apple Product Page / Keywords:
+  https://developer.apple.com/app-store/product-page/

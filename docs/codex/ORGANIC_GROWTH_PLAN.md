@@ -131,3 +131,5 @@ zahteva dečjih prodavnica.
   javni indikator `1+` nije dovoljan da izračuna rast prema 10.000/500.
 - Metricool API i dalje javlja da za izabrani brand nema povezanih društvenih
   mreža, pa ne može da objavi niti analizira zvanični WortWelt sadržaj.
+- Predlog nemačkog store listinga, bez netačne govorne/mikrofonske funkcije,
+  pripremljen je lokalno u `docs/codex/STORE_LISTING_DRAFT.md`; nije poslat.
