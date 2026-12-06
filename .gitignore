@@ -19,6 +19,7 @@ RELEASE_NOTES_2.1.0.md
 !/scripts/sync-store-build.ps1
 !/scripts/native-build-env.mjs
 !/scripts/native-build-env.test.mjs
+!/scripts/verify-organic-build.mjs
 !/scripts/sync-native.mjs
 !/scripts/capture-premium-review.cjs
 /src/App*

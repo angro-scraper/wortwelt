@@ -1859,6 +1859,14 @@
   prikazanom izveštaju. Nema dozvoljenog kanala za slanje objava/kontakata niti
   povezanog Search Console izveštaja, pa nema dokaza o rastu ka 10.000 korisnika
   i 500 aktivnih pretplata.
+- Organski build guard: dodati su `scripts/verify-organic-build.mjs` i
+  `src/organicBuild.test.ts`; `npm run build` sada zaustavlja build ako sitemap
+  ne odgovara HTML rutama u `dist` ili `robots.txt` ne pokazuje na javni
+  sitemap. `npm test -- --run` prolazi (15 fajlova / 112 testova), a
+  `npm run build` prijavljuje `Organic build check passed (8 sitemap URLs)`;
+  provereni su i `robots.txt`, sitemap i sve guide stranice u artefaktu.
+  Ovo štiti SEO materijale od slučajnog izostavljanja u deploy paketu; nije
+  Render deploy, indeksacija niti dokaz organskog saobraćaja.
 - Read-only Metricool provera u trenutno izabranom brand kontekstu vraća da
   nijedna društvena mreža nije povezana; identitet tog brenda nije bio potvrđen
   kao WortWelt, pa se nalaz ne pripisuje proizvodu. Nijedna objava nije

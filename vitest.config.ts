@@ -21,6 +21,7 @@ export default defineConfig({
       'src/androidReleaseSigning.test.ts',
       'src/storeMetadata.test.ts',
       'src/organicMetadata.test.ts',
+      'src/organicBuild.test.ts',
       'scripts/native-build-env.test.mjs'
     ]
   }
