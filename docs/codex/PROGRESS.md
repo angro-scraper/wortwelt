@@ -604,3 +604,14 @@
   bez validacije može ostati netačan na nekim platformama. Potrebni su testovi
   kupovine/restore-a na uređaju, a za sigurnu serversku potvrdu ostaje potrebna
   vlasnička odluka o validator endpoint-u, privatnosti i server tajnama.
+- Native dijagnostika: `npm run cap:sync` završava i za Android i za iOS, nađe
+  `cordova-plugin-purchase@13.18.0` i kopira storefront-enabled bundle; iOS
+  korak preskače CocoaPods/xcodebuild jer nisu dostupni na ovom Windows hostu.
+  `:app:compileDebugJavaWithJavac` prolazi. `:app:assembleDebug` nije mogao da
+  prepiše postojeći `android/app/build/outputs/apk/debug/app-debug.apk` („not
+  writeable“); artefakt nije uklanjan ni zamenjen, pa novi APK nije potvrđen.
+- Test-first zaštita Android build konfiguracije: signing fajl se sada otvara
+  samo kada je eksplicitno tražen release task; debug konfiguracija/kompajliranje
+  ne učitava upload-key tajne. Novi regresioni test je prvo pao, pa prolazi.
+  Kompletno: 13 test fajlova, 89/89; `npm run typecheck`, `CI=true npm run
+  build` (PWA 20 precache stavki) i `git diff --check` prolaze.

@@ -13,6 +13,13 @@ describe('WortWelt Android release signing', () => {
     expect(gitignore).toContain('keystore.properties');
   });
 
+  it('does not load release signing secrets while configuring debug builds', () => {
+    const gradle = readFileSync('android/app/build.gradle', 'utf8');
+    expect(gradle).toMatch(
+      /if \(releaseTaskRequested\) \{\s*if \(!keystorePropertiesFile\.exists\(\)\) \{[\s\S]*?\}\s*keystorePropertiesFile\.withInputStream/s
+    );
+  });
+
   it('targets the currently required Android API level for Play releases', () => {
     const variables = readFileSync('android/variables.gradle', 'utf8');
     const appGradle = readFileSync('android/app/build.gradle', 'utf8');
