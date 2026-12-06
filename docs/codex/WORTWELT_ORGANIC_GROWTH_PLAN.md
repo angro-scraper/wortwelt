@@ -87,6 +87,28 @@ Referrer, kao i konverziju preuzimanja sa stranice: [Apple App Analytics](https:
 Google preporučuje koristan, pouzdan sadržaj namenjen ljudima umesto
 optimizacije samo za tražilicu: [Google Search SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide).
 
+### Početni Play baseline — 8. novembar do 5. decembar 2026.
+
+Read-only Google Play Console Statistics, 28-dnevni opseg, segmentacija
+„Sve zemlje/regioni” i Nemačka:
+
+- „Publika koja je instalirala” pokazuje 1 uređaj većinu prikazanih dana i 2
+  uređaja 4. decembra. Ovo je dnevna installed audience metrika, ne kumulativan
+  broj osoba ili preuzimanja.
+- „Posetioci (instaliranja)” i „Klikovi jedinstvenih korisnika za
+  instaliranje” prikazuju po jedan događaj 25. novembra; ostali dani u
+  izabranom 28-dnevnom opsegu imaju crticu. Uzorak je premali za zaključak o
+  stabilnoj stopi konverzije.
+- „Broj kupaca mesečno” nema prikazane vrednosti u posmatranom delu izveštaja;
+  ovo ne dokazuje da nikad nije bilo transakcija niti daje tačan broj aktivnih
+  pretplata. Za aktivne pretplatnike i neto prihod treba proveriti poseban
+  Monetization/subscription izveštaj u Console-u.
+- Dashboard prikazuje prosečnu ocenu kao `null`; nema dovoljno podataka da se
+  potvrdi ocena. Ne tražiti recenzije od dece.
+
+Ovo je početni signal da je pre svega potrebno povećati relevantne posete
+Play listing-u, pre nego što se testiraju male promene konverzije.
+
 ## Ograničenja i sledeće proverljive radnje
 
 1. **Naplata:** Play proizvod/plan/7-dnevna proba su u Play Console-u aktivni,

@@ -1724,3 +1724,17 @@
   sledeći korak je potvrda/nedostajuća nemačka App Store Connect lokalizacija,
   a ne nasumična izmena runtime koda. ASC login u ovoj sesiji vraća
   `authResult=FAILED`, pa ništa nije menjano.
+- 2026-12-06 — Play Console Statistics, poslednjih 28 dana (8. novembar–5.
+  decembar): „Publika koja je instalirala” je 1 uređaj većinu dana i 2 uređaja
+  4. decembra; segment Nemačke je 100% prikazane publike. Ovo je dnevna
+  installed-audience metrika, ne zbir osoba/preuzimanja. „Posetioci
+  (instaliranja)” i „Klikovi jedinstvenih korisnika za instaliranje” imaju po
+  jedan prikazani događaj 25. novembra, crtice ostalih dana. Uzorak ne podržava
+  pouzdanu procenu conversion rate-a.
+- Isti dashboard prikazuje prosečnu ocenu `null`. U prikazanim danima metrika
+  „Broj kupaca mesečno” nije imala podatkovne vrednosti; to nije dokaz da nikad
+  nije bilo transakcija niti pouzdan broj aktivnih pretplata. Poseban izveštaj
+  aktivnih pretplatnika i StoreKit izveštaj ostaju potrebni.
+- Nakon dokumentovanja baseline-a: `npm test -- --run` prolazi (14 fajlova,
+  109 testova), `git diff --check` prolazi. Samo lokalna dokumentacija je
+  izmenjena; nije promenjen listing, release ili nalog prodavnice.
