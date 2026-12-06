@@ -1208,3 +1208,34 @@
   vodiče stvarnim pretragama.
 - Izvor: Search Console URL-prefix property, očitan 2026-12-06 u aktivnoj
   korisničkoj sesiji. Samo pročitano stanje, bez spoljne izmene.
+
+## 2026-12-06 — ponovljena produkciona i billing provera
+
+- Direktni Google Play Console production dashboard ponovo prikazuje aktivnu
+  verziju `WortWelt 1.3`, samo 3 zemlje/regije i 2 instaliranja. Ovo potvrđuje
+  da lokalni 1.4 / `versionCode 7` kandidat još nije produkcioni binary;
+  prodajni tok iz kandidata ne može se pripisati korisnicima verzije 1.3.
+- Google Play Console prikazuje pretplatu
+  `de.wortwelt.app.premium.monthly`, aktivan mesečni `premium-monthly` plan i
+  aktivnu `trial-7d` ponudu, svaki u 173 zemlje/regije. To potvrđuje
+  konfiguraciju ponude, ne uspešan checkout, korišćenje probe ni aktivne
+  pretplatnike.
+- App Store Connect je autentifikovan, ali direktna stranica pretplata učitava
+  samo navigaciju i podnožje; status IAP proizvoda, verzije sa kupovnim tokom,
+  Sandbox checkout, restore i aktivni kupci zato nisu dokazani.
+- Ponovljen Android QA preflight: `adb devices -l` nije mogao da se poveže sa
+  ADB daemon-om. `emulator -list-avds` nema WortWelt AVD, a `emulator
+  -accel-check` vraća kod 1 sa zahtevom da Hyper-V i Windows Hypervisor
+  Platform budu omogućeni. Jedini aktivni AVD pripada Slovolov-u i nije diran.
+  Nisu unesene kupovine niti su napravljene stvarne naplate.
+- Lokalna provera `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism` prolazi: 13 fajlova / 94 testa. `npm run build`
+  prolazi (`tsc -b`, Vite i PWA precache 21 stavka). To dokazuje lokalnu
+  integraciju i build, ne Play Billing ili StoreKit transakciju.
+- Organski cilj ostaje 10.000 korisnika i 500 aktivnih plaćenih pretplata.
+  Tačan početni broj ostaje nepoznat; Play prikazuje 2 instaliranja, Apple
+  analitika nije očitana, Search Console vlasništvo nije potvrđeno, a
+  Metricool nema povezan WortWelt kanal. Nije objavljena društvena objava.
+- Izvori: direktni Google Play Console production i subscription stranice,
+  direktni App Store Connect subscriptions ekran, Windows Android SDK
+  preflight i lokalni test/build komandni izlazi; očitano 2026-12-06.
