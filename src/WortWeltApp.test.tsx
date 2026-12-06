@@ -272,6 +272,8 @@ describe('WortWelt početni tok', () => {
     expect(screen.getByRole('heading', { name: 'Datenschutz' })).toBeVisible();
     expect(screen.getByText(/überträgt diese Daten nicht an einen Server/i)).toBeVisible();
     expect(screen.getByText(/kein Mikrofon/i)).toBeVisible();
+    expect(screen.getByRole('link', { name: /WortWelt-Supportseite/i })).toHaveAttribute('href', '/support');
+    expect(screen.queryByText(/Slovolov/i)).not.toBeInTheDocument();
     window.history.replaceState({}, '', '/');
   });
 });

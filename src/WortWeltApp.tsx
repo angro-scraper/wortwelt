@@ -238,7 +238,7 @@ function PublicInfoPage({ page }: { page: 'privacy' | 'support' }) {
         <h2>Premium-Mitgliedschaft</h2>
         <p>Eine optionale WortWelt Premium-Mitgliedschaft wird ausschließlich über Apple App Store oder Google Play bezahlt und verwaltet. WortWelt erhält keine Zahlungsdaten. Die Store-App bestätigt nur lokal, ob Premium aktiv ist.</p>
         <h2>Kontakt</h2>
-        <p>Für Hilfe mit der App öffne bitte den Elternbereich in WortWelt. Dort findest du alle Einstellungen für Ton, Sprache und lokale Daten.</p>
+        <p>Informationen zur Nutzung und Hilfe findest du auf unserer <a href="/support">WortWelt-Supportseite</a>. Bitte sende keine personenbezogenen Daten von Kindern über öffentliche Kanäle.</p>
       </> : <>
         <h2>Hilfe mit WortWelt</h2>
         <p>WortWelt funktioniert ohne Konto und speichert den Lernfortschritt direkt auf dem Gerät.</p>
