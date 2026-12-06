@@ -4,6 +4,7 @@ import {
   createSubscriptionManager,
   purchaseOfferFromProduct,
   registerPurchaseLifecycle,
+  selectStoreOffer,
   waitForStoreOwnership,
   type SubscriptionGateway
 } from './subscriptions';
@@ -50,6 +51,23 @@ describe('WortWelt Premium pretplata', () => {
         ]
       })
     }, false)).toEqual({ available: true, owned: false, price: '3,99 €', trialDays: 7 });
+  });
+
+  it('bira Google Play offer sa besplatnom probom umesto osnovnog plana kada je prvi', () => {
+    const defaultPlan = { pricingPhases: [{ price: '3,99 €', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }] };
+    const trialPlan = { pricingPhases: [
+      { price: '0,00 €', billingPeriod: 'P1W', paymentMode: 'FreeTrial' },
+      { price: '3,99 €', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }
+    ] };
+    const product = { offers: [defaultPlan, trialPlan], getOffer: () => defaultPlan };
+
+    expect(selectStoreOffer(product, true)).toBe(trialPlan);
+    expect(purchaseOfferFromProduct(product, false, undefined, true)).toEqual({
+      available: true,
+      owned: false,
+      price: '3,99 €',
+      trialDays: 7
+    });
   });
 
   it('čeka asinhrono osveženje vlasništva prodavnice nakon što se ekran kupovine zatvori', async () => {

@@ -1,5 +1,40 @@
 # WortWelt release readiness
 
+## 2026-12-06 — Play ponuda za probu i stanje billing dokaza
+
+- Direktna Play Console provera: `de.wortwelt.app.premium.monthly` ima aktivan
+  mesečni osnovni paket `premium-monthly` i aktivnu ponudu `trial-7d`, oba u
+  173/173 zemalja/regiona. Ponuda je za nove korisnike koji ranije nisu imali
+  ovu pretplatu i sadrži besplatnu probu od 7 dana. Ovo je konfiguracija u
+  konzoli, ne dokaz uspešnog checkout-a.
+- Reprodukcija billing rizika: Cordova Purchase `getOffer()` može vratiti prvi
+  plan iz prodavnice; ako je osnovni plan pre trial ponude, aplikacija može
+  prikazati/kupiti pogrešan offer. Test je prvo dodat i pao jer
+  `selectStoreOffer` nije postojao. Implementiran je izbor Play ponude sa
+  fazom `FreeTrial`, a kupovina i prikaz sada koriste isti offer; Apple
+  zadržava podrazumevani StoreKit offer.
+- `npm test -- --run` — 14 fajlova, 104/104 testa prošla;
+  `npm run cap:sync` — build prošao i Cordova Purchase plugin sinhronizovan u
+  Android/iOS omote; `git diff --check` — prošao. Sync nije objavio binar niti
+  ga je instalirao na uređaj.
+- `android/gradlew.bat assembleDebug --offline` nije stigao do Gradle build-a:
+  potrebna distribucija Gradle 8.11.1 nije u lokalnom wrapper cache-u, a host
+  nema mrežni DNS pristup (`UnknownHostException: services.gradle.org`). Nisu
+  uklanjani nastali cache fajlovi.
+- iOS App Store Connect provera je preusmerena na Apple prijavu. Nije unošen
+  nalog niti su menjana podešavanja. Kod ima funkcionalne privacy/EULA linkove
+  u pretplatnom prikazu i testove za njih, ali ova provera ne potvrđuje da je
+  build sa tim linkovima odobren ili dostupan u prodavnici.
+- Android stvarna kupovina/restore i Apple Sandbox/TestFlight kupovina/restore
+  i dalje nisu provereni. Dokazi ostaju samo: Play plan/ponuda aktivni, lokalna
+  logika testirana. Ne tvrditi da probni period ili naplata rade na uređaju.
+- Organski rast: javna landing stranica `/deutsch-lernen/` je direktno
+  proverena, sa linkovima ka Android/iOS prodavnicama i roditeljskim sadržajem.
+  Metricool brend nema povezanu društvenu mrežu, pa nema objavljenih organskih
+  postova ni merenja dosega. Polazni Play/Apple brojevi ostaju oni u
+  `GROWTH_SNAPSHOT_2026-12-06.md`; cilj 10.000 korisnika i 500 plaćenih
+  pretplata nije ostvaren niti se trenutni napredak može precizno potvrditi.
+
 ## 2026-12-05 — iOS jezik usklađen sa nemačkim proizvodom
 
 - Javni App Store listing je prikazivao `English`, dok je sadržaj i lokalni

@@ -31,9 +31,11 @@ export function registerPurchaseLifecycle(when: Pick<CdvPurchase.When, 'approved
 }
 
 type PricingPhaseLike = { price?: string; billingPeriod?: string; paymentMode?: string };
+type StoreOfferLike = { pricingPhases?: PricingPhaseLike[] };
 type StoreProductLike = {
+  offers?: StoreOfferLike[];
   pricing?: { price?: string };
-  getOffer(): { pricingPhases?: PricingPhaseLike[] } | undefined;
+  getOffer(): StoreOfferLike | undefined;
 };
 
 function trialDaysFromBillingPeriod(period?: string): number | undefined {
@@ -41,8 +43,17 @@ function trialDaysFromBillingPeriod(period?: string): number | undefined {
   return match ? Number(match[1]) * (match[2] === 'W' ? 7 : 1) : undefined;
 }
 
-export function purchaseOfferFromProduct(product: StoreProductLike | undefined, owned: boolean, reason?: string): PurchaseOffer {
-  const offer = product?.getOffer();
+export function selectStoreOffer<T extends StoreOfferLike>(product: { offers?: T[]; getOffer(): T | undefined } | undefined, preferFreeTrial = false): T | undefined {
+  if (!product) return undefined;
+  if (preferFreeTrial) {
+    const trialOffer = product.offers?.find((candidate) => candidate.pricingPhases?.some((phase) => phase.paymentMode === 'FreeTrial'));
+    if (trialOffer) return trialOffer;
+  }
+  return product.getOffer();
+}
+
+export function purchaseOfferFromProduct(product: StoreProductLike | undefined, owned: boolean, reason?: string, preferFreeTrial = false): PurchaseOffer {
+  const offer = selectStoreOffer(product, preferFreeTrial);
   if (!offer) return { available: false, owned, reason: reason || 'Premium ponuda još nije učitana iz prodavnice.' };
 
   const phases = offer.pricingPhases ?? [];
@@ -137,7 +148,7 @@ function nativeGateway(): SubscriptionGateway {
     const errors = initialized ? (await refresh(), []) : await store.initialize([platform]);
     initialized = true;
     const error = errors.find((entry) => entry.productId === WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID || entry.platform === platform);
-    return purchaseOfferFromProduct(product(), owns(), error?.message);
+    return purchaseOfferFromProduct(product(), owns(), error?.message, platform === CdvPurchase.Platform.GOOGLE_PLAY);
   };
 
   return {
@@ -145,7 +156,7 @@ function nativeGateway(): SubscriptionGateway {
     purchase: async () => {
       const offerState = await initialize();
       if (offerState.owned) return { state: 'verified' };
-      const offer = product()?.getOffer();
+      const offer = selectStoreOffer(product(), platform === CdvPurchase.Platform.GOOGLE_PLAY);
       if (!offer) return { state: 'unavailable', message: offerState.reason };
       const error = await store.order(offer);
       if (error) return { state: error.code === CdvPurchase.ErrorCode.PAYMENT_CANCELLED ? 'cancelled' : 'failed', message: error.message };
