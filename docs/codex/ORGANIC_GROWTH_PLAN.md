@@ -109,6 +109,12 @@ zahteva dečjih prodavnica.
   naslov/podnaslov/keywords, a zatim vlasnik proverava i predaje izmenjenu
   lokalizaciju kroz App Store Connect. Potom uporediti isti 90-dnevni Search,
   page-view i first-time-download prozor.
+- Lokalni, neobjavljeni predlog keyword polja je u
+  `store-listing/apple/de-DE/keywords-proposal.txt`: 93 UTF-8 bajta, bez termina
+  koji se već pojavljuju u naslovu/podnaslovu. Pokriva stvarne funkcije
+  (slova, čitanje, pisanje, brojanje, priče, audio i predškolsko učenje); to je
+  hipoteza za testiranje, ne dokazano povećanje preuzimanja. Apple Search izvori
+  ne daju konkretne fraze koje su dovele do 12 preuzimanja.
 - Google Play trenutno daje signal male distribucije: 12 device views/28 dana,
   0,00 EUR prihoda i 0% premium-device buyer conversion. Prvo treba dobiti
   odvojeni WortWelt Android test uređaj i potvrditi checkout iz track-a;

@@ -49,6 +49,20 @@ describe('WortWelt prodavnički metapodaci', () => {
     expect(notes).toContain('NEW iOS binary');
   });
 
+  it('Apple predlog ključnih reči je unutar 100 UTF-8 bajtova i ne duplira ime/podnaslov', () => {
+    const keywords = readFileSync('store-listing/apple/de-DE/keywords-proposal.txt', 'utf8').trim();
+    const terms = keywords.split(',');
+    const nameAndSubtitle = [
+      readFileSync('store-listing/apple/de-DE/name.txt', 'utf8'),
+      readFileSync('store-listing/apple/de-DE/subtitle.txt', 'utf8')
+    ].join(' ').toLocaleLowerCase('de-DE').match(/[\p{L}\p{N}]+/gu) ?? [];
+
+    expect(Buffer.byteLength(keywords, 'utf8')).toBeLessThanOrEqual(100);
+    expect(new Set(terms).size).toBe(terms.length);
+    expect(terms.every((term) => term.length > 2)).toBe(true);
+    expect(terms.some((term) => nameAndSubtitle.includes(term.toLocaleLowerCase('de-DE')))).toBe(false);
+  });
+
   it('iOS bundle eksplicitno oglašava nemački jezik aplikacije', () => {
     const plist = readFileSync('ios/App/App/Info.plist', 'utf8');
     expect(plist).toMatch(/<key>CFBundleDevelopmentRegion<\/key>\s*<string>de<\/string>/);

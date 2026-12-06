@@ -1418,6 +1418,23 @@
 - SEO/akvizicija: Apple Search 12/17 first-time downloads (6. sep–4. dec),
   Browse 3, referrer 1, unavailable 1. To je glavni merljiv organski kanal;
   nema konkretnih keyword podataka. Snapshot i plan ažurirani ovom osnovom.
+- Zvanična Apple metadata dokumentacija kaže da App Store keywords imaju limit
+  100 karaktera/bajtova, treba da budu relevantne, bez duplikata iz imena ili
+  podnaslova. Trenutno zabeleženi live keywords `deutsch lernen,kinder,alphabet,
+  buchstaben,lesen,schreiben,zählen,lernen` imaju duplikate `deutsch`/`lernen`
+  iz podnaslova „Deutsch lernen mit Spaß“ i ponavljaju `lernen`. Lokalni draft
+  `store-listing/apple/de-DE/keywords-proposal.txt` izbegava preklapanje i ima
+  93 UTF-8 bajta. Predlog nije poslat niti potvrđen kroz store eksperimente.
+- Smernica proverena: https://developer.apple.com/app-store/product-page/ i
+  https://developer.apple.com/app-store/search/ .
+- Test-first evidencija: nov test je prvo pao jer predlog fajl nije postojao
+  (ENOENT), zatim je prošao sa dodatim kandidatom; puna komanda
+  `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` prolazi sa
+  13 fajlova / 97 testova; `npm run build` i `git diff --check` prolaze.
+- Nije poslat metadata niti pokrenut Codemagic upload. Push ove grane bi
+  aktivirao iOS workflow koji upload-uje build u App Store Connect; zbog pravila
+  da nema nenajavljenih store write radnji, kandidat ostaje lokalni dok se ne
+  usaglasi izdanje i potvrdi novi binary.
 - Nije izvršena Store/Play/Render/social promena. Cilj 10.000 korisnika i 500
   aktivnih plaćenih pretplata ostaje aktivan; metrički napredak ostaje daleko od
   cilja i sa nepoznatim aktivnim korisnicima/platiocima.
