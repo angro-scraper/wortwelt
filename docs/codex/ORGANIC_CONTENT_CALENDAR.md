@@ -47,6 +47,19 @@ zuhören.
 
 Weitere Leseideen: https://wortwelt.onrender.com/deutsche-geschichten/
 
+## Nedelja 5 — kartice za štampu
+
+**Naslov:** 30 Buchstabenkarten für eine kurze Spielrunde zuhause
+
+Auf den Karten findet ihr A bis Z sowie Ä, Ö, Ü und ß mit je einem einfachen
+Beispielwort. Druckt sie aus, wählt drei Karten und sucht gemeinsam Dinge mit
+dem passenden Anfangslaut. Beim nächsten Zug die Karten neu mischen — so steht
+nicht immer dieselbe an erster Stelle.
+
+Die kostenlosen Karten zum Ausdrucken: https://wortwelt.onrender.com/buchstaben-karten/
+
+**Status:** erst nach Bestätigung des Render-Live-Deploys veröffentlichen.
+
 ## Uputstvo za objavljivanje i merenje
 
 - Pre objave vlasnik proverava ton, link i da li je sadržaj i dalje tačan.

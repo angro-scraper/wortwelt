@@ -551,3 +551,8 @@
   https://support.google.com/googleplay/android-developer/answer/9859152 ;
   https://purchase.cordova.fovea.cc/discover/receipt-validation-importance ;
   https://purchase.cordova.fovea.cc/setup/setup-capacitor .
+- Metricool `getBrandSettings` read-only provera vraća da izabrani brend nema
+  povezanu društvenu mrežu; nema dozvoljenog kanala za objavu ni podataka o
+  dosegu. Dodat je nemački nacrt objave za kartice u
+  `docs/codex/ORGANIC_CONTENT_CALENDAR.md`, sa uslovom da se objavi tek kada
+  Render live deployment bude potvrđen. Nacrt nije zakazan niti poslat.
