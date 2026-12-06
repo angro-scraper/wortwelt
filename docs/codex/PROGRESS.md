@@ -359,3 +359,11 @@
   sadržaja. To je poboljšanje funnel-a, ne dokaz instalacija, indeksacije ili
   rasta korisnika; platformne metrike ostaju nepoznate dok se ne otvore prave
   vlasničke konzole.
+- Pokušaj Git push-a grane dva puta nije uspeo jer lokalni sistem ne razrešava
+  `github.com` (`Could not resolve host`). Commit `ade0884` i prethodna dva
+  lokalna dokumentaciona commita ostaju sačuvani; Render nije dobio novu verziju
+  i zato se ne tvrdi da su App Store linkovi javno deployovani.
+- Po obaveznom Android QA postupku pokrenut je `adb devices -l`, ali ADB daemon
+  nije mogao da se startuje/poveže (`could not read ok from ADB Server`). Nije
+  bilo emulatora za runtime UI/billing test i nijedno stanje emulatora nije
+  promenjeno.
