@@ -248,6 +248,35 @@
   https://purchase.cordova.fovea.cc/discover/receipt-validation-importance ;
   https://support.google.com/googleplay/android-developer/answer/9859152 ;
   https://developer.apple.com/app-store/product-page/ .
+
+## 2026-12-06 — objava i provera organskih ulaznih stranica
+
+- Render Static Site `wortwelt` (ID `srv-d9rh4pdbedkc73bo8t30`) prebačen je sa
+  stare deployment grane na testiranu granu
+  `codex/autonomous-stabilization/wortwelt-subscription-links-20260913`;
+  deploy je uspešno završio kao `Live` sa commit-om `a4d9e78`.
+- Javno su direktno proverene roditeljska stranica i sve četiri SEO rute:
+  `/deutsch-lernen/`, `/deutsches-alphabet/`, `/erste-deutsche-woerter/`,
+  `/buchstaben-schreiben/` i `/deutsche-geschichten/`. Svaka prikazuje
+  odgovarajući statički H1 i sadržaj; početna `/` ostaje aplikacija.
+- Android i Apple stvarne pretplate još nisu potvrđene: audit koda i dalje
+  pokazuje `approved -> transaction.finish()` bez `verify()`/`verified()`.
+  Nije poslata transakcija na server niti pokrenuta kupovina. Za bezbednu
+  popravku nedostaje dogovorena receipt/token validator destinacija i pristup;
+  tražena je odluka vlasnika.
+- Render build je uspešan, ali `npm ci` je prijavio 19 ranjivosti zavisnosti
+  (1 low, 7 moderate, 8 high, 3 critical). Nisu automatski menjane zavisnosti;
+  potreban je poseban audit i regresioni testovi pre bezbednosnih nadogradnji.
+- Organski dosezi i pretplate nisu očitani iz vlasničkih kontrolnih tabli;
+  javni indikator Play `1+` ostaje jedini grubi broj i ne meri aktivne korisnike.
+  Cilj 10.000 korisnika/first-time preuzimanja kao proxy i 500 aktivnih plaćenih
+  pretplata ostaje aktivan, neostvaren i bez poznate početne metrike.
+- Raniji testovi u ovom toku: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism` — 13 fajlova, 84/84; `npm run typecheck` — prošao;
+  `npm run build` — prošao. Render javni build je uspeo.
+- Posle ovog zapisa: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism src/services/subscriptions.test.ts` — 1 fajl, 7/7;
+  `npm run typecheck` — prošao; `git diff --check` — prošao.
 - Google Play i App Store listingi direktno dostupni su preko javnih URL-ova;
   četiri SEO vodiča iz nacrta za roditeljske objave nisu dostupni ovom web
   proverivaču, pa njihova javna dostupnost nije potvrđena (to samo po sebi nije
