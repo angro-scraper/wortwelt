@@ -513,3 +513,14 @@
   materijale za abecedu/predškolce; besplatne štampive kartice su zato
   relevantan sadržajni ulaz, ali nema Search Console podataka koji bi dokazali
   stvarnu potražnju ili konverziju WortWelt-a.
+- Javni Apple App Store listing je read-only proveren: prikazuje aktuelnu
+  verziju 1.2 (25. oktobar), IAP „WortWelt Premium“ 3,99 €, opis sa 7-dnevnom
+  probom i jezik listinga „EN Englisch“. To dokazuje samo javni store prikaz;
+  ASC billing/statistika nisu očitani, a kupovina nije testirana. Jezik je
+  mogući ASO problem; potrebno je da vlasnik proveri nemačku localization u ASC.
+- Ponovljena Android QA provera: u popisu prozora je postojao emulator prozor,
+  ali nije bilo `qemu-system-x86_64` procesa. `adb -P 5038 devices -l` uspešno
+  prijavio praznu listu uređaja; podrazumevani ADB endpoint je ostao nereagujeći.
+  Dakle nije bilo stvarnog emulatora za test Billing-a.
+- GitHub push potvrđen do commit-a `e01792f`; međutim Render URL nije dostupan
+  zbog DNS greške, pa poslednji deploy sadržaja kartica ostaje neproveren.

@@ -12,6 +12,7 @@
 | Aktivne plaćene pretplate | Nepoznato — App Store Connect nije očitan | Nepoznato — Google Play Console pokazuje podešen plan, ali ne i broj kupaca | Cilj: 500; nema potvrđene početne vrednosti |
 | Aktivne besplatne probe | Nepoznato | Nepoznato — ponuda je aktivna, ali broj korišćenja nije očitan | Voditi odvojeno od plaćenih pretplata |
 | Store listing → instalacija konverzija | Nepoznato | Nepoznato | Potreban pristup vlasničkim konzolama |
+| Javno prikazana mesečna ponuda | App Store prikazuje „WortWelt Premium“ za 3,99 €; opis navodi probu 7 dana | Google Play cena nije nezavisno proverena u ovom očitavanju; aktivan base plan i trial u konzoli | Javni prikaz ponude ne dokazuje kupovinu ili entitlement |
 | Search Console impresije / klikovi | Nepoznato | Nije primenljivo | Search Console nije potvrđen |
 | Društveni organski doseg / link klikovi | Nije mereno | Nije mereno | Metricool brend nema povezanu mrežu |
 | Javni App Store rejting | Još nema dovoljno ocena za pregled | — | Ne tražiti ocene od dece; porodice po pravilima store-a |
@@ -30,8 +31,16 @@
   `premium-monthly` i aktivnu ponudu `trial-7d`, svaki u 173 zemlje/regije.
   To potvrđuje konfiguraciju proizvoda, ne izvršenu kupovinu, dostupnost
   naplate korisniku niti broj aktivnih pretplata/proba.
-- Apple App Store Connect je pri proveri preusmerio na prijavu; broj pretplata
-  i status proizvoda nisu nezavisno potvrđeni.
+- Javni Apple listing prikazuje verziju 1.2 (25. oktobar), IAP „WortWelt
+  Premium“ za 3,99 € i opis koji navodi 7 dana besplatno; ovo je potvrda
+  javnog metadata prikaza, ne transakcije, ispravnosti restore-a ni broja
+  aktivnih pretplata. App Store Connect je i dalje tražio prijavu, pa stvarni
+  billing/pretplatnički izveštaji nisu očitani.
+- Apple listing prikazuje jezik kao „EN Englisch“, iako je opis na nemačkom.
+  To je vidljiv ASO/localization problem koji treba proveriti u App Store
+  Connect-u; ne menjati listing bez dostupnog vlasničkog pristupa.
+- U ovoj sesiji Apple javni prikaz oglašava 7-dnevnu probu, ali nije moguće
+  testirati checkout bez prijavljenog iOS/TestFlight uređaja.
 - Bez Search Console-a, izveštaja akvizicije i povezanog društvenog kanala
   stopa rasta/konverzije ostaje nepoznata.
 - Javni store listingi potvrđuju da su aplikacije prisutne, ne da kupovina radi
@@ -47,6 +56,9 @@
 - Google Play Console: proizvod pretplate, osnovni paket i probna ponuda,
   očitano 2026-12-06.
 - Apple App Store Connect: preusmerenje na prijavu 2026-12-06; bez očitavanja.
+- Javni Apple listing očitan preko web alata 2026-12-06: verzija 1.2,
+  in-app purchase „WortWelt Premium“ 3,99 €, opis sa 7-dnevnom probom,
+  storefront language „EN Englisch“.
 
 ## Sledeće očitavanje
 
