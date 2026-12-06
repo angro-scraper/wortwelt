@@ -636,3 +636,18 @@
   bez roditeljskih linkova. To može biti crawler keš, ali nije dokaz novog
   Render deploy-a; nove linkove ne proglašavati live dok se ne vidi sveža
   verzija kroz Render deploy zapis ili javni HTML bez keša.
+
+## 2026-12-06 — preview deljenja za roditeljske vodiče
+
+- Dodati su Open Graph naslov, opis, kanonski URL, ilustracija lisice i Twitter
+  large-image preview za četiri vodiča koji su ih ranije izostavljali; vodič
+  sa karticama je već imao ove oznake.
+- Test-first regresioni test `svi roditeljski vodiči imaju potpun preview za
+  deljenje` prvo je pao na nedostajućem `og:title`, a zatim prolazi.
+- Dokazi: `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism
+  src/organicMetadata.test.ts` (12/12); `npm run typecheck`; `$env:CI = 'true';
+  npm run build` (PWA 20 precache stavki); kompletan `npm test -- --reporter=dot
+  --maxWorkers=1 --no-file-parallelism` (13 fajlova, 90/90); `git diff --check`.
+- Ovo je spremno za objavu kao sledeći organski SEO/share-preview korak, ali
+  još nije javno potvrđeno na Render-u. Korisnički cilj (10.000 korisnika i
+  500 aktivnih pretplata) i stvarne konverzije ostaju bez dostupne analitike.

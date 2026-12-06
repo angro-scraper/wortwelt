@@ -143,4 +143,23 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(cards).toContain('href="https://apps.apple.com/de/app/wortwelt/id6799439071"');
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/buchstaben-karten/</loc>');
   });
+
+  it('svi roditeljski vodiči imaju potpun preview za deljenje', () => {
+    const guides = [
+      'static/deutsches-alphabet/index.html',
+      'static/erste-deutsche-woerter/index.html',
+      'static/buchstaben-schreiben/index.html',
+      'static/deutsche-geschichten/index.html',
+      'static/buchstaben-karten/index.html'
+    ];
+
+    for (const path of guides) {
+      const guide = readFileSync(path, 'utf8');
+      expect(guide, `${path} mora da ima Open Graph naslov`).toContain('property="og:title"');
+      expect(guide, `${path} mora da ima Open Graph opis`).toContain('property="og:description"');
+      expect(guide, `${path} mora da ima kanonski Open Graph URL`).toContain('property="og:url"');
+      expect(guide, `${path} mora da ima preview sliku`).toContain('property="og:image"');
+      expect(guide, `${path} mora da koristi veliki preview format`).toContain('name="twitter:card" content="summary_large_image"');
+    }
+  });
 });
