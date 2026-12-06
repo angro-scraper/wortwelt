@@ -22,6 +22,7 @@ export default defineConfig({
       'src/storeMetadata.test.ts',
       'src/organicMetadata.test.ts',
       'src/organicBuild.test.ts',
+      'src/shareBehavior.test.ts',
       'scripts/native-build-env.test.mjs'
     ]
   }

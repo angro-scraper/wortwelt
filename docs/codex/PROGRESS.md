@@ -1883,7 +1883,9 @@
   prikaže samo kada browser podržava deljenje ili clipboard.
 - Regresioni test je prvo pao jer je nedostajala zajednička skripta; posle
   implementacije `npm test -- --run src/organicMetadata.test.ts` prolazi (20/20).
-  `npm test -- --run` prolazi (15 fajlova / 114 testova).
+  Izolovani runtime testovi pokrivaju sistemsko deljenje, clipboard fallback i
+  odsustvo podrške browsera (3/3). `npm test -- --run` prolazi (16 fajlova /
+  117 testova).
 - Organski build guard sada zahteva `share.js` i `share.css` u `dist`, uz sve
   sitemap stranice. Test koji simulira nedostajući JS prvo je pao; posle izmene
   `scripts/verify-organic-build.mjs` prolazi. `npm run build` prolazi i javlja
