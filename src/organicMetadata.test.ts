@@ -6,6 +6,8 @@ describe('WortWelt organische Suchmetapodaci', () => {
 
   it('koristi nemački jezik i opis namenjen nemačkim roditeljima', () => {
     expect(html).toMatch(/<html lang="de">/);
+    expect(html).toContain('<title>Deutsch lernen für Kinder: Buchstaben &amp; Geschichten | WortWelt</title>');
+    expect(html).toContain('<meta name="robots" content="index,follow" />');
     const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? '';
     expect(description.length).toBeGreaterThan(100);
     expect(description).toMatch(/Buchstaben/i);

@@ -1066,3 +1066,21 @@
   podataka impresije, klikovi i index status ostaju nepoznati.
 - Nije rađena spoljna izmena. Provera je dokumentaciona; lokalne SEO stranice
   i postojeći Render sadržaj nisu menjani.
+
+## 2026-12-06 — unapređen naslov glavne PWA stranice
+
+- Test-first promena: dodata su očekivanja da glavni dokument sadrži nemački
+  naslov za „Deutsch lernen für Kinder“ i eksplicitni `robots=index,follow`;
+  ciljani test je prvo pao na prethodnom naslovu `WortWelt`.
+- `index.html` sada koristi naslov „Deutsch lernen für Kinder: Buchstaben &
+  Geschichten | WortWelt“ za dokument i Open Graph naslov, uz eksplicitnu
+  indeksabilnost. Canonical root, sadržaj, cena aplikacije i JSON-LD ponuda
+  nisu menjani.
+- Provere: `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism
+  src/organicMetadata.test.ts` — 15/15; kompletno `npm test -- --reporter=dot
+  --maxWorkers=1 --no-file-parallelism` — 13 fajlova / 94 testa; `npm run
+  typecheck` — prošao; `npm run build` — prošao, PWA precache 21 stavka;
+  `git diff --check` — prošao.
+- Izmena je lokalna i još nije objavljena na Render-u. Nema dokaza da će
+  naslov promeniti rangiranje; treba ga proveriti nakon javnog deploy-a i
+  Search Console očitavanja.
