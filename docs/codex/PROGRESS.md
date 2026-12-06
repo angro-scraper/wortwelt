@@ -1711,3 +1711,9 @@
   Search Console dokaza i kanalskih referral/konverzionih metrika. Nijedna
   objava ili kontakt nije poslat; nije moguće pripisati instalacije organskim
   kanalima. Ciljevi od 10.000 korisnika i 500 aktivnih pretplata nisu ostvareni.
+- Dodata je operativna, privacy-first mapa organskog rasta u
+  `docs/codex/WORTWELT_ORGANIC_GROWTH_PLAN.md`: definiše korisnike kao
+  aproksimaciju prve instalacije dok vlasnik ne precizira cilj, odvaja plaćene
+  pretplate od proba, predlaže SEO/store-listing/referral eksperimente i
+  beleži izvore zvaničnih Apple/Google/Search Central preporuka. To je plan,
+  ne izvršena kampanja; nema slanja poruka ni objava.
