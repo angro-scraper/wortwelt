@@ -6,11 +6,11 @@
 
 | Pokazatelj | Apple | Google Play | Zbir / napomena |
 | --- | ---: | ---: | --- |
-| Prva preuzimanja / first-time downloads | Nepoznato — App Store Connect nije očitan | Nepoznato — Play Console profil za WortWelt nije dostupan | Nepoznato; ne može se porediti sa ciljem |
+| Prva preuzimanja / first-time downloads | Nepoznato — App Store Connect nije očitan | Nepoznato — izveštaj „publika koja je instalirala“ nije isto što i first-time downloads | Nepoznato; ne može se porediti sa ciljem |
 | Javno prikazana ukupna preuzimanja | Nije javno prikazano | `1+` | Gruba donja oznaka, ne broj korisnika |
-| Aktivni uređaji, poslednjih 30 dana | Nepoznato | Nepoznato | Ne sabirati bez istog perioda i definicije |
-| Aktivne plaćene pretplate | Nepoznato | Nepoznato | Cilj: 500; nema potvrđene početne vrednosti |
-| Aktivne besplatne probe | Nepoznato | Nepoznato | Voditi odvojeno od plaćenih pretplata |
+| Aktivni uređaji, poslednjih 30 dana | Nepoznato | Nepoznato — nije očitan odgovarajući KPI | Ne sabirati bez istog perioda i definicije |
+| Aktivne plaćene pretplate | Nepoznato — App Store Connect nije očitan | Nepoznato — Google Play Console pokazuje podešen plan, ali ne i broj kupaca | Cilj: 500; nema potvrđene početne vrednosti |
+| Aktivne besplatne probe | Nepoznato | Nepoznato — ponuda je aktivna, ali broj korišćenja nije očitan | Voditi odvojeno od plaćenih pretplata |
 | Store listing → instalacija konverzija | Nepoznato | Nepoznato | Potreban pristup vlasničkim konzolama |
 | Search Console impresije / klikovi | Nepoznato | Nije primenljivo | Search Console nije potvrđen |
 | Društveni organski doseg / link klikovi | Nije mereno | Nije mereno | Metricool brend nema povezanu mrežu |
@@ -21,7 +21,19 @@
 - `1+` nije ni 1 korisnik tačno ni broj aktivnih instalacija. Ne računati ga kao
   početni broj za 10.000.
 - Ne računati probne periode u 500 plaćenih pretplata.
-- Bez konzola i Search Console-a stopa rasta/konverzije ostaje nepoznata.
+- Google Play Console je dostupan. U izveštaju za poslednjih 28 dana je izabran
+  pokazatelj „publika koja je instalirala“, segment Nemačka; tabela ima 27
+  dnevnih redova. U vidljivom delu su 4. decembra 2, a 3. decembra 1. Ovo nije
+  ukupno preuzimanje niti jedinstveni broj korisnika i ne sme se predstavljati
+  kao takav.
+- Google Play Console prikazuje aktivan mesečni osnovni paket
+  `premium-monthly` i aktivnu ponudu `trial-7d`, svaki u 173 zemlje/regije.
+  To potvrđuje konfiguraciju proizvoda, ne izvršenu kupovinu, dostupnost
+  naplate korisniku niti broj aktivnih pretplata/proba.
+- Apple App Store Connect je pri proveri preusmerio na prijavu; broj pretplata
+  i status proizvoda nisu nezavisno potvrđeni.
+- Bez Search Console-a, izveštaja akvizicije i povezanog društvenog kanala
+  stopa rasta/konverzije ostaje nepoznata.
 - Javni store listingi potvrđuju da su aplikacije prisutne, ne da kupovina radi
   ili da pretplata ostaje aktivna.
 
@@ -30,8 +42,11 @@
 - Google Play javni listing: https://play.google.com/store/apps/details?id=de.wortwelt.app
 - App Store javni listing: https://apps.apple.com/de/app/wortwelt/id6799439071
 - WortWelt landing: https://wortwelt.onrender.com/deutsch-lernen/
-- Javno pregledani agregati i store metapodaci 2026-12-06; vlasnički dashboard-i
-  nisu bili dostupni za očitavanje.
+- Google Play Console: WortWelt aplikacija `de.wortwelt.app`, developerski
+  dashboard i izveštaj za poslednjih 28 dana, očitano 2026-12-06.
+- Google Play Console: proizvod pretplate, osnovni paket i probna ponuda,
+  očitano 2026-12-06.
+- Apple App Store Connect: preusmerenje na prijavu 2026-12-06; bez očitavanja.
 
 ## Sledeće očitavanje
 

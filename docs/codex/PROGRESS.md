@@ -405,3 +405,28 @@
 - Jedina javna brojka za Android je `1+`, koja nije korišćena za izmišljanje
   korisničkog broja ili stope rasta. Apple javno nema dovoljno ocena za pregled.
 - Sledeće očitavanje predviđeno je za 2027-01-06 uz ispravne vlasničke profile.
+
+## 2026-12-06 — očitavanje WortWelt Play Console-a
+
+- Pronađen je prijavljen WortWelt developer profil i otvorena je tačna aplikacija
+  `de.wortwelt.app`. Produkcioni rollout je prikazan kao 100%, objavljen
+  28. oktobra 2026, bez neobjavljenih promena.
+- Izveštaj „publika koja je instalirala“, poslednjih 28 dana, segment Nemačka,
+  prikazuje 27 dnevnih redova. U vidljivom delu 4. decembar ima 2, a 3. decembar
+  1. Ne tretirati to kao first-time downloads, jedinstvene osobe ili ukupan
+  broj korisnika; KPI je drugačiji, a svih 27 redova nije sabrano.
+- U Play Console-u je mesečni auto-renewing osnovni paket `premium-monthly`
+  aktivan u 173 zemlje/regije; ponuda `trial-7d` takođe je prikazana aktivnom
+  u 173 zemlje/regije. Ovo dokazuje konfiguraciju, ali ne i stvarnu kupovinu,
+  ispravnost naplate, isporuku entitlement-a ili broj aktivnih proba/pretplata.
+  Nije izvršena test-kupovina niti korišćen korisnički token/račun.
+- Apple App Store Connect je tražio prijavu, pa Apple proizvod, prihvaćene
+  transakcije i broj aktivnih pretplata nisu potvrđeni. Nije izmenjeno nijedno
+  App Store/Play billing podešavanje.
+- `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` — 13 fajlova,
+  86/86; `npm run typecheck` — prolazi; `npm run build` — prolazi (Vite/PWA).
+- Ažuriran je `docs/codex/GROWTH_SNAPSHOT_2026-12-06.md` sa razdvajanjem
+  konfigurisanog Play proizvoda od dokazive naplate i pretplatničkih brojki.
+- Otvorene prepreke za organski rast ostaju: Metricool brend nema povezanu
+  društvenu mrežu, Search Console nije potvrđen, a Play listing i dalje ima
+  netačnu mikrofon/govornu tvrdnju. Nije slata objava niti menjana store lista.
