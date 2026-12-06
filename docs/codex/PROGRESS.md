@@ -1819,6 +1819,12 @@
   npm paket nosi iOS implementaciju. Codemagic workflow izvršava `cap:sync` i
   `pod install` pre Xcode build-a. Ovo potvrđuje izvorni build wiring, ne
   sadržaj već objavljenog binary-ja niti uspeh prodavničkog checkout-a.
+- Android native kompilacija `:app:compileDebugJavaWithJavac --offline
+  --no-daemon` prolazi, uključujući Cordova billing plugin. Pun
+  `:app:assembleDebug` staje na `:app:packageDebug` jer postojeći
+  `android/app/build/outputs/apk/debug/app-debug.apk` nije zapisiv; postojeći
+  artefakt nije menjan niti brisan. Debug APK i emulator-checkout zato nisu
+  proizvedeni/pokrenuti ovim korakom.
 - Testovi gateway-a koriste simuliranu prodavnicu; prolaz testa nije dokaz
   stvarne naplate. Aplikacija ne konfiguriše `store.validator`. U toj
   konfiguraciji SDK koristi lokalne račune transakcija i kompatibilni dummy
