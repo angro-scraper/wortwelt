@@ -989,3 +989,27 @@
 - Nije napravljen svež APK/AAB niti pokrenuta kupovina. Najstariji lokalni
   release AAB i dalje nema product ID; aktualni signed Play release mora se
   proveriti/ponovo izgraditi kroz odgovarajući owner workflow i Play nalog.
+
+## 2026-12-06 — dodatna provera pristupa pretplati
+
+- Browser je sada na Google Play developerskom profilu čiji ID odgovara
+  WortWelt aplikaciji. Direktna ruta za `de.wortwelt.app.premium.monthly`
+  promenila je naslov prozora na „Izmenite pretplatu | WortWelt“; sadržaj
+  stranice nije mogao da se očita zbog greške u snimanju pristupačnog stanja.
+  Ovo potvrđuje navigaciju do ciljne stranice, ne aktivnost ponude, cenovnik ili
+  ispravnost kupovine. Nije kliknuto na izmene, objavljivanje ni kupovinu.
+- CUA snimanje istog Edge prozora takođe je vratilo grešku pri hvatanju
+  accessibility stanja; ne navodim nepročitane detalje Console-a kao dokaz.
+- Sveža potpuna lokalna verifikacija: `npm test -- --reporter=dot
+  --maxWorkers=1 --no-file-parallelism` — 13 fajlova / 94 testa prošla;
+  `npm run typecheck` — prošao; `npm run build` — prošao (PWA precache 21
+  stavka); `git diff --check` — prošao.
+- Android Play checkout i Apple StoreKit checkout nisu potvrđeni. Potrebni su
+  vidljiva Console podešavanja i licencni/sandbox test nalog na instaliranoj
+  build verziji; sam lokalni test ne može da potvrdi transakciju. Za kupovinu
+  ili stvarno terećenje mora se stati pre završnog potvrđivanja i predati
+  uređaj vlasniku.
+- Nije promenjen kod, store podešavanje niti objava. Nezavisni organski rast
+  ostaje nemerljiv bez početnih agregatnih konzolskih metrika i povezanog
+  zvaničnog roditeljskog kanala; cilj 10.000 korisnika / 500 plaćenih
+  pretplata ostaje aspiracioni, ne ostvaren rezultat.
