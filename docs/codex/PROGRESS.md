@@ -1669,3 +1669,22 @@
   povezan WortWelt roditeljski kanal, a Search Console nema potvrđen pristup.
   Nisu objavljene društvene objave, nisu proširene zemlje aplikacije i nisu
   menjani metapodaci prodavnica.
+- Organski outreach istraživanje: zvanični Internet-ABC materijali potvrđuju
+  aktivnu „Software und Apps zum Lernen“ bazu sa procenama obrazovne vrednosti,
+  motivacije i upotrebljivosti; kontakt uredništva je redaktion@internet-abc.de.
+  Nisu nađeni aktuelni kriterijumi za prijavu predloga ni cena, zato je u
+  `docs/codex/ORGANIC_OUTREACH_2026-12-06.md` dodat samo neobavezujući nacrt
+  upita i jasno označeno da nije poslat. DJI baza „Apps für Kinder“ izričito je
+  ugašena i ne ažurira se od 2019; taj kanal je isključen. Izvori:
+  https://www.internet-abc.de/eltern/software-und-apps-zum-lernen/,
+  https://www.internet-abc.de/eltern/tipps-spielelernapps/software-zum-lernen/lernsoftware-tipps-kriterien/,
+  https://www.dji.de/ueber-uns/projekte/projekte/apps-fuer-kinder-angebote-und-trendanalysen/datenbank-apps-fuer-kinder/projekt-apps-fuer-kinder-trendanalysen.html.
+- Ponovljena Metricool `getBrandSettings` read-only provera vraća da nijedna
+  društvena mreža nije povezana za WortWelt brand `8418663`; nije zakazana niti
+  poslata objava. GitHub API za commit `506ddda` ne prikazuje status checks niti
+  Actions push run. Direktni `git ls-remote` u ovoj sesiji nije uspeo zbog DNS
+  greške `Could not resolve host: github.com`; prethodni push `506ddda` je
+  uspeo i remote ga je prihvatio.
+- Posle ove istraživačke dopune ponovljeni `npm test -- --run` prolazi sa
+  14 fajlova / 109 testova, `npm run build` prolazi (TypeScript + Vite/PWA),
+  a `git diff --check` prolazi nakon uklanjanja jednog markdown trailing-space.

@@ -17,6 +17,56 @@
   predlog biti razmatran nisu potvrđeni. Pre slanja proveriti direktno sa
   inicijativom; ne prihvatati plaćenu evaluaciju/objavu bez nove odluke vlasnika.
 
+## Drugi kandidat — Internet-ABC
+
+- Zvanična baza „Software und Apps zum Lernen“ je aktivna i namenjena roditeljima;
+  Internet-ABC navodi da preporuke uključuju procenu obrazovne vrednosti,
+  motivacije i upotrebljivosti. Izvori: [baza aplikacija i programa](https://www.internet-abc.de/eltern/software-und-apps-zum-lernen/),
+  [opis kriterijuma](https://www.internet-abc.de/eltern/tipps-spielelernapps/software-zum-lernen/lernsoftware-tipps-kriterien/).
+- Zvanični materijal Internet-ABC navodi redaktion@internet-abc.de kao kontakt.
+  Nije pronađen javno objavljen aktuelni formular za predlaganje aplikacija,
+  pravilo za komercijalnu pretplatu ni cenovnik; pre slanja treba samo pitati
+  uredništvo da li primaju predloge i koji su uslovi. Ne predstavljati prisustvo
+  u bazi kao zagarantovanu niti besplatnu objavu.
+- WortWelt može da se predstavi kao aplikacija za nemačka slova, prve reči,
+  pisanje i priče; transparentno navesti mesečni Premium i to da su prve tri
+  priče dostupne besplatno. Ne tvrditi nezavisnu didaktičku procenu ili dokazani
+  učinak učenja.
+- Nacrt kratkog, neobavezujućeg upita:
+
+  **Betreff:** Anfrage zur Aufnahme einer deutschsprachigen Lern-App
+
+  Guten Tag liebes Internet-ABC-Redaktionsteam,
+
+  nimmt Ihre Datenbank „Software und Apps zum Lernen“ aktuell Vorschläge von
+  Entwicklerinnen und Entwicklern entgegen? Wir möchten gern vorab erfahren,
+  welche Angaben, Prüfungen und möglichen Kosten mit einem Vorschlag verbunden
+  sind.
+
+  Es geht um WortWelt, eine deutschsprachige App zum Entdecken von Buchstaben,
+  ersten Wörtern, Schreiben und Geschichten. Die App funktioniert ohne Konto,
+  Werbung, Mikrofon und Tracking; Lernfortschritt bleibt lokal auf dem Gerät.
+  Eine optionale monatliche Premium-Mitgliedschaft schaltet weitere Geschichten
+  frei; die ersten drei Geschichten sind kostenlos. Eine unabhängige
+  Wirksamkeitsstudie liegt nicht vor.
+
+  Falls Sie aktuell Vorschläge prüfen, senden wir Ihnen gern die von Ihnen
+  gewünschten Informationen. Bitte verstehen Sie diese Nachricht zunächst nur
+  als unverbindliche Anfrage; eine kostenpflichtige Prüfung oder Platzierung
+  beauftragen wir damit nicht.
+
+  Freundliche Grüße
+  WortWelt
+
+- Status: **nije poslato**. Slanje poruke predstavlja kontakt u ime vlasnika i
+  traži njegovo odobrenje u trenutku slanja. Ne dodavati privatne podatke dece.
+
+## Isključena prilika — Deutsches Jugendinstitut
+
+- Zvanična DJI stranica kaže da je baza „Apps für Kinder“ trajno ugašena i da
+  od kraja 2019. nije ažurirana; zato ne trošiti outreach vreme na predlog u tu
+  bazu. Izvor: [DJI — status baze](https://www.dji.de/ueber-uns/projekte/projekte/apps-fuer-kinder-angebote-und-trendanalysen/datenbank-apps-fuer-kinder/projekt-apps-fuer-kinder-trendanalysen.html).
+
 ## Zašto je WortWelt relevantan za proveru
 
 - Aplikacija je na nemačkom i obuhvata slova, prve reči, pisanje, igre i priče.
