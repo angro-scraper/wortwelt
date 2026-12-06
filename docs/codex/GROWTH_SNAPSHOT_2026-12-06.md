@@ -8,12 +8,12 @@
 
 | Pokazatelj | Apple | Google Play | Zbir / napomena |
 | --- | ---: | ---: | --- |
-| Prva preuzimanja / first-time downloads | Nepoznato — App Store Connect nije očitan | Nepoznato — izveštaj „publika koja je instalirala“ nije isto što i first-time downloads | Nepoznato; ne može se porediti sa ciljem |
+| Prva preuzimanja / first-time downloads | 17, poslednjih 90 dana (App Store Connect) | Nepoznato kao ukupna vrednost; Play prikazuje `+1` istraživačkih akvizicija za 90 dana | Ne sabirati: metrike i pouzdanost nisu iste |
 | Javno prikazana ukupna preuzimanja | Nije javno prikazano | `1+` | Gruba donja oznaka, ne broj korisnika |
 | Aktivni uređaji, poslednjih 30 dana | Nepoznato | Nepoznato — nije očitan odgovarajući KPI | Ne sabirati bez istog perioda i definicije |
-| Aktivne plaćene pretplate | Nepoznato — App Store Connect nije očitan | Nepoznato — Google Play Console pokazuje podešen plan, ali ne i broj kupaca | Cilj: 500; nema potvrđene početne vrednosti |
+| Aktivne plaćene pretplate | `Not Enough Data` u App Store Connect-u | Broj kupaca nedostupan; premium-device buyer conversion 0% | Nema potvrđenog aktivnog kupca; 500 ostaje cilj |
 | Aktivne besplatne probe | Nepoznato | Nepoznato — ponuda je aktivna, ali broj korišćenja nije očitan | Voditi odvojeno od plaćenih pretplata |
-| Store listing → instalacija konverzija | Nepoznato | Nepoznato | Potreban pristup vlasničkim konzolama |
+| Store listing → instalacija konverzija | 1,09% dnevni prosek (90 dana; 51 product-page view) | Dashboard prikazuje 100% bez vidljivog imenitelja; ne koristiti kao pouzdanu stopu | Apple broj je konzolna metrika; ne porediti direktno s Play prikazom |
 | Javno prikazana mesečna ponuda | App Store prikazuje „WortWelt Premium“ za 3,99 €; opis navodi probu 7 dana | Google Play cena nije nezavisno proverena u ovom očitavanju; aktivan base plan i trial u konzoli | Javni prikaz ponude ne dokazuje kupovinu ili entitlement |
 | Search Console impresije / klikovi | Nepoznato | Nije primenljivo | Search Console nije potvrđen |
 | Društveni organski doseg / link klikovi | Nije mereno | Nije mereno | Metricool brend nema povezanu mrežu |
@@ -37,7 +37,8 @@
   Premium“ za 3,99 € i opis koji navodi 7 dana besplatno. Listing trenutno
   navodi iOS 15+, dakle ranije ITMS upozorenje o minimumu 14.0 više se ne
   odražava u javnom zahtevu za kompatibilnost. Ovo ne potvrđuje transakciju,
-  restore niti broj pretplatnika; App Store Connect statistika nije očitana.
+  restore niti broj pretplatnika. Apple Analytics je naknadno očitan: 17
+  first-time downloads u 90 dana, a pretplatnički/payer KPI-jevi su `Not Enough Data`.
 - Apple listing i dalje prikazuje jezik kao „EN Englisch“, iako je opis na
   nemačkom, a prikazuje i da nema dovoljno ocena za pregled. To su prioriteti
   za ASO/localization i vidljiv društveni dokaz; korekcija zahteva vlasnički
@@ -53,8 +54,18 @@
   ne postoji i da se ne traži mikrofon. To je konkretna neusklađenost store
   teksta sa proizvodom; ispravljen engleski predlog je dodat u
   `docs/codex/STORE_LISTING_DRAFT.md`, a vlasnik treba da ga unese u Play Console.
-- U ovoj sesiji Apple javni prikaz oglašava 7-dnevnu probu, ali nije moguće
-  testirati checkout bez prijavljenog iOS/TestFlight uređaja.
+- Apple App Store Connect trenutno prikazuje verziju 1.2 kao `Ready for
+  Distribution`, vezanu za build 7; release je podešen na automatsko puštanje
+  6. decembra u 19:00 po lokalnom vremenu. To je status konzole, ne dokaz da je
+  korisnik već instalirao novu verziju niti da checkout radi.
+- TestFlight build 7 nema prikazane testere/instalacije; njegov build metadata
+  navodi `Localizations: English`, iako projekat i Info.plist lokalno izričito
+  navode nemački (`de`). Uzrok razlike nije dokazan; pregledati stvarni IPA ili
+  sledeći build pre zaključka da je ispravljeno.
+- Apple checkout i dalje nije testiran na sandbox/TestFlight iOS uređaju.
+  Google Play za poslednjih 28 dana prikazuje prihod 0,00 EUR i 0% premium
+  conversion; lokalni ADB pokušaj nije uspeo da podigne daemon, pa nema uređajskog
+  checkout dokaza ni za Android. Unit testovi ne zamenjuju prodavničku kupovinu.
 - Bez Search Console-a, izveštaja akvizicije i povezanog društvenog kanala
   stopa rasta/konverzije ostaje nepoznata.
 - Javni store listingi potvrđuju da su aplikacije prisutne, ne da kupovina radi
@@ -72,7 +83,9 @@
   dashboard i izveštaj za poslednjih 28 dana, očitano 2026-12-06.
 - Google Play Console: proizvod pretplate, osnovni paket i probna ponuda,
   očitano 2026-12-06.
-- Apple App Store Connect: preusmerenje na prijavu 2026-12-06; bez očitavanja.
+- Apple App Store Connect Analytics: 17 first-time downloads, 2,3k impressions,
+  51 page views i 1,09% daily-average conversion u poslednjih 90 dana; payer KPI
+  `Not Enough Data`, očitano 2026-12-06.
 - Javni Apple listing očitan preko web alata 2026-12-06: verzija 1.2,
   in-app purchase „WortWelt Premium“ 3,99 €, opis sa 7-dnevnom probom,
   storefront language „EN Englisch“.
@@ -162,3 +175,40 @@ koji profil/permission nedostaje.
   bez pouzdane početne vrednosti.
 - Izvori: https://play.google.com/store/apps/details?id=de.wortwelt.app&hl=de
   i https://apps.apple.com/de/app/wortwelt/id6799439071.
+
+## Play Console i App Store Connect metrike — 2026-12-06
+
+**Google Play, poslednjih 28 dana:** 12 pregleda na uređaju (-48% prema
+prethodnom periodu); device acquisitions, first opens, mesečno aktivni uređaji
+i 7-day retention su nedostupni. Konzola dodatno prikazuje istraživački broj
+akvizicija korisnika `+1` za poslednjih 90 dana. Store listing konverzija je
+prikazana kao 100%, ali bez dostupnog imenitelja u tom dashboard-u, pa nije
+stabilna stopa za planiranje.
+
+**Google Play monetizacija, poslednjih 28 dana:** ukupan prihod 0,00 EUR;
+broj aktivnih mesečnih kupaca je `-`/nedostupan; premium-device buyer conversion
+0%; otkazivanja 0. Konfigurisan je jedan subscription proizvod. Aktivna ponuda i
+plan ne dokazuju nijednu stvarnu naplatu.
+
+**Google Play produkcija:** izdanje WortWelt 1.3, `versionCode 6`, objavljeno
+28. oktobra, 100% rollout, dostupno u 3/3 konfigurisane zemlje. Release prikazuje
+dostupnost za 2 korisnika. Zatvoreni test nema 1.4 kandidat; aktivni su stari
+trackovi iz septembra i jedan bez izdanja. Lokalni kandidat 1.4 / `versionCode
+7` nije vidljiv kao objavljeno test izdanje.
+
+**Apple, poslednjih 90 dana:** 17 first-time downloads, 2,3k impressions, 51
+product-page view, conversion rate 1,09% (daily average) i 13 updates. Proceeds,
+paying users, in-app purchases, active/paid subscription plans, offer starts i
+MRR su `Not Enough Data`. Ova oznaka ne dokazuje tačnu nulu, ali ne pruža dokaz
+pretplatnika ni kupovine.
+
+Ne sabirati Play `+1` akviziciju i Apple `17` first-time downloads kao „18
+korisnika“: periodi, definicije i korisničke jedinice se razlikuju. Trenutni
+merljivi napredak je daleko ispod cilja i nema potvrđenih aktivnih plaćenih
+pretplata.
+
+**Apple Search izvori, 6. sep–4. dec 2026:** od 17 first-time downloads,
+12 su pripisani App Store Search, 3 App Store Browse, 1 App Referrer i 1
+Unavailable. Za product-page views po izvoru dashboard prikazuje `-`. Search je
+daleko najveći vidljivi organski izvor; prioritet je nemačka App Store
+lokalizacija i relevantni Search keywords, zatim ponovno merenje.

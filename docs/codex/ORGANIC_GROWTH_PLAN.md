@@ -27,8 +27,16 @@ niti trenutno stanje. Prvi zadatak je uspostavljanje pouzdane početne metrike.
 
 - Google Play javni listing je vidljiv; javna stranica u ovom pregledu prikazuje
   oznaku „1+” preuzimanja, što nije precizan broj instalacija.
-- Nije potvrđen broj jedinstvenih/aktivnih korisnika, zadržavanje, konverzija niti
-  aktivnih pretplatnika. App Store Connect metrike nisu očitane.
+- Apple App Store Connect: 17 first-time downloads, 2,3k impressions, 51
+  product-page views i 1,09% daily-average conversion u poslednjih 90 dana.
+  Apple payer i subscription KPI-ji su `Not Enough Data`.
+- Google Play: 12 device views u poslednjih 28 dana (-48%), acquisition/retention
+  KPI-ji nedostupni; revenue 0,00 EUR i premium-device buyer conversion 0%.
+  Aktivni kupci nisu prikazani. Play `+1` 90-day research acquisition nije
+  uporediv sa Apple first-time downloads.
+- Zato i dalje nisu poznati pouzdani jedinstveni/aktivni korisnici niti broj
+  plaćenih pretplatnika; nema dokaza o uspešnom stvarnom checkout-u na bilo kojoj
+  platformi.
 - Aplikacija u repozitorijumu radi bez naloga, oglasa, analitike i mikrofona;
   napredak ostaje lokalno. Ne uvoditi praćenje dece radi merenja kampanje.
 - Cena od 3,99 € mesečno i moguća 7-dnevna proba važe prema lokalnom listing
@@ -87,6 +95,25 @@ zahteva dečjih prodavnica.
   glasa ili školskih podataka dece.
 - Nastaviti samo sadržaj koji donosi organski store-page saobraćaj ili korisnu
   povratnu informaciju; porediti mesečne kohorte i neto aktivne pretplate.
+
+## Trenutni prioritet na osnovu stvarnih metrika — 2026-12-06
+
+- Apple Search doneo je 12 od 17 first-time downloads (6. sep–4. dec), Browse 3,
+  App Referrer 1 i Unavailable 1. Zato je trenutna poluga ASO, ne dodatna
+  neizmerena objava: App Store Connect listing je na nemačkoj strani označen
+  kao English, iako je opis nemački. Apple verzija 1.2/build 7 je `Ready for
+  Distribution` sa planiranim automatskim puštanjem 6. decembra u 19:00.
+- Ne menjati žive metapodatke automatski: pripremiti predlog nemačkog jezika,
+  naslov/podnaslov/keywords, a zatim vlasnik proverava i predaje izmenjenu
+  lokalizaciju kroz App Store Connect. Potom uporediti isti 90-dnevni Search,
+  page-view i first-time-download prozor.
+- Google Play trenutno daje signal male distribucije: 12 device views/28 dana,
+  0,00 EUR prihoda i 0% premium-device buyer conversion. Prvo treba dobiti
+  odvojeni WortWelt Android test uređaj i potvrditi checkout iz track-a;
+  ne instalirati ili kupovati na Slovolov QA emulatoru.
+- Organski funnel trenutno ima merljiv Apple Search reach, ali bez podataka o
+  aktivnim platiocima. Ne tvrditi da naplata radi dok se ne zabeleži StoreKit /
+  Play testna transakcija i povratni/restore tok na stvarnom test nalogu.
 
 ## Granice i zavisnosti
 
@@ -219,3 +246,25 @@ zahteva dečjih prodavnica.
   prioritet; ispravka zahteva App Store Connect, nije poslata.
 - Nema novog očitavanja prodavnica/pretplata ni GSC metrike; ne menjati rastuću
   strategiju dok ne dobijemo impresije, store visits/installs i plaćene kohorte.
+
+## Vlasničke analytics metrike — 2026-12-06
+
+- Apple App Store Connect, zadnjih 90 dana: 17 first-time downloads, 2,3k
+  impressions, 51 product-page view, conversion 1,09% daily average, 13 updates.
+  Plaćeni korisnici, IAP, pretplatnički planovi/probe i MRR su „Not Enough Data“.
+- Google Play, zadnjih 28 dana: 12 device views (-48%); acquisition, first
+  open, monthly active devices i 7-day retention nedostupni. Play research-based
+  user acquisitions su `+1` za poslednjih 90 dana. Listing conversion je 100%,
+  ali bez dostupnog imenitelja, pa ne koristiti kao pouzdanu konverziju.
+- Google Play monetizacija: prihod 0,00 EUR u zadnjih 28 dana, aktivni mesečni
+  kupci nedostupni, premium-device conversion 0%, cancellations 0. Ne postoji
+  dokaz uspešne transakcije.
+- Zaključak za organski kanal: prvo popraviti nemačku App Store jezičku
+  lokalizaciju kroz vlasnički Store Connect, a potom meriti kako se promena
+  odražava na impresije i page conversion. Ne objavljivati dodatne skoro iste
+  stranice dok Search Console ne pokaže upite. Nema potvrđenog roditeljskog
+  društvenog kanala niti GSC property, zato bez novih spoljašnjih objava.
+- Apple Acquisition Sources, 6. sep–4. dec: od 17 first-time downloads 12 je
+  došlo iz App Store Search, 3 iz Browse, 1 App Referrer i 1 Unavailable.
+  Izvorni product-page views su sakriveni (`-`). To podržava ASO kao prioritet,
+  ali ne otkriva konkretne ključne reči.

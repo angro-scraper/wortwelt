@@ -1356,3 +1356,71 @@
 - Provere posle dokumentacionih izmena: `npm test -- --reporter=dot --maxWorkers=1
   --no-file-parallelism` prolazi (13 fajlova / 96 testova), `npm run build`
   prolazi, `git diff --check` prolazi. Nije izvršena store/social spoljna izmena.
+
+## 2026-12-06 — read-only store analytics checkpoint
+
+- Play Console release details: production izdanje 1.3 / `versionCode 6`,
+  objavljeno 28. oktobra, rollout 100%, dostupno u 3/3 zemlje; release screen
+  pokazuje „available to 2 users“. Closed Testing trenutno nema 1.4 kandidata:
+  jedan track poslednje je ažuriran 11. septembra, a drugi nema izdanje.
+- Play Growth Overview: poslednjih 28 dana 12 device views (-48%); device
+  acquisition, first-open devices, monthly active devices i 7-day retention su
+  „data unavailable“. Konzola pokazuje istraživačkih `+1` user acquisitions u
+  poslednjih 90 dana. Store listing conversion 100% je prikazano bez dostupnog
+  imenitelja, ne koristiti kao pouzdanu stopu.
+- Play monetization dashboard: revenue 0,00 EUR u poslednjih 28 dana; monthly
+  active buyers nedostupni; premium-device buyer conversion 0%; cancellations 0;
+  1 subscription je konfigurisana. Plan/offer ostaju aktivni, ali checkout nije
+  dokazan.
+- App Store Connect Analytics: u poslednjih 90 dana 17 first-time downloads,
+  2,3k impressions, 51 product-page view, conversion 1,09% daily average i 13
+  updates. Paying users, IAP, active/paid subscription plans, offer starts i MRR
+  su „Not Enough Data“; zato nema dokaza o aktivnoj Apple naplati.
+- Ne sabirati Google `+1` i Apple `17` kao korisnike zbog različitih definicija i
+  perioda. Nisu izvršene promene trackova, prodavnica ili store podataka.
+
+## 2026-12-06 — Apple organski izvor akvizicije
+
+- Apple Acquisition Sources za 6. septembar–4. decembar prikazuje od 17
+  first-time downloads: 12 App Store Search, 3 App Store Browse, 1 App Referrer,
+  1 Unavailable. Product-page views po izvoru su `-`; ne mogu da se izvedu
+  ključne reči iz ovog izveštaja.
+- Glavni dokazivi organski kanal u Apple-u je Search. Sledeći lokalni ASO
+  milestone: poravnati nemačku jez. lokalizaciju i relevantne metadata predloge;
+  unos u App Store Connect mora ostati vlasnički korak. Izmeriti isti 90-dnevni
+  prozor posle obrade da se poređenje ne meša s različitim periodima.
+
+## 2026-12-06 — naplata i status iOS verzije
+
+- App Store Connect verzija 1.2 je `Ready for Distribution`, koristi build 7 i
+  automatsko puštanje je podešeno za 6. decembar u 19:00 po lokalnom vremenu.
+  Ovo je konzolni status, ne dokaz kupovine.
+- App Store Connect TestFlight build 7 metadata prikazuje `Localizations:
+  English`, dok lokalni `Info.plist` (`CFBundleDevelopmentRegion=de`,
+  `CFBundleLocalizations=de`) i Xcode projekat (`developmentRegion=de`) kažu
+  nemački. Nije bilo IPA artefakta u checkout-u za pregled. Razlika ostaje
+  otvorena i ne sme se predstavljati kao ispravljena; treba proveriti build
+  export u Codemagic ili pregledati sledeći IPA pre novog slanja.
+- Play Console u zadnjih 28 dana: prihod 0,00 EUR, premium-device buyer
+  conversion 0%, aktivni kupci nedostupni. Apple subscription analytics je
+  `Not Enough Data`. Nema potvrde da je ijedna stvarna probna/plaćena transakcija
+  prošla.
+- Unit testovi billing gateway-a i entitlement toka pokrivaju verified,
+  pending, cancelled, failed i restore slučajeve, ali nisu StoreKit/Play test.
+- Po Android QA skill postupku, očitavanje `adb devices -l` pokušalo je da
+  pokrene daemon, ali se zaglavilo na startu (`daemon not running; starting now
+  at tcp:5037`) i prekinuto je bez promene podešavanja. Poznati otvoreni emulator
+  je Slovolov QA i nije korišćen. Potreban je WortWelt sandbox uređaj/AVD.
+- Provere konfiguracije: `scripts/sync-native.mjs` forsira
+  `VITE_COMMERCE_ENABLED=true`, gradi bundle i proverava product ID pre
+  Capacitor sync-a; Codemagic iOS workflow takođe postavlja commerce flag.
+  Time je potvrđena lokalna konfiguracija, ne prodavnički runtime checkout.
+- SEO/akvizicija: Apple Search 12/17 first-time downloads (6. sep–4. dec),
+  Browse 3, referrer 1, unavailable 1. To je glavni merljiv organski kanal;
+  nema konkretnih keyword podataka. Snapshot i plan ažurirani ovom osnovom.
+- Nije izvršena Store/Play/Render/social promena. Cilj 10.000 korisnika i 500
+  aktivnih plaćenih pretplata ostaje aktivan; metrički napredak ostaje daleko od
+  cilja i sa nepoznatim aktivnim korisnicima/platiocima.
+- Provere posle ovih dokumentacionih dopuna: `npm test -- --reporter=dot
+  --maxWorkers=1 --no-file-parallelism` prolazi (13 fajlova / 96 testova);
+  `npm run build` prolazi (TypeScript + Vite/PWA); `git diff --check` prolazi.
