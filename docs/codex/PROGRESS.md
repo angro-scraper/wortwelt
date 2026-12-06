@@ -967,3 +967,25 @@
 - Ciljani testovi i typecheck za aplikaciju pokrenuti su pre ove dokumentacione
   dopune; runtime kupovina i dalje zahteva Play license tester/emulator i
   aktuelni release iz Console-a.
+
+## 2026-12-06 — provereni native sync i debug build pokušaj
+
+- `npm run cap:sync` prošao: Vite build sa commerce flagom, kontrola ID-a,
+  Capacitor Android/iOS copy i plugin sync. I Android i iOS sveži assets
+  sadrže product ID, a compiled `isNativePlatform() && !0` potvrđuje da je
+  commerce uključen. CocoaPods i Xcode nisu instalirani, pa iOS native clean/
+  build nije pokrenut.
+- `android/gradlew.bat :app:assembleDebug --console=plain` pokrenut uz
+  `GRADLE_USER_HOME=.gradle-home`: Android plugin, manifest, Java, resource i
+  dex zadaci do pakovanja prošli; završni `:app:packageDebug` pao jer postojeći
+  `android/app/build/outputs/apk/debug/app-debug.apk` nije bio upisiv. Nije
+  obrisan niti zamenjen. Prvi pokušaj bez `GRADLE_USER_HOME` zaustavio se na
+  nedozvoljenom pristupu `C:\Users\49162\.gradle`; ni taj direktorijum nije
+  menjan.
+- Verifikacija: `npm test -- --reporter=dot --maxWorkers=1
+  --no-file-parallelism src/services/subscriptions.test.ts
+  scripts/native-build-env.test.mjs` — 2 fajla / 11 testova; `npm run
+  typecheck` — prošao; `npm run cap:sync` — prošao; `git diff --check` — prošao.
+- Nije napravljen svež APK/AAB niti pokrenuta kupovina. Najstariji lokalni
+  release AAB i dalje nema product ID; aktualni signed Play release mora se
+  proveriti/ponovo izgraditi kroz odgovarajući owner workflow i Play nalog.
