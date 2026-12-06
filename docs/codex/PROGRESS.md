@@ -1758,3 +1758,26 @@
   Play/App Store nalogu.
 - Verifikacija dokumentacionog checkpoint-a: `npm test -- --run` — 14 fajlova,
   109 testova prošlo; `git diff --check` — bez grešaka.
+
+## 2026-12-06 — javni store listing ASO nalaz
+
+- Apple App Store Germany javna stranica (očitana danas) prikazuje naziv
+  `WortWelt`, nemački opis, ali samo engleski jezik, bez dovoljnog broja
+  ocena; cena Premium-a je 3,99 €/mesec, sa 7-dnevnom probom.
+- Google Play javna US/English stranica prikazuje prag `1+ Downloads`, dve
+  snimke ekrana i tvrdnju o govornoj vežbi posle roditeljskog odobrenja. Lokalni
+  kod nema mikrofon/govornu vežbu; nemački store tekst to eksplicitno potvrđuje.
+  US/English rezultat ne dokazuje šta vidi korisnik nemačkog storefront-a.
+- Pripremljena je samo lokalna ASO hipoteza u
+  `docs/codex/WORTWELT_ORGANIC_GROWTH_PLAN.md`: Apple naziv/podnaslov/keywords
+  24/30, 27/30 i 80/100 znakova; Play nemački kratki opis 73/80. Ništa nije
+  uneto u App Store Connect ili Play Console.
+- Tri ciljana javna pretraživanja `site:wortwelt.onrender.com` nisu vratila
+  rezultat; to nije dokaz neindeksiranosti. Potrebni su vlasnički Search
+  Console podaci za pouzdan odgovor.
+- Izvori provereni: Apple javni listing, Google Play javni listing i zvanična
+  Apple/Google dokumentacija o metapodacima. Samo lokalna dokumentacija je
+  izmenjena; nije promenjen listing niti poslat marketinški kontakt.
+- Provere posle lokalnog dokumentovanja: `npm test -- --run` — 14 fajlova,
+  109 testova prolazi; `npm run build` — TypeScript/Vite/PWA build prolazi;
+  `git diff --check` — bez grešaka.

@@ -61,6 +61,55 @@ tekst uz metriku instalacionih klikova: [Play Console eksperimenti listinga](htt
 Apple podržava testiranje do tri alternativne varijante i izveštaje u App
 Analytics: [App Store Product Page Optimization](https://developer.apple.com/app-store/product-page-optimization/).
 
+### Najnoviji ASO nalazi i pripremljeni predlog
+
+Javna App Store Germany stranica je ponovo proverena 6. decembra 2026:
+
+- App naziv je samo `WortWelt`, iako Apple preporučuje da naziv bude
+  prepoznatljiv i da naznači funkciju aplikacije. Stranica prikazuje nemački
+  opis, ali „Sprachen: Englisch”; nema dovoljno ocena za pregled.
+- Nemački opis javno prikazuje 7-dnevnu probu i cenu 3,99 € mesečno, kao i
+  roditeljski/pristupačni sadržaj. To je dobar sadržajni signal, ali pogrešna
+  oznaka jezika može narušiti poverenje i konverziju u nemačkoj prodavnici.
+- Google Play stranica dostupna u US/English lokalizaciji prikazuje `1+`
+  (prag, ne tačan broj instalacija), samo dve snimke ekrana i rečenicu o
+  „speaking exercise” uz roditeljsko odobrenje. Lokalni proizvod i nemački
+  listing kažu da nema govorne vežbe ni mikrofona; zato engleski fallback treba
+  uskladiti pre nego što se koristi na tržištu. Ovaj prikaz ne potvrđuje šta
+  vide korisnici nemačkog storefront-a.
+- Tri ciljane javne pretrage `site:wortwelt.onrender.com` nisu vratile rezultat.
+  Ovo je slab signal, nikako dokaz da domen nije indeksiran; Search Console
+  ostaje izvor za indeksaciju i organske klikove.
+
+Predlog za nemački App Store listing (nije unet u ASC):
+
+| Polje | Predlog | Dužina |
+| --- | --- | ---: |
+| Name | `WortWelt: ABC für Kinder` | 24/30 |
+| Subtitle | `Buchstaben, Wörter & Zahlen` | 27/30 |
+| Keywords | `deutsch,vorschule,lesen,schreiben,märchen,vorlesen,hörspiel,quiz,laute,lernspiel` | 80/100 |
+
+Naziv i podnaslov su unutar Apple ograničenja od 30 znakova; ključne reči su
+80 karaktera, bez ponavljanja `ABC`, `Kinder`, `Buchstaben`, `Wörter` ili
+`Zahlen` iz naziva/podnaslova. Predlog je početna hipoteza, ne garantovano
+rangiranje; treba proveriti nemački storefront jezik u ASC-u, primeniti ga
+vlasnik/odobreni operator i porediti 30-dnevne rezultate sa početnim
+prikazima/instalacijama. Apple traži relevantne ključne reči i zabranjuje
+ponavljanje reči iz naziva, podnaslova ili kategorije.
+
+Predlog Google Play kratkog opisa na nemačkom (nije unet u Play Console):
+
+> `Buchstaben, Schreiben, Zahlen & Geschichten – spielerisch Deutsch lernen.`
+
+Ovaj tekst ima 73/80 znakova i jasno navodi stvarnu vrednost. Pre objave treba
+ispraviti govornu/mikrofonsku tvrdnju u fallback lokalizaciji i proveriti
+nemački store listing koji korisnici u DE/AT/CH zaista vide. Naziv, kratki
+opis i puni opis na Play-u imaju ograničenja 30, 80 i 4.000 znakova.
+
+Izvori i proverene smernice: [Apple App Store product page](https://developer.apple.com/app-store/product-page/),
+[Apple search/keywords](https://developer.apple.com/app-store/search/),
+[Google Play listing fields](https://support.google.com/googleplay/android-developer/answer/9859152?hl=en).
+
 ## Kanal 3 — preporuke i relevantna uredništva
 
 - Pozvati roditelje da podele besplatan nemački vodič; ne nuditi nagradu za
