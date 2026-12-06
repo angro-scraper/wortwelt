@@ -1435,6 +1435,18 @@
   aktivirao iOS workflow koji upload-uje build u App Store Connect; zbog pravila
   da nema nenajavljenih store write radnji, kandidat ostaje lokalni dok se ne
   usaglasi izdanje i potvrdi novi binary.
+- Javni App Store listing ponovo je read-only otvoren 6. decembra u 18:19
+  Europe/Berlin: i dalje pokazuje `Sprache EN Englisch`, verziju 1.2 od
+  25. oktobra, iOS/iPadOS 15+, IAP 3,99 € i da nema dovoljno ocena za pregled.
+  Opis je nemački, ali deklarisani bundle jezik nije; javna stranica još ne
+  pokazuje ispravku. Izvor: https://apps.apple.com/de/app/wortwelt/id6799439071 .
+- Android billing native config je dodatno statički potvrđen: app manifest
+  traži `com.android.vending.BILLING`, `res/xml/config.xml` mapira
+  `InAppBillingPlugin` na `cc.fovea.PurchasePlugin`, source je prisutan u
+  Cordova module-u, a `cordova_plugins.js` clobber-uje `CdvPurchase`.
+  Lokalni `assembleDebug` nije mogao da proveri compile: Gradle wrapper traži
+  `gradle-8.11.1-all.zip`, a DNS/network je blokiran (`UnknownHostException:
+  services.gradle.org`). Nije pokrenut drugi emulator niti store kupovina.
 - Nije izvršena Store/Play/Render/social promena. Cilj 10.000 korisnika i 500
   aktivnih plaćenih pretplata ostaje aktivan; metrički napredak ostaje daleko od
   cilja i sa nepoznatim aktivnim korisnicima/platiocima.
