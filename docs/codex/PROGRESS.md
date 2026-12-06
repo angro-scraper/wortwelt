@@ -1781,3 +1781,15 @@
 - Provere posle lokalnog dokumentovanja: `npm test -- --run` — 14 fajlova,
   109 testova prolazi; `npm run build` — TypeScript/Vite/PWA build prolazi;
   `git diff --check` — bez grešaka.
+
+## 2026-12-06 — konsolidovan ASO nacrt
+
+- Uklonjena je konkurentska druga varijanta naslova: `WORTWELT_ORGANIC_GROWTH_PLAN.md`
+  sada upućuje na isti kandidat kao `STORE_LISTING_DRAFT.md`, `WortWelt: Deutsch
+  für Kinder`, sa podnaslovom `Buchstaben & Geschichten`.
+- Ponovo izmereno: naziv 28/30 znakova, podnaslov 24/30, Apple keyword niz 78
+  znakova / 80 UTF-8 bajtova (limit 100), Google Play primarni kratki opis
+  70/80; alternativni tekst 73/80. Lokalni nacrt nije poslat niti upisan u
+  konzole.
+- `git diff --check` prolazi. Izmene su dokumentacione; prethodni test/build
+  rezultat ostaje 14 fajlova / 109 testova i uspešan TypeScript/Vite/PWA build.

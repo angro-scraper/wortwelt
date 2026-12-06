@@ -15,6 +15,8 @@ Deutsch lernen für Kinder: Buchstaben, Zahlen, Spiele und Geschichten.
 
 **Kratak opis**
 
+Alternative za A/B test (73/80 znakova):
+
 Deutsch lernen für Kinder: Buchstaben, Schreiben, Spiele und Geschichten.
 
 **Dugačak opis**
@@ -56,7 +58,7 @@ beim Deutschlernen – werbefrei, ohne Konto und mit lokalem Lernfortschritt.
 
 **Keywords (100 Byte max.)**
 
-Deutsch lernen,Kinder,Buchstaben,Alphabet,Schreiben,Lernspiele,Vorlesen,Märchen
+alphabet,lesen,schreiben,zahlen,spiel,vorlesen,märchen,hörspiel,quiz,vorschule
 
 **Erster Absatz der Beschreibung**
 
@@ -81,8 +83,9 @@ Kandidaten liegen innerhalb der Limits.
 
 - Der Play-Titel ist derzeit nur „WortWelt“. Der Titelkandidat ergänzt die
   Suchabsicht „Deutsch für Kinder“, bleibt mit 28 Zeichen im 30-Zeichen-Limit
-  und vermeidet ein unbelegtes Lernversprechen. Der kurze Beschreibungstext
-  bleibt mit 69 Zeichen im 80-Zeichen-Limit. Beides ist nur ein lokaler
+  und vermeidet ein unbelegtes Lernversprechen. Der primäre kurze
+  Beschreibungstext hat 70 Zeichen, die Alternative 73 Zeichen; beide bleiben
+  unter dem 80-Zeichen-Limit. Beides ist nur ein lokaler
   Vorschlag und wurde nicht in Play Console gespeichert.
 
 - Direkte Play-Listing-Gegenprobe am 2026-12-06 im öffentlich gerenderten

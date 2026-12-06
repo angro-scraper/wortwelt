@@ -85,13 +85,13 @@ Predlog za nemački App Store listing (nije unet u ASC):
 
 | Polje | Predlog | Dužina |
 | --- | --- | ---: |
-| Name | `WortWelt: ABC für Kinder` | 24/30 |
-| Subtitle | `Buchstaben, Wörter & Zahlen` | 27/30 |
-| Keywords | `deutsch,vorschule,lesen,schreiben,märchen,vorlesen,hörspiel,quiz,laute,lernspiel` | 80/100 |
+| Name | `WortWelt: Deutsch für Kinder` | 28/30 |
+| Subtitle | `Buchstaben & Geschichten` | 24/30 |
+| Keywords | `alphabet,lesen,schreiben,zahlen,spiel,vorlesen,märchen,hörspiel,quiz,vorschule` | 78 znakova / 80 UTF-8 bajtova od 100 |
 
-Naziv i podnaslov su unutar Apple ograničenja od 30 znakova; ključne reči su
-80 karaktera, bez ponavljanja `ABC`, `Kinder`, `Buchstaben`, `Wörter` ili
-`Zahlen` iz naziva/podnaslova. Predlog je početna hipoteza, ne garantovano
+Naziv i podnaslov su unutar Apple ograničenja od 30 znakova; ključne reči ne
+ponavljaju `Deutsch`, `Kinder`, `Buchstaben` ili `Geschichten` iz
+naziva/podnaslova. Predlog je početna hipoteza, ne garantovano
 rangiranje; treba proveriti nemački storefront jezik u ASC-u, primeniti ga
 vlasnik/odobreni operator i porediti 30-dnevne rezultate sa početnim
 prikazima/instalacijama. Apple traži relevantne ključne reči i zabranjuje
@@ -99,9 +99,9 @@ ponavljanje reči iz naziva, podnaslova ili kategorije.
 
 Predlog Google Play kratkog opisa na nemačkom (nije unet u Play Console):
 
-> `Buchstaben, Schreiben, Zahlen & Geschichten – spielerisch Deutsch lernen.`
+> `Deutsch lernen für Kinder: Buchstaben, Zahlen, Spiele und Geschichten.`
 
-Ovaj tekst ima 73/80 znakova i jasno navodi stvarnu vrednost. Pre objave treba
+Ovaj tekst ima 70/80 znakova i jasno navodi stvarnu vrednost. Pre objave treba
 ispraviti govornu/mikrofonsku tvrdnju u fallback lokalizaciji i proveriti
 nemački store listing koji korisnici u DE/AT/CH zaista vide. Naziv, kratki
 opis i puni opis na Play-u imaju ograničenja 30, 80 i 4.000 znakova.
