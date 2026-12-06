@@ -430,3 +430,16 @@
 - Otvorene prepreke za organski rast ostaju: Metricool brend nema povezanu
   društvenu mrežu, Search Console nije potvrđen, a Play listing i dalje ima
   netačnu mikrofon/govornu tvrdnju. Nije slata objava niti menjana store lista.
+
+## 2026-12-06 — GitHub organska izdanja sinhronizovana
+
+- Ponovljen je običan `git push origin HEAD` bez force opcije; uspešno je poslao
+  codex granu sa dokumentacionim i organskim SEO izmenama. GitHub je potvrdio
+  pomeranje grane sa `22bff34` na `46da509`; `main` nije menjan.
+- Javni Render URL trenutno nije moguće očitati iz ovog okruženja:
+  `Invoke-WebRequest` prijavljuje `No such host is known`, a web preglednik
+  takođe ne može da dohvati `wortwelt.onrender.com`. Zbog toga se push ne smatra
+  Render deploy-om i javni SEO sadržaj nije potvrđen kao objavljen.
+- U ovom pokušaju `adb devices -l` je nakratko prikazao tri emulatora, ali
+  naredna ADB komanda nije mogla da se poveže (`could not read ok from ADB
+  Server`). Nije pokrenut billing dijalog niti probna/realna kupovina.
