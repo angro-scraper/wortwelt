@@ -101,8 +101,10 @@ zahteva dečjih prodavnica.
 - Apple Search doneo je 12 od 17 first-time downloads (6. sep–4. dec), Browse 3,
   App Referrer 1 i Unavailable 1. Zato je trenutna poluga ASO, ne dodatna
   neizmerena objava: App Store Connect listing je na nemačkoj strani označen
-  kao English, iako je opis nemački. Apple verzija 1.2/build 7 je `Ready for
-  Distribution` sa planiranim automatskim puštanjem 6. decembra u 19:00.
+  kao English, iako je opis nemački. Build 7 je iz 25. oktobra, dok su lokalne
+  iOS deklaracije nemačkog jezika dodate 5–6. decembra; stari binar zato ne može
+  sadržati tu ispravku. Apple verzija 1.2/build 7 je `Ready for Distribution`
+  sa planiranim automatskim puštanjem 6. decembra u 19:00.
 - Ne menjati žive metapodatke automatski: pripremiti predlog nemačkog jezika,
   naslov/podnaslov/keywords, a zatim vlasnik proverava i predaje izmenjenu
   lokalizaciju kroz App Store Connect. Potom uporediti isti 90-dnevni Search,

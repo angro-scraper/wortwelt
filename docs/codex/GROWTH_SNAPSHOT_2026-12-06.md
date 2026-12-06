@@ -59,9 +59,10 @@
   6. decembra u 19:00 po lokalnom vremenu. To je status konzole, ne dokaz da je
   korisnik već instalirao novu verziju niti da checkout radi.
 - TestFlight build 7 nema prikazane testere/instalacije; njegov build metadata
-  navodi `Localizations: English`, iako projekat i Info.plist lokalno izričito
-  navode nemački (`de`). Uzrok razlike nije dokazan; pregledati stvarni IPA ili
-  sledeći build pre zaključka da je ispravljeno.
+  navodi `Localizations: English`. Git istorija pokazuje da su lokalni Xcode
+  `developmentRegion=de` i `CFBundleLocalizations=de` dodati tek 5–6. decembra,
+  posle builda 7 od 25. oktobra. Dakle taj binar ne može sadržati ispravku;
+  sledeći novi build mora je potvrditi pre zaključka da je jezik popravljen.
 - Apple checkout i dalje nije testiran na sandbox/TestFlight iOS uređaju.
   Google Play za poslednjih 28 dana prikazuje prihod 0,00 EUR i 0% premium
   conversion; lokalni ADB pokušaj nije uspeo da podigne daemon, pa nema uređajskog

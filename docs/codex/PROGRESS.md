@@ -1396,11 +1396,11 @@
   automatsko puštanje je podešeno za 6. decembar u 19:00 po lokalnom vremenu.
   Ovo je konzolni status, ne dokaz kupovine.
 - App Store Connect TestFlight build 7 metadata prikazuje `Localizations:
-  English`, dok lokalni `Info.plist` (`CFBundleDevelopmentRegion=de`,
-  `CFBundleLocalizations=de`) i Xcode projekat (`developmentRegion=de`) kažu
-  nemački. Nije bilo IPA artefakta u checkout-u za pregled. Razlika ostaje
-  otvorena i ne sme se predstavljati kao ispravljena; treba proveriti build
-  export u Codemagic ili pregledati sledeći IPA pre novog slanja.
+  English`. Git istorija utvrđuje razlog: Xcode `developmentRegion=de` je
+  promenjen 5. decembra, a `CFBundleLocalizations=de` dodat 6. decembra; build 7
+  je pripremljen/uploadovan 25. oktobra, pre obe ispravke. Build 7 očekivano ne
+  sadrži nemačku deklaraciju. Nije bilo IPA artefakta u checkout-u za pregled;
+  sledeći novi IPA mora potvrditi German u App Store Connect build metapodacima.
 - Play Console u zadnjih 28 dana: prihod 0,00 EUR, premium-device buyer
   conversion 0%, aktivni kupci nedostupni. Apple subscription analytics je
   `Not Enough Data`. Nema potvrde da je ijedna stvarna probna/plaćena transakcija
