@@ -556,3 +556,21 @@
   dosegu. Dodat je nemački nacrt objave za kartice u
   `docs/codex/ORGANIC_CONTENT_CALENDAR.md`, sa uslovom da se objavi tek kada
   Render live deployment bude potvrđen. Nacrt nije zakazan niti poslat.
+
+## 2026-12-06 — metapodaci za deljenje kartica
+
+- Organski resurs `/buchstaben-karten/` dobio je Open Graph naslov/opis/URL,
+  `twitter:card` i Schema.org `LearningResource` metapodatke (nema sliku za
+  deljenje, jer odgovarajući vizuelni asset još nije pripremljen).
+- Test-first: SEO test za nove metapodatke prvo je pao na nedostajućem
+  `og:title`; nakon izmene ceo test paket prolazi: 13 fajlova, 87/87 testova.
+  `npm run typecheck`, `CI=true npm run build` (PWA: 20 precache stavki) i
+  `git diff --check` prolaze.
+- Javno proveravanje `https://wortwelt.onrender.com/buchstaben-karten/` i
+  `/sitemap.xml` još uvek ne uspeva zbog „No such host is known“; nema dokaza
+  da su izmene na Render-u live ili indeksirane. Nije poslata objava.
+- Nije moguće potvrditi Apple/Google naplatu bez stvarne sandbox kupovine i
+  restore-a na uređaju. Google Play nudi aktivnu konfiguraciju po prethodnoj
+  proveri, ali ona nije dokaz transakcije. Apple/App Store Connect statistika
+  i dalje nije očitana. Korisnički cilj (10.000 korisnika, 500 plaćenih
+  pretplata) ostaje aktivan; nema autoritativnog početnog broja.

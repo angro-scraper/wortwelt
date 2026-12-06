@@ -134,6 +134,10 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(cards.match(/class="letter-card"/g)).toHaveLength(30);
     for (const letter of ['Ä', 'Ö', 'Ü', 'ß']) expect(cards).toContain(letter);
     expect(cards).toContain('name="robots" content="index,follow"');
+    expect(cards).toContain('property="og:title"');
+    expect(cards).toContain('name="twitter:card" content="summary"');
+    expect(cards).toContain('"@type": "LearningResource"');
+    expect(cards).toContain('"isAccessibleForFree": true');
     expect(cards).toContain('href="https://play.google.com/store/apps/details?id=de.wortwelt.app"');
     expect(cards).toContain('href="https://apps.apple.com/de/app/wortwelt/id6799439071"');
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/buchstaben-karten/</loc>');
