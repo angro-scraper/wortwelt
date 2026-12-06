@@ -783,7 +783,19 @@
   `android/.gradle-home/wrapper` cache koji je napravio ovaj pokušaj.
 - Pripremljen je novi portrait vizual za roditeljski organski kanal: lisica
   sa karticama Ä/Ö/Ü/ß, bez slogana ili netačnih funkcionalnih tvrdnji. Fajl
-  `marketing-assets/organic/wortwelt-special-letters-social-portrait.png`
-  povezan je sa prvim nemačkim kalendarskim postom, uz nemački opis za screen
-  reader i roditeljsku caption verziju ka besplatnom alfabet vodiču. Asset je
-  samo pripremljen; nije poslat niti zakazan jer još nema povezanog kanala.
+  `static/images/wortwelt-special-letters-social-portrait.png` povezan je sa
+  prvim nemačkim kalendarskim postom i ugrađen kao responsivna ilustracija u
+  `/deutsches-alphabet/`, uz nemački opis za screen reader i caption ka
+  besplatnom vodiču. Asset je samo pripremljen; nije poslat niti zakazan jer
+  još nema povezanog kanala.
+- Test-first proširen je postojeći `/deutsches-alphabet/` vodič — test je prvo
+  pao zbog nedostajuće figure/slike, zatim vodič je dobio responsivnu
+  ilustraciju, tačan alt tekst, dimenzije i kratak caption. Široki Open Graph
+  preview namerno je ostao nepromenjen da se portretna slika ne bi loše kropovala
+  pri deljenju linka.
+- Verifikacija posle izmene: ciljani metadata testovi 14/14, puni paket 13
+  fajlova / 93 testa, `npm run typecheck`, `CI=true npm run build` i
+  `git diff --check` prolaze. Produkcioni `dist/images/` sadrži 2,255,613-byte
+  PNG ilustraciju (1122×1402; HTML width/height odgovaraju zaglavlju fajla);
+  sitemap ruta vodiča već postoji. Javni deploy i indeksacija i dalje nisu
+  potvrđeni, a društvena objava nije poslata.

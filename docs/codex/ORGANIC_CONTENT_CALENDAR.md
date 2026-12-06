@@ -15,7 +15,7 @@ reichen für einen schönen Einstieg.
 
 Mehr Ideen für Familien: https://wortwelt.onrender.com/deutsches-alphabet/
 
-**Bild:** `marketing-assets/organic/wortwelt-special-letters-social-portrait.png`
+**Bild:** `static/images/wortwelt-special-letters-social-portrait.png`
 
 **Alternativtext:** Ein freundlicher orangefarbener Fuchs mit violetter Brille
 legt gemeinsam mit einer Familie die Buchstabenkarten Ä, Ö, Ü und ß auf einen

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 describe('WortWelt organische Suchmetapodaci', () => {
@@ -64,6 +64,17 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(guide).toContain('rel="canonical"');
     expect(guide).toContain('href="/deutsch-lernen/"');
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsches-alphabet/</loc>');
+  });
+
+  it('prikazuje dostupnu, pristupačnu ilustraciju sa posebnim nemačkim slovima', () => {
+    const guide = readFileSync('static/deutsches-alphabet/index.html', 'utf8');
+    const illustrationPath = 'static/images/wortwelt-special-letters-social-portrait.png';
+    expect(guide).toContain('<figure class="alphabet-illustration">');
+    expect(guide).toContain('src="/images/wortwelt-special-letters-social-portrait.png"');
+    expect(guide).toContain('alt="Der orangefarbene WortWelt-Fuchs mit violetter Brille entdeckt gemeinsam mit einer Familie Ä, Ö, Ü und ß."');
+    expect(guide).toContain('width="1122" height="1402"');
+    expect(guide).toContain('<figcaption>Ä, Ö, Ü und ß: gemeinsam entdecken, ganz ohne Zeitdruck.</figcaption>');
+    expect(existsSync(illustrationPath)).toBe(true);
   });
 
   it('nudi praktičan vodič za prve nemačke reči bez obećanja o ishodu učenja', () => {
