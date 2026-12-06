@@ -1566,3 +1566,21 @@
   istovremeno prijavljuje nedostupnu sistemsku DNS listu. Proces se završio
   kod akceleracije pre boot-a. Nisam menjao Hyper-V/WHPX/DNS Windows postavke.
   Store checkout test je zato i dalje neizvodljiv na ovom hostu.
+
+- Kontrolna provera cilja 2026-12-06: na grani
+  `codex/wortwelt-render-release-20261206` nema neplaniranih izmena osim tri
+  postojeća korisnička Gradle/AVD cache direktorijuma. Ponovljeno
+  `npm test -- --run` prolazi (14 fajlova / 105 testova), `npm run build`
+  prolazi (TypeScript + Vite/PWA), a `git diff --check` prolazi.
+- Trenutna Metricool provera `metricool_getbrandsettings` potvrđuje da nijedna
+  društvena mreža nije povezana za izabrani brend `8418663`; nije objavljen
+  nijedan post. Za SEO/GSC live proveru web alat nije mogao da otvori Render
+  URL-ove, pa je poslednje poznato stanje iz prethodnog snapshot-a, ne nova
+  potvrda live dostupnosti.
+- Nova read-only provera Windows procesa nije našla pokrenut Android Studio,
+  emulator ili ADB. Ponovljeni `adb devices -l` nije vratio rezultat i
+  zaustavljen je kao naš sopstveni viseći proces; nema uređajskog checkout
+  dokaza. Apple StoreKit takođe nema novu sandbox/TestFlight transakciju.
+- Render produkciono podešavanje nije menjano: eksplicitni odgovor na pitanje
+  o prebacivanju praćene grane i deploy-u nove WortWelt web verzije još nije
+  stigao. To je nezavisno od lokalnog/testnog build dokaza.
