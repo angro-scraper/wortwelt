@@ -476,3 +476,8 @@
   potvrde i odvojeno restore/entitlement testove.
 - `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism` — 13 fajlova,
   86/86 prolazi; regresije u lokalnom kodu nisu nađene.
+- Napravljen je izolovan Play Store AVD u posebnom QA direktorijumu i bez
+  kopiranja korisničkih podataka. Njegov start log i
+  `emulator -accel-check` potvrđuju da x86_64 emulator ne može da startuje jer
+  hardverska virtualizacija nije dostupna: Hyper-V / Windows Hypervisor
+  Platform treba da budu omogućeni. Nije promenjena nijedna Windows funkcija.
