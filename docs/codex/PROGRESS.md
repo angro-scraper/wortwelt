@@ -615,3 +615,20 @@
   ne učitava upload-key tajne. Novi regresioni test je prvo pao, pa prolazi.
   Kompletno: 13 test fajlova, 89/89; `npm run typecheck`, `CI=true npm run
   build` (PWA 20 precache stavki) i `git diff --check` prolaze.
+
+## 2026-12-06 — javni support kao ulaz u organske vodiče
+
+- Javni Google Play listing vodi na Render `/support` i `/privacy`; direktno
+  otvaranje preko linkova listinga potvrdilo je da obe stranice služe sadržaj.
+  Direct URL otvaranje novih vodiča kroz web indeks alat nije uspelo, pa njihov
+  live status ostaje odvojen od potvrđene dostupnosti domena.
+- Stranica podrške sada ima canonical i Open Graph podatke, linkove ka pet
+  besplatnih roditeljskih vodiča i jasne Play/App Store ulaze. Time vodiči imaju
+  internu vezu sa već indeksiranom javnom support stranicom.
+- Test-first: test je prvo pao na nedostajućem canonical-u i linkovima; zatim
+  ceo paket prolazi sa 13 fajlova, 89/89. Typecheck, `CI=true npm run build`
+  (PWA 20 precache stavki) i `git diff --check` prolaze.
+- Izvori javne dostupnosti provereni 2026-12-06: Google Play listing
+  `https://play.google.com/store/apps/details?id=de.wortwelt.app`, njegove
+  support i privacy link-putanje. Nema podataka o vodičima u Search Console-u,
+  indeksiranju, klikovima ili store konverziji; cilj rasta ostaje neizmeren.

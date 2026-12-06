@@ -92,6 +92,12 @@ describe('WortWelt PWA i native osnova', () => {
     expect(support).toContain('<title>WortWelt Hilfe &amp; Support</title>');
     expect(support).toContain('ohne Konto');
     expect(support).toContain('Datenschutz');
+    expect(support).toContain('<link rel="canonical" href="https://wortwelt.onrender.com/support/" />');
+    expect(support).toContain('href="/deutsches-alphabet/"');
+    expect(support).toContain('href="/erste-deutsche-woerter/"');
+    expect(support).toContain('href="/buchstaben-karten/"');
+    expect(support).toContain('href="https://play.google.com/store/apps/details?id=de.wortwelt.app"');
+    expect(support).toContain('href="https://apps.apple.com/de/app/wortwelt/id6799439071"');
   });
 
   it('isporučuje završenu, prepoznatljivu mobilnu ikonu umesto podrazumevane Capacitor ikone', () => {
