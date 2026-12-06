@@ -1648,3 +1648,24 @@
   bundle-ova nalazi product ID u oba paketa; Android/iOS putanja je kompajlirana
   kao `isNativePlatform() && true`, dok običan web build ima `&& false`.
   Ovo je dokaz native pakovanja i koda, ne StoreKit/Play Billing transakcije.
+- Ponovna read-only provera Render Dashboard-a potvrđuje da javni Static Site
+  `srv-d9rh4pdbedkc73bo8t30` i dalje prati granu
+  `codex/autonomous-stabilization/wortwelt-subscription-links-20260913`, sa
+  poslednjim uspešno deploy-ovanim commitom `b1876c20a971779db2a9e28b7d862f4194ef0d62`.
+  Testirana lokalna grana je `codex/wortwelt-render-release-20261206`, commit
+  `2f0d5f5`; dakle lokalni build/test dokazi nisu automatski u javnoj aplikaciji.
+  Render podešavanja i produkcija nisu menjani. Promena grane/deploy čeka
+  vlasničku potvrdu u trenutku izvršenja.
+- Cilj rasta 10.000 korisnika i 500 aktivnih plaćenih pretplata ostaje aktivan,
+  ali nije ostvaren niti se može proglasiti blizu ostvarenja na osnovu
+  raspoloživih podataka. Najnoviji snapshot ostaje: javni Play prag `1+`, Apple
+  17 first-time downloads u prethodnom 90-dnevnom prozoru, a aktivni platioci
+  nepoznati / `Not Enough Data`. Ovi pokazatelji imaju različite definicije i
+  periode i ne sabiraju se u broj korisnika.
+- Blokatori koji zahtevaju vlasnički nalog/uređaj: StoreKit sandbox/TestFlight
+  kupovina i restore; Play Billing checkout na namenskom WortWelt Play testnom
+  uređaju; Google Play produkciona raspoloživost aplikacije je još samo
+  AT/DE/CH; Apple Connect vraća login `authResult=FAILED`; Metricool nema
+  povezan WortWelt roditeljski kanal, a Search Console nema potvrđen pristup.
+  Nisu objavljene društvene objave, nisu proširene zemlje aplikacije i nisu
+  menjani metapodaci prodavnica.
