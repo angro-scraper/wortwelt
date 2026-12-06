@@ -289,8 +289,17 @@
 - `npm test -- --reporter=dot --maxWorkers=1 --no-file-parallelism
   src/pwa.wortwelt.test.ts` — 10/10; puna baterija istom komandom bez putanje —
   13 fajlova, 84/84; `npm run typecheck` — prošao; `npm run build` — prošao.
-- Deploy ove ispravke i provera javne `/privacy/` stranice slede nakon commita;
-  pretplata i organski rast ostaju zasebno neostvareni ciljevi.
+- Prvi deploy (`9918fd1`) potvrdio je statički policy fajl, ali ekran
+  `/privacy/` u aplikaciji je i dalje pokazivao stari kontakt tekst. Test-first
+  provera stvarnog React ekrana je to reprodukovala, pa je popravljen i
+  `PublicInfoPage` uz regresioni test.
+- Puna baterija posle React izmene: 13 fajlova, 84/84; ciljane PWA/app provere
+  38/38; `npm run typecheck`, `npm run build` i `git diff --check` prošli.
+- Commit `22bff34` je objavljen na WortWelt grani; Render deploy je javio
+  `Your site is live`. Svež javni DOM za `/privacy/?fresh=22bff34` sada sadrži
+  vidljiv link `WortWelt-Supportseite` na `/support`; raniji tab je bio na
+  keširanoj staroj verziji.
+- Pretplata i organski rast ostaju zasebno neostvareni ciljevi.
 - Google Play i App Store listingi direktno dostupni su preko javnih URL-ova;
   četiri SEO vodiča iz nacrta za roditeljske objave nisu dostupni ovom web
   proverivaču, pa njihova javna dostupnost nije potvrđena (to samo po sebi nije
