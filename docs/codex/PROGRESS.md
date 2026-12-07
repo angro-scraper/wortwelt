@@ -1956,3 +1956,14 @@
   moguće zabune brenda; ne predstavlja merenje Play Store pozicije. Zabeležen je
   predlog da se testira naslov `WortWelt: Deutsch für Kinder`, bez promene
   naslova u prodavnici.
+
+## 2026-12-07 — provera konverzionih CTA na organskim stranicama
+
+- Provereno je svih sedam javnih marketinških stranica: početna, nemačka
+  abeceda, prve reči, pisanje slova, priče, kartice i sedmodnevni plan.
+  Svaka vodi i na Google Play i na App Store; nije pronađena stranica koja
+  gubi korisnika jednim platformskim putem.
+- `npm test -- --run src/organicMetadata.test.ts` — 20/20 prolazi.
+- Read-only Node audit svih sedam HTML ruta — 7/7 ima oba zvanična store URL-a.
+- Nije menjan produkcioni sadržaj. Preostali organski problemi su u store
+  metapodacima, ne u CTA na lokalnim vodičima; produkcioni deploy nije potvrđen.
