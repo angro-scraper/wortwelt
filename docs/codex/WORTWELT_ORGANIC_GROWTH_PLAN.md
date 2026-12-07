@@ -63,7 +63,7 @@ Analytics: [App Store Product Page Optimization](https://developer.apple.com/app
 
 ### Najnoviji ASO nalazi i pripremljeni predlog
 
-Javna App Store Germany stranica je ponovo proverena 6. decembra 2026:
+Javne prodavnice i pretraga su ponovo proverene 7. decembra 2026:
 
 - App naziv je samo `WortWelt`, iako Apple preporučuje da naziv bude
   prepoznatljiv i da naznači funkciju aplikacije. Stranica prikazuje nemački
@@ -77,6 +77,12 @@ Javna App Store Germany stranica je ponovo proverena 6. decembra 2026:
   listing kažu da nema govorne vežbe ni mikrofona; zato engleski fallback treba
   uskladiti pre nego što se koristi na tržištu. Ovaj prikaz ne potvrđuje šta
   vide korisnici nemačkog storefront-a.
+- Jedna javna veb-pretraga za WortWelt/Google Play vratila je aplikaciju druge
+  izdavačke kuće pod nazivom „WortWelt Deutsch“, a naš listing se nije pojavio
+  među vraćenim rezultatima. Ovo nije dokaz Play Store rangiranja ni
+  neindeksiranja, ali potvrđuje rizik zabune naziva i opravdava testiranje
+  predloga `WortWelt: Deutsch für Kinder` u nemačkom storefront-u. Ne menjati
+  naziv bez merenja i odobrenja vlasnika.
 - Tri ciljane javne pretrage `site:wortwelt.onrender.com` nisu vratile rezultat.
   Ovo je slab signal, nikako dokaz da domen nije indeksiran; Search Console
   ostaje izvor za indeksaciju i organske klikove.

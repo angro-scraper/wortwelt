@@ -1951,3 +1951,8 @@
   `https://play.google.com/store/apps/details?id=de.wortwelt.app` i App Store
   `https://apps.apple.com/de/app/wortwelt/id6799439071` (provereno 2026-12-07).
 - Provera dokumentacije: `git diff --check`.
+- Dodatna javna pretraga naziva vratila je konkurentsku aplikaciju „WortWelt
+  Deutsch“ i nije prikazala naš listing među rezultatima. Ovo je samo signal
+  moguće zabune brenda; ne predstavlja merenje Play Store pozicije. Zabeležen je
+  predlog da se testira naslov `WortWelt: Deutsch für Kinder`, bez promene
+  naslova u prodavnici.
