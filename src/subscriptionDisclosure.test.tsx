@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WortWeltApp } from './WortWeltApp';
 
@@ -30,7 +30,7 @@ describe('WortWelt obavezne informacije pre pretplate', () => {
     mocks.restore.mockReset();
     vi.stubEnv('VITE_COMMERCE_ENABLED', 'true');
   });
-  afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
+  afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllEnvs(); });
 
   it('prikazuje oba prava HTTPS linka u Premium kartici, tek iza roditeljske zaštite', () => {
     render(<WortWeltApp />);
@@ -95,5 +95,20 @@ describe('WortWelt obavezne informacije pre pretplate', () => {
     expect(await card.findByText('Kauf konnte nicht wiederhergestellt werden. Bitte prüfe die Verbindung und versuche es erneut.')).toBeVisible();
     expect(buyButton).toBeEnabled();
     expect(card.getByRole('button', { name: 'Kauf wiederherstellen' })).toBeEnabled();
+  });
+
+  it('prekida beskonačno čekanje ako prodavnica ne odgovori i omogućava ponovni pokušaj', async () => {
+    vi.useFakeTimers();
+    mocks.native = true;
+    mocks.initialize.mockReturnValue(new Promise(() => {}));
+    render(<WortWeltApp />);
+    const card = within(openParents());
+
+    await act(async () => { await vi.advanceTimersByTimeAsync(15_000); });
+
+    expect(card.getByText(/Google Play oder der App Store antwortet nicht/i)).toBeVisible();
+    expect(card.getByRole('button', { name: 'Angebot erneut laden' })).toBeEnabled();
+    expect(card.getByRole('button', { name: 'Kauf wiederherstellen' })).toBeEnabled();
+    vi.useRealTimers();
   });
 });

@@ -138,6 +138,24 @@ function ParentGate({ onOpen, onBack }: { onOpen: () => void; onBack: () => void
   </div>;
 }
 
+const STORE_REQUEST_TIMEOUT = 'STORE_REQUEST_TIMEOUT';
+const STORE_TIMEOUT_MS = 15_000;
+const STORE_TIMEOUT_MESSAGE = 'Google Play oder der App Store antwortet nicht. Bitte melde dich im Store an, prüfe die Verbindung und lade das Angebot erneut.';
+
+function withStoreTimeout<T>(operation: Promise<T>): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(STORE_REQUEST_TIMEOUT)), STORE_TIMEOUT_MS);
+    operation.then(
+      (value) => { clearTimeout(timer); resolve(value); },
+      (error: unknown) => { clearTimeout(timer); reject(error); }
+    );
+  });
+}
+
+function storeErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message === STORE_REQUEST_TIMEOUT ? STORE_TIMEOUT_MESSAGE : fallback;
+}
+
 function ParentScreen({ progress, update, onBack, onPremiumChange }: { progress: SavedProgress; update: (next: (current: SavedProgress) => SavedProgress) => void; onBack: () => void; onPremiumChange: (active: boolean) => void }) {
   const activeName = progress.profiles[progress.activeProfile] ?? progress.profiles[0];
   const commerceEnabled = isCommerceEnabled();
@@ -151,24 +169,36 @@ function ParentScreen({ progress, update, onBack, onPremiumChange }: { progress:
       : 'Monatsabonnement. Preis und eine mögliche kostenlose Probe werden aus dem App Store oder Google Play geladen.'
     : `${WORTWELT_PREMIUM_TRIAL_DAYS} Tage kostenlos, danach ${WORTWELT_PREMIUM_PRICE} monatlich.`;
   const subscription = useMemo(() => createSubscriptionManager(createDefaultSubscriptionGateway(), onPremiumChange), [onPremiumChange]);
+  const loadPremiumOffer = useCallback(async (isActive: () => boolean = () => true) => {
+    if (isActive()) {
+      setPurchaseBusy(true);
+      setPurchaseMessage('');
+    }
+    try {
+      const next = await withStoreTimeout(subscription.initialize());
+      if (!isActive()) return;
+      setOffer(next);
+      setPurchaseMessage(next.reason ?? 'Premium-Angebot ist bereit.');
+    } catch (error) {
+      if (!isActive()) return;
+      setPurchaseMessage(storeErrorMessage(error, 'Die Premium-Angebote können gerade nicht geladen werden.'));
+    } finally {
+      if (isActive()) setPurchaseBusy(false);
+    }
+  }, [subscription]);
   useEffect(() => {
     if (!commerceEnabled) return;
     let active = true;
-    setPurchaseBusy(true);
-    void subscription.initialize().then((next) => {
-      if (!active) return;
-      setOffer(next);
-      setPurchaseMessage(next.reason ?? 'Premium-Angebot ist bereit.');
-    }).catch(() => active && setPurchaseMessage('Die Premium-Angebote können gerade nicht geladen werden.')).finally(() => active && setPurchaseBusy(false));
+    void loadPremiumOffer(() => active);
     return () => { active = false; };
-  }, [commerceEnabled, subscription]);
+  }, [commerceEnabled, loadPremiumOffer]);
   const buyPremium = async () => {
     setPurchaseBusy(true);
     try {
-      const result = await subscription.purchase();
+      const result = await withStoreTimeout(subscription.purchase());
       setPurchaseMessage(result.state === 'verified' ? 'WortWelt Premium ist aktiv.' : result.message ?? 'Die Kaufanfrage wurde nicht abgeschlossen.');
-    } catch {
-      setPurchaseMessage('Kauf konnte nicht abgeschlossen werden. Bitte prüfe die Verbindung und versuche es erneut.');
+    } catch (error) {
+      setPurchaseMessage(storeErrorMessage(error, 'Kauf konnte nicht abgeschlossen werden. Bitte prüfe die Verbindung und versuche es erneut.'));
     } finally {
       setPurchaseBusy(false);
     }
@@ -176,10 +206,10 @@ function ParentScreen({ progress, update, onBack, onPremiumChange }: { progress:
   const restorePremium = async () => {
     setPurchaseBusy(true);
     try {
-      const result = await subscription.restore();
+      const result = await withStoreTimeout(subscription.restore());
       setPurchaseMessage(result.owned ? 'Deine aktive Premium-Mitgliedschaft wurde wiederhergestellt.' : result.message ?? 'Keine aktive Premium-Mitgliedschaft gefunden.');
-    } catch {
-      setPurchaseMessage('Kauf konnte nicht wiederhergestellt werden. Bitte prüfe die Verbindung und versuche es erneut.');
+    } catch (error) {
+      setPurchaseMessage(storeErrorMessage(error, 'Kauf konnte nicht wiederhergestellt werden. Bitte prüfe die Verbindung und versuche es erneut.'));
     } finally {
       setPurchaseBusy(false);
     }
@@ -214,6 +244,7 @@ function ParentScreen({ progress, update, onBack, onPremiumChange }: { progress:
         {progress.premiumAccess ? <p className="family-owned">✓ WortWelt Premium ist aktiv.</p> : commerceEnabled ? <>
           <button className="primary" disabled={!offer.available || purchaseBusy} onClick={() => void buyPremium()}>{purchaseBusy ? 'Bitte warten…' : 'Premium starten'}</button>
           <button className="secondary" disabled={purchaseBusy} onClick={() => void restorePremium()}>Kauf wiederherstellen</button>
+          {!offer.available && !purchaseBusy && <button className="secondary" onClick={() => void loadPremiumOffer()}>Angebot erneut laden</button>}
         </> : <small>Die Kaufoption erscheint ausschließlich in der installierten iOS- oder Android-App.</small>}
         {purchaseMessage && <p className="purchase-message" role="status">{purchaseMessage}</p>}
       </section>

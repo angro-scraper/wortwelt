@@ -1895,3 +1895,35 @@
 - Ovo je spremno za objavu, ali samo lokalno na ovoj Codex grani; nije
   potvrđen Render deploy, indeksacija ni organski rast. Ne pripisivati buduće
   korisnike ovom zahvatu bez merenja i poređenja izvora.
+
+## 2026-12-07 — pretplata: stvarni Android QA i zaštita od beskonačnog čekanja
+
+- Izolovani ADB server na portu 5038 vidi `127.0.0.1:5559` kao Pixel AVD.
+  Pokrenut je samo `Pixel_7` WortWelt AVD; zasebni `Slovolov_QA_Pixel_7_Clean_20261206`
+  postojao je već u pozadini i nije mu slat nijedan ADB zahtev.
+- Na Pixel_7 je bez deinstalacije nadograđen lokalni debug APK na 1.4 /
+  `versionCode 7` (`installerPackageName=null`). Premium ekran i pravni linkovi
+  postoje, ali Play Store se otvara u `UnauthenticatedMainActivity`; bez
+  prijavljenog Play test naloga ne može se učitati closed-test listing niti
+  obaviti stvarna kupovina. U tom stanju ekran je ostajao na „Bitte warten…“.
+- Regresioni test za nerešavajući `initialize()` prvo je pao. U `ParentScreen`
+  sada se inicijalizacija, kupovina i vraćanje ograničavaju na 15 sekundi prikaza
+  čekanja; korisnik dobija lokalizovanu poruku za prijavu/proveru veze, može da
+  ponovo učita ponudu, a privremeni timeout sam po sebi ne menja entitlement.
+  Test proverava timeout, retry i dostupnost restore dugmeta.
+- Provere: `npm test -- --run src/subscriptionDisclosure.test.tsx` — 7/7;
+  `npm test -- --run` — 16 fajlova / 118 testova; `npm run build` — TypeScript,
+  Vite, PWA i organic build guard prolaze (`8 sitemap URLs`); `git diff --check`
+  prolazi uz samo LF/CRLF upozorenja.
+- Ovo je promena lokalne grane bez objavljivanja. Nije potvrđen sandbox/realni
+  Play checkout ni obnovljena transakcija. Apple kupovina takođe nije potvrđena:
+  nema pristupa ASC test nalogu/TestFlight-u ni iOS uređaju u ovom QA okruženju;
+  ranije zabeležen `authResult=FAILED` ostaje nerešen. Ne tvrditi da naplata radi
+  ni na jednoj prodavnici dok vlasnik/test nalog ne prođe kupovinu, restore,
+  otkazivanje i isteklu pretplatu.
+- Rast ka 10.000 korisnika i 500 aktivnih pretplata nije ostvaren niti izmeren.
+  Organski sadržaj i guide sharing ostaju lokalni na grani; nema pristupa
+  verifikovanim aktuelnim analytics/store KPI izveštajima i nema objave na
+  zvaničnim WortWelt kanalima. Brojeve meriti odvojeno po platformi i definisati
+  „korisnik“/„aktivna pretplata“ pre poređenja; ne menjati privacy-first
+  podešavanja i ne dodavati deci tracking radi rasta.
