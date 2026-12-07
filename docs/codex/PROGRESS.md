@@ -1932,3 +1932,22 @@
   platformi i definisati
   „korisnik“/„aktivna pretplata“ pre poređenja; ne menjati privacy-first
   podešavanja i ne dodavati deci tracking radi rasta.
+
+## 2026-12-07 — javna provera store listinga
+
+- Javni Google Play listing trenutno pokazuje `1+` preuzimanja, dva screenshot-a
+  i poslednje ažuriranje 25. oktobra 2026. `1+` nije precizan broj korisnika.
+  Isti javni tekst i dalje navodi lokalnu govornu vežbu uz roditeljsku saglasnost,
+  iako trenutna aplikacija nema tu funkciju ni mikrofon. To je konkretna
+  netačnost koju treba ukloniti iz Play lokalizacija pre sledećeg store izdanja.
+- Javni App Store listing pokazuje verziju 1.2, in-app kupovinu WortWelt Premium
+  od 3,99 € i nemački opis, ali polje jezika navodi English. Listing navodi
+  sedmodnevni probni period, ali ovo ne potvrđuje sandbox/realnu kupovinu,
+  aktivnu pretplatu ili restore.
+- U `docs/codex/STORE_LISTING_DRAFT.md` ažuriran je datum i zabeleženi su
+  provereni storefront podaci i potrebna korekcija opisa. Nije izvršena promena
+  metapodataka u Play Console ili App Store Connect.
+- Izvori javnih stranica: Google Play
+  `https://play.google.com/store/apps/details?id=de.wortwelt.app` i App Store
+  `https://apps.apple.com/de/app/wortwelt/id6799439071` (provereno 2026-12-07).
+- Provera dokumentacije: `git diff --check`.

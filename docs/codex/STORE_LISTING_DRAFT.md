@@ -135,17 +135,28 @@ Kandidaten liegen innerhalb der Limits.
   fremde App-Namen oder irrelevante Keywords. Die Apple-Zeichenlimits sind
   lokalisiert; Keywords auf Byte-Limit prüfen.
 
-## Direkt bestätigte Listing-Hinweise — 2026-12-06
+## Direkt bestätigte Listing-Hinweise — 2026-12-07
 
-- Apple DE zeigt öffentlich weiter `EN Englisch` als Sprache bei deutschem
-  Beschreibungstext. Es zeigt Version 1.2, iOS/iPadOS 15+, IAP 3,99 € und eine
-  7-Tage-Probe im Beschreibungstext. Das beweist keinen erfolgreichen Kauf
-  oder aktive Abonnenten.
-- Google Play öffentlich: Titel nur `WortWelt`, `1+` Downloads, zwei
-  Screenshots und Update 25.10.2026. Beim Live-Crawl war die ausgewählte
-  Storefront `United States (English)`; das deutsche Listing muss separat in
+- Apple DE zeigt öffentlich Version 1.2, iOS/iPadOS 15+, IAP `WortWelt Premium`
+  für 3,99 € und einen 7-Tage-Test im Beschreibungstext. Der sichtbare
+  Sprachmetadateneintrag lautet weiterhin `EN Englisch`, obwohl die Beschreibung
+  deutsch ist. Die Seite zeigt noch keine ausreichenden Bewertungen. Das
+  beweist weder einen erfolgreichen Kauf noch aktive Abonnenten.
+- Google Play zeigt öffentlich den Titel `WortWelt`, `1+` Downloads, zwei
+  Screenshots und Update 25.10.2026. `1+` ist keine exakte Nutzerzahl. Beim
+  Live-Crawl war die ausgewählte Storefront `United States (English)`; das
+  deutsche Listing muss separat in
   der Play Console Preview verifiziert werden. Keine exakte Gesamtzahl oder
   eindeutige Nutzerzahl wird offengelegt.
+- Der öffentliche Google-Play-Text behauptet weiterhin, es gebe „A local
+  speaking exercise ... after parental approval“. Diese Funktion und
+  Mikrofonberechtigung sind nicht Teil des aktuellen Produkts; vor der nächsten
+  Play-Veröffentlichung muss diese falsche Aussage aus sämtlichen aktiven
+  Lokalisierungen entfernt werden. Der oben vorbereitete deutsche Listingtext
+  lässt sie bereits weg; der englische Entwurf stellt ebenfalls klar, dass
+  keine Mikrofonberechtigung angefordert wird.
+- Diese Prüfung verwendet die öffentlichen Store-Seiten. Sie belegt weder
+  Installationen über `1+` hinaus noch Kauf-, Trial- oder Kündigungsereignisse.
 
 ## Quellen
 
