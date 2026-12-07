@@ -1915,7 +1915,10 @@
   `npm test -- --run` — 16 fajlova / 118 testova; `npm run build` — TypeScript,
   Vite, PWA i organic build guard prolaze (`8 sitemap URLs`); `git diff --check`
   prolazi uz samo LF/CRLF upozorenja.
-- Ovo je promena lokalne grane bez objavljivanja. Nije potvrđen sandbox/realni
+- Izmena je pushovana na GitHub granu
+  `codex/wortwelt-render-release-20261206` (commit `1cd9cb5`), ali nije
+  potvrđen Render deploy niti upload u App Store / Google Play. Nije potvrđen
+  sandbox/realni
   Play checkout ni obnovljena transakcija. Apple kupovina takođe nije potvrđena:
   nema pristupa ASC test nalogu/TestFlight-u ni iOS uređaju u ovom QA okruženju;
   ranije zabeležen `authResult=FAILED` ostaje nerešen. Ne tvrditi da naplata radi
@@ -1924,6 +1927,8 @@
 - Rast ka 10.000 korisnika i 500 aktivnih pretplata nije ostvaren niti izmeren.
   Organski sadržaj i guide sharing ostaju lokalni na grani; nema pristupa
   verifikovanim aktuelnim analytics/store KPI izveštajima i nema objave na
-  zvaničnim WortWelt kanalima. Brojeve meriti odvojeno po platformi i definisati
+  zvaničnim WortWelt kanalima. Metricool trenutno potvrđuje da nijedna društvena
+  mreža nije povezana, pa objave nisu zakazane. Brojeve meriti odvojeno po
+  platformi i definisati
   „korisnik“/„aktivna pretplata“ pre poređenja; ne menjati privacy-first
   podešavanja i ne dodavati deci tracking radi rasta.
