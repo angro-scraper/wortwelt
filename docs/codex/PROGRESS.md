@@ -1992,3 +1992,16 @@
 - Ovaj nalaz ne dokazuje da test-kupovina ne može uspeti; realne Play/Apple
   transakcije i dalje zahtevaju prijavljen store test nalog i moraju se testirati
   na build-u pre zaključka o naplati.
+
+## 2026-12-10 — ponovna kontrola javnih izvora
+
+- Ponovo otvoreni javni Google Play i nemački App Store listingi. Nije uočena
+  nova verzija: Google Play ostaje 1+ preuzimanja, update 25.10.2026. i javni
+  opis o nepostojećoj govornoj vežbi; App Store ostaje na 1.2, opis na nemačkom,
+  jezik `English`, cena 3,99 € i bez dovoljno ocena za pregled.
+- Javni storefront ne daje dokaz o broju aktivnih pretplata niti o uspešnim
+  naplatama, obnovama i otkazivanjima.
+- Metricool je ponovo proverен: nijedna društvena mreža nije povezana. Zbog toga
+  nema zakazanih WortWelt organskih objava ni metrike kampanje.
+- Izvori provereni 2026-12-10: `https://play.google.com/store/apps/details?id=de.wortwelt.app`,
+  `https://apps.apple.com/de/app/wortwelt/id6799439071` i Metricool brand konekcije.
