@@ -127,6 +127,22 @@ describe('WortWelt Premium pretplata', () => {
     expect(syncAccess.mock.calls).toEqual([[false], [true], [true]]);
   });
 
+  it('spaja istovremene provere prodavnice pri pokretanju aplikacije', async () => {
+    let resolveOffer!: (offer: { available: boolean; owned: boolean }) => void;
+    const initialize = vi.fn(() => new Promise<{ available: boolean; owned: boolean }>((resolve) => { resolveOffer = resolve; }));
+    const syncAccess = vi.fn();
+    const manager = createSubscriptionManager(gateway({ initialize }), syncAccess);
+
+    const first = manager.initialize();
+    const second = manager.initialize();
+    expect(initialize).toHaveBeenCalledOnce();
+    resolveOffer({ available: true, owned: true });
+
+    await expect(first).resolves.toEqual({ available: true, owned: true });
+    await expect(second).resolves.toEqual({ available: true, owned: true });
+    expect(syncAccess).toHaveBeenCalledExactlyOnceWith(true);
+  });
+
   it('ne otključava Premium kada restore ne pronađe važeću kupovinu', async () => {
     const syncAccess = vi.fn();
     const manager = createSubscriptionManager(gateway({

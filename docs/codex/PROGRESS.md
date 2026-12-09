@@ -2005,3 +2005,54 @@
   nema zakazanih WortWelt organskih objava ni metrike kampanje.
 - Izvori provereni 2026-12-10: `https://play.google.com/store/apps/details?id=de.wortwelt.app`,
   `https://apps.apple.com/de/app/wortwelt/id6799439071` i Metricool brand konekcije.
+
+## 2026-12-10 — provera kanala rasta i lokalnih pretplatnih testova
+
+- Metricool `getBrandSettings` ponovo vraća da brend `8418663` nema nijednu
+  povezanu društvenu mrežu. Nema podataka za analizu niti mogućnosti zakazivanja.
+  Zvanična stranica za povezivanje je
+  `https://app.metricool.com/brands/connections?blogId=8418663`; povezivanje mora
+  da uradi vlasnik kroz browser, za zvanični WortWelt roditeljski kanal.
+- Direktorijum integracija ne vraća direktan Play Console ni App Store Connect
+  konektor za čitanje prodaja/pretplatnika. Pronađeni SEO/analytics konektori nisu
+  instalirani i nisu povezani, pa ih nisam instalirao niti tražio dodatne scope-ove.
+- Lokalni testovi `src/services/subscriptions.test.ts`,
+  `src/subscriptionDisclosure.test.tsx`, `src/config/commerce.test.ts`:
+  20/20 prolazi. Oni pokrivaju mock-ovane Android/Apple adaptere, ne stvarnu
+  prodavničku kupovinu ili obnovu.
+- `npm run typecheck` prolazi. `npm run build` prolazi, uključujući organsku
+  proveru sa 8 sitemap URL-ova.
+- I dalje nema dokaza o stvarnoj sandbox ili produkcionoj naplati, uspešnom
+  restore-u, otkazivanju ili obnovi ni za Google Play ni za Apple. Kodni audit
+  iznad je odvojeno zabeležio da `CdvPurchase.store.validator` nije podešen;
+  za server-side proveru receipt-a i trajno pouzdan entitlement potreban je
+  vlasnički izbor implementacije/provajdera i bezbedna konfiguracija.
+- Organski sadržaj/SEO vodiči i objavni nacrti postoje, ali bez povezanog
+  zvaničnog društvenog kanala i Search Console metrika ne mogu se objaviti niti
+  izmeriti organski reach/instalacije iz tih izvora. Ciljevi 10.000/500 ostaju
+  aktivni, nisu ostvareni niti trenutno merljivi kao jedinstveni korisnici.
+
+## 2026-12-10 — zaštita Premium statusa pri ponovnom pokretanju
+
+- Reprodukovan je rizik: `readProgress()` je vraćao `premiumAccess` iz
+  `localStorage`, a taj boolean direktno otključava biblioteku. Na native uređaju
+  to bi privremeno ili trajno verovalo staroj lokalnoj zastavici pre nove provere
+  Apple/Google prodavnice.
+- Test-first regresija je prvo pala jer entitlement-storage helper nije postojao.
+  Dodat je `initialPremiumAccess()`: pri uključenoj native naplati lokalni flag se
+  više ne smatra dokazom Premium-a; web prototip bez naplate zadržava postojeće
+  lokalno ponašanje. Aplikacija sad inicijalizuje store gateway na pokretanju,
+  a roditeljski ekran koristi isti gateway.
+- `createSubscriptionManager.initialize()` deli samo istovremenu inicijalizaciju,
+  tako da React startup/StrictMode i roditeljski ekran ne pokrenu paralelno duple
+  registracije. Naknadne pozive i dalje prosleđuje store-u radi osvežavanja.
+- Regresioni testovi za lokalno poverenje i paralelne inicijalizacije dodati su
+  u `src/domain/premiumAccess.test.ts`, `src/services/subscriptions.test.ts` i
+  Vitest allowlist.
+- Provera: prvo test je pao na nedostajućem helper-u (očekivana reprodukcija);
+  zatim `npm test` — 17 fajlova / 121 test prošao; `npm run typecheck` prošao;
+  `npm run build` i organski guard prošli (8 sitemap URL-ova).
+- Ova izmena ne predstavlja serversku receipt validaciju i ne dokazuje stvarnu
+  kupovinu/obnovu. Potrebni su test nalozi i živi Android/iOS testovi; za
+  server-side validaciju i dalje nedostaje vlasnička odluka o backend-u ili
+  provajderu.

@@ -11,6 +11,7 @@ export default defineConfig({
       'src/WortWeltApp.test.tsx',
       'src/subscriptionDisclosure.test.tsx',
       'src/domain/germanLetters.test.ts',
+      'src/domain/premiumAccess.test.ts',
       'src/domain/wortweltMvp.test.ts',
       'src/services/wortweltAudio.test.ts',
       'src/services/subscriptions.test.ts',

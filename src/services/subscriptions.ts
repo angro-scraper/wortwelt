@@ -92,11 +92,19 @@ export function waitForStoreOwnership(
 }
 
 export function createSubscriptionManager(gateway: SubscriptionGateway, setAccess: (active: boolean) => void) {
+  let initializing: Promise<PurchaseOffer> | undefined;
   return {
-    initialize: async () => {
-      const offer = await gateway.initialize();
-      setAccess(offer.owned);
-      return offer;
+    initialize: () => {
+      if (!initializing) {
+        const request = gateway.initialize().then((offer) => {
+          setAccess(offer.owned);
+          return offer;
+        }).finally(() => {
+          if (initializing === request) initializing = undefined;
+        });
+        initializing = request;
+      }
+      return initializing;
     },
     purchase: async () => {
       const result = await gateway.purchase();

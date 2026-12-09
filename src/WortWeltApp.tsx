@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { TracePad } from './components/TracePad';
 import { ColoringPad } from './components/ColoringPad';
 import { germanLetters, type GermanLetter, type GermanWord } from './domain/germanLetters';
+import { initialPremiumAccess } from './domain/premiumAccess';
 import {
   COUNTING_LESSONS,
   DAILY_CHALLENGES,
@@ -87,7 +88,7 @@ function readProgress(): SavedProgress {
       highContrast: value.highContrast ?? false,
       reducedMotion: value.reducedMotion ?? false,
       createdStories: value.createdStories ?? [],
-      premiumAccess: value.premiumAccess ?? false
+      premiumAccess: initialPremiumAccess(value.premiumAccess ?? false, isCommerceEnabled())
     };
   } catch {
     return { stars: 0, learned: [], gamesWon: 0, counted: [], storiesRead: [], profiles: ['Kind'], activeProfile: 0, soundEnabled: true, dailyWins: [], colorings: [], largeText: false, highContrast: false, reducedMotion: false, createdStories: [], premiumAccess: false };
@@ -156,7 +157,9 @@ function storeErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message === STORE_REQUEST_TIMEOUT ? STORE_TIMEOUT_MESSAGE : fallback;
 }
 
-function ParentScreen({ progress, update, onBack, onPremiumChange }: { progress: SavedProgress; update: (next: (current: SavedProgress) => SavedProgress) => void; onBack: () => void; onPremiumChange: (active: boolean) => void }) {
+type SubscriptionManager = ReturnType<typeof createSubscriptionManager>;
+
+function ParentScreen({ progress, update, onBack, subscription }: { progress: SavedProgress; update: (next: (current: SavedProgress) => SavedProgress) => void; onBack: () => void; subscription: SubscriptionManager }) {
   const activeName = progress.profiles[progress.activeProfile] ?? progress.profiles[0];
   const commerceEnabled = isCommerceEnabled();
   const [offer, setOffer] = useState<PurchaseOffer>({ available: false, owned: progress.premiumAccess });
@@ -168,7 +171,6 @@ function ParentScreen({ progress, update, onBack, onPremiumChange }: { progress:
       ? `${offer.trialDays ? `${offer.trialDays} Tage kostenlos, danach ` : ''}${offer.price} pro Monat.`
       : 'Monatsabonnement. Preis und eine mögliche kostenlose Probe werden aus dem App Store oder Google Play geladen.'
     : `${WORTWELT_PREMIUM_TRIAL_DAYS} Tage kostenlos, danach ${WORTWELT_PREMIUM_PRICE} monatlich.`;
-  const subscription = useMemo(() => createSubscriptionManager(createDefaultSubscriptionGateway(), onPremiumChange), [onPremiumChange]);
   const loadPremiumOffer = useCallback(async (isActive: () => boolean = () => true) => {
     if (isActive()) {
       setPurchaseBusy(true);
@@ -339,6 +341,15 @@ export function WortWeltApp() {
   const setPremiumAccess = useCallback((active: boolean) => {
     setProgress((current) => current.premiumAccess === active ? current : ({ ...current, premiumAccess: active }));
   }, []);
+  const subscriptionManager = useMemo(() => createSubscriptionManager(createDefaultSubscriptionGateway(), setPremiumAccess), [setPremiumAccess]);
+  useEffect(() => {
+    if (!isCommerceEnabled()) return;
+    let active = true;
+    void subscriptionManager.initialize().catch(() => {
+      if (active) setPremiumAccess(false);
+    });
+    return () => { active = false; };
+  }, [setPremiumAccess, subscriptionManager]);
   const audio = (asset: string) => { void playGermanAudio(asset, progress.soundEnabled); };
   const learnedCount = progress.learned.length;
   const completion = Math.round(((learnedCount + progress.counted.length + progress.storiesRead.length) / (germanLetters.length + COUNTING_LESSONS.length + READING_STORIES.length)) * 100);
@@ -508,7 +519,7 @@ if (screen === 'home') {
  return <div className={`wortwelt-app wortwelt-world ${appearance}`}><Header title="Hallo, kleine Entdecker!" stars={progress.stars} /><main className="wortwelt-home" data-testid="learning-dashboard"><section className="wortwelt-journey-hero" aria-labelledby="today-title"><div className="journey-copy"><small>DEINE HEUTIGE ENTDECKUNG</small><h2 id="today-title">{continueLetter.upper} wie {continueLetter.words[0].word}</h2><p>Eine kleine Reise mit Hören, Wörtern und einer Bildaufgabe — ganz in deinem Tempo.</p><button className="journey-start" onClick={() => openLesson(continueLetter)}>Weiter mit {continueLetter.upper} <ArrowIcon /></button></div><div className="journey-letter"><img className="journey-fox-hero" src="/images/wortwelt-fox-hero.png" alt="WortWelt Fuchs mit Lernbuch" /></div></section><section className="learning-glance" aria-label="Dein Lernweg"><div className="learning-glance-icon" aria-hidden="true">✦</div><div><strong>Dein Weg heute</strong><p>{progress.learned.length} von {germanLetters.length} Buchstaben entdeckt</p><div className="home-progress-track" aria-label={`${learnedPercent}% deines Buchstabenwegs geschafft`}><i style={{ width: `${learnedPercent}%` }} /></div></div><button className="learning-glance-link" onClick={() => setScreen('progress')}>Fortschritt <ArrowIcon /></button></section><section className="worlds-section" aria-labelledby="worlds-heading"><div className="home-section-intro"><small>DEINE WORTWELT</small><h2 id="worlds-heading">Vier Wege zum Deutsch</h2><p>Wähle einen Bereich aus. Alles bleibt übersichtlich und ist mit einem Tipp erreichbar.</p></div><div className="home-primary-grid world-dashboard-grid"><MenuCard icon="🔤" title="Buchstaben lernen" text="Schritt für Schritt durch das Alphabet" kind="learn" art="/images/wortwelt-fox-alphabet.png" onClick={openAlphabet} /><MenuCard icon="🎮" title="Spiele & Abenteuer" text="Hören, zählen, merken und entdecken" kind="adventure" art="/images/wortwelt-fox-games.png" onClick={() => setScreen('adventure')} /><MenuCard icon="📚" title="Lesen & Geschichten" text="Geschichten, Märchen und eigene Bücher" kind="reading" art="/images/wortwelt-fox-stories.png" onClick={() => setScreen('read')} /><MenuCard icon="🔒" title="Für Eltern" text="Fortschritt, Profile und Premium" kind="parent" onClick={() => setScreen('parent')} /></div></section><section className="quick-paths" aria-label="Schnelle Lernideen"><button onClick={() => setScreen('daily')}><span aria-hidden="true">☀️</span><strong>Tägliche Herausforderung</strong><small>Drei kurze Ideen für heute</small><span className="quick-arrow"><ArrowIcon /></span></button><button onClick={() => setScreen('adaptive')}><span aria-hidden="true">✨</span><strong>Meine nächste Lektion</strong><small>Genau passend zu deinem Weg</small><span className="quick-arrow"><ArrowIcon /></span></button></section><details className="more-areas"><summary>Mehr entdecken <span>Alle Lernideen</span></summary><div className="more-grid"><MenuCard icon="✍️" title="Schreiben" text="Mit dem Finger nachzeichnen" kind="write" onClick={() => openWriting(continueLetter)} /><MenuCard icon="🎨" title="Malwelt" text="Bilder und Buchstaben malen" kind="coloring" onClick={() => setScreen('coloring')} /><MenuCard icon="🎮" title="Spiele" text="Hören, Memory, Wörter bauen" kind="games" onClick={() => setScreen('games')} /><MenuCard icon="❓" title="Quiz" text="Wörter und Bilder erkennen" kind="quiz" onClick={() => setScreen('quiz')} /><MenuCard icon="🔢" title="Zählen bis 100" text="Mengen und Zahlen entdecken" kind="numbers" onClick={() => setScreen('count')} /><MenuCard icon="📖" title="Meine Geschichten" text="Eigene Bücher erfinden" kind="my-stories" onClick={() => setScreen('my-stories')} /><MenuCard icon="⭐" title="Mein Fortschritt" text="Sterne und Lernweg" kind="progress" onClick={() => setScreen('progress')} /></div></details></main></div>;
   }
 
-  if (screen === 'parent') return parentUnlocked ? <ParentScreen progress={progress} update={update} onBack={() => setScreen('home')} onPremiumChange={setPremiumAccess} /> : <ParentGate onBack={() => setScreen('home')} onOpen={() => setParentUnlocked(true)} />;
+  if (screen === 'parent') return parentUnlocked ? <ParentScreen progress={progress} update={update} onBack={() => setScreen('home')} subscription={subscriptionManager} /> : <ParentGate onBack={() => setScreen('home')} onOpen={() => setParentUnlocked(true)} />;
   if (screen === 'progress') return <div className={`wortwelt-app ${appearance}`}><Header title="Mein Fortschritt" stars={progress.stars} onBack={() => setScreen('home')} /><main className="wortwelt-progress"><section><span>⭐</span><strong>{progress.stars}</strong><small>Sterne gesammelt</small></section><section><span>🔤</span><strong>{learnedCount}/30</strong><small>Buchstaben gelernt</small></section><section><span>🔢</span><strong>{progress.counted.length}/101</strong><small>Zahlen gezählt</small></section><section><span>📚</span><strong>{progress.storiesRead.length}/{READING_STORIES.length}</strong><small>Geschichten verstanden</small></section><section><span>🎨</span><strong>{progress.colorings.length}</strong><small>Bilder gespeichert</small></section><section className="progress-wide"><strong>{completion}%</strong><div><i style={{ width: `${completion}%` }} /></div><small>Dein Lernweg</small></section></main></div>;
 
   return <div className={`wortwelt-app ${appearance}`}><Header title="Hallo, kleine Entdecker!" stars={progress.stars} /><section className="hero wortwelt-hero"><div><span className="eyebrow">DEUTSCH LERNEN MIT SPASS</span><h2>Entdecke deine<br />neue WortWelt!</h2></div><div className="hero-art" aria-hidden="true">🦊<span>A</span></div></section><main className="menu-grid"><button className="menu-card menu-daily" onClick={() => setScreen('daily')}><span className="menu-icon">☀️</span><span><strong>Tägliche Herausforderung</strong><small>Drei kleine Aufgaben</small></span><b>›</b></button><button className="menu-card menu-adventure" onClick={() => setScreen('adventure')}><span className="menu-icon">🗺️</span><span><strong>Abenteuer</strong><small>Vier Lerninseln entdecken</small></span><b>›</b></button><button className="menu-card menu-learn" onClick={() => setScreen('alphabet')}><span className="menu-icon">🔤</span><span><strong>Buchstaben lernen</strong><small>Sehen, hören und merken</small></span><b>›</b></button><button className="menu-card menu-write" onClick={() => { setSelected(germanLetters[0]); setScreen('write'); }}><span className="menu-icon">✍️</span><span><strong>Schreiben</strong><small>Mit dem Finger nachzeichnen</small></span><b>›</b></button><button className="menu-card menu-coloring" onClick={() => setScreen('coloring')}><span className="menu-icon">🎨</span><span><strong>Malwelt</strong><small>Bilder und Buchstaben malen</small></span><b>›</b></button><button className="menu-card menu-games" onClick={() => setScreen('games')}><span className="menu-icon">🎮</span><span><strong>Spiele</strong><small>Hören, Memory, Wörter bauen</small></span><b>›</b></button><button className="menu-card menu-quiz" onClick={() => setScreen('quiz')}><span className="menu-icon">❓</span><span><strong>Quiz</strong><small>Wörter und Bilder erkennen</small></span><b>›</b></button><button className="menu-card menu-numbers" onClick={() => setScreen('count')}><span className="menu-icon">🔢</span><span><strong>Zählen bis 100</strong><small>Mengen und Zahlen entdecken</small></span><b>›</b></button><button className="menu-card menu-reading" onClick={() => setScreen('read')}><span className="menu-icon">📚</span><span><strong>Lesen & Geschichten</strong><small>Zwölf Geschichten verstehen</small></span><b>›</b></button><button className="menu-card menu-fairy-tales" onClick={() => setScreen('read')}><span className="menu-icon">🌙</span><span><strong>Geschichtenwelt</strong><small>Vorlesen und Satz für Satz hören</small></span><b>›</b></button><button className="menu-card menu-progress" onClick={() => setScreen('progress')}><span className="menu-icon">⭐</span><span><strong>Mein Fortschritt</strong><small>Sterne und Lernweg</small></span><b>›</b></button><button className="menu-card menu-parent" onClick={() => setScreen('parent')}><span className="menu-icon">🔒</span><span><strong>Für Eltern</strong><small>Profile, Schutz und Ansicht</small></span><b>›</b></button></main></div>;
