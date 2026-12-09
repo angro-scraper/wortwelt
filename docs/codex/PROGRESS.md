@@ -1967,3 +1967,28 @@
 - Read-only Node audit svih sedam HTML ruta — 7/7 ima oba zvanična store URL-a.
 - Nije menjan produkcioni sadržaj. Preostali organski problemi su u store
   metapodacima, ne u CTA na lokalnim vodičima; produkcioni deploy nije potvrđen.
+
+## 2026-12-10 — audit pouzdanosti statusa pretplate
+
+- Potvrđen je instalirani `cordova-plugin-purchase@13.18.0`. WortWelt poziva
+  `transaction.verify()`, ali `src/services/subscriptions.ts` ne podešava
+  `CdvPurchase.store.validator`.
+- Sam plugin u ovoj konfiguraciji koristi fallback koji „for backward
+  compatibility” smatra lokalni receipt verified i koristi `localReceipts`.
+  To nije server provera Apple/Google potpisa, isteka, obnove ni otkazivanja.
+  Zato UI status `verified` trenutno dokazuje lokalno potvrđeno vlasništvo prema
+  adapteru, ali nije nezavisan dokaz 500 aktivnih plaćenih pretplata.
+- `render.yaml` definiše samo Render Static Site bez validacionog API-ja.
+  Robusna server-side validacija zahteva novi backend ili odabranog provajdera
+  (npr. Iaptic), pripadajuću bezbednu konfiguraciju i proveru privatnosti
+  receipt podataka. Ne uvoditi servis, cenu ili produkcionu tajnu bez vlasničke
+  odluke.
+- Dokaz iz koda/paketa: `npm list cordova-plugin-purchase --depth=0` vraća
+  13.18.0; pregled `www/store.js` linije sa `if (!this.controller.validator)`
+  potvrđuje fallback; `rg "store.validator" src/services/subscriptions.ts`
+  ne nalazi konfiguraciju. Zvanična dokumentacija objašnjava potrebu validatora:
+  https://purchase.cordova.fovea.cc/introduction#key-concepts-v13
+  i https://purchase.cordova.fovea.cc/setup/setup-appstore#7-recommended-setup-receipt-validation-service.
+- Ovaj nalaz ne dokazuje da test-kupovina ne može uspeti; realne Play/Apple
+  transakcije i dalje zahtevaju prijavljen store test nalog i moraju se testirati
+  na build-u pre zaključka o naplati.
