@@ -2056,3 +2056,14 @@
   kupovinu/obnovu. Potrebni su test nalozi i živi Android/iOS testovi; za
   server-side validaciju i dalje nedostaje vlasnička odluka o backend-u ili
   provajderu.
+- Native priprema: `npm run cap:sync` prošao je product-ID guard i sinhronizovao
+  `cordova-plugin-purchase@13.18.0` u Android/iOS omote. Android
+  `gradlew assembleDebug --no-daemon --console=plain` uspeo je za 88 taskova;
+  kandidat je `android/app/build/outputs/apk/debug/app-debug.apk` (debug, nije
+  upload-potpisani release). Gradle je prijavio upozorenje da AGP 8.7.2 nije
+  testiran za compileSdk 36, iako je build uspešan.
+- Runtime provera nije moguća u ovom okruženju: `adb devices` dvaput je završio
+  sa `could not read ok from ADB Server` / `failed to start daemon`, pa nema
+  instalacije ni Test Play purchase toka. iOS sync je uspeo, ali prijavio je da
+  na Windowsu nisu dostupni CocoaPods ni `xcodebuild`; nema iOS build-a ili
+  StoreKit sandbox transakcije.
