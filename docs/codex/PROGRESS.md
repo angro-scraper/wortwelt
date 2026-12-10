@@ -2116,11 +2116,20 @@
 - Ni Play Billing checkout ni trial/restore/renewal nisu izvršeni. Sledeći
   dokaz zahteva otvaranje roditeljske Premium stranice i test track build sa
   aktivnim test nalogom; finalna naplata se neće potvrđivati bez test naloga.
-- Pokušao sam izolovani QA izlaz `android/app/build-qa` da sačuvam postojeći
-  APK. Gradle stigao do `validateSigningDebug`, ali nije mogao da napravi debug
-  keystore u podrazumevanoj `C:\Users\49162\.android` putanji koja nije
-  upisiva. Privremeni init script je uklonjen; nisam menjao `build.gradle`,
-  postojeći debug keystore ni potpisni materijal.
+- Prvi pokušaj izolovanog izlaza `android/app/build-qa` stao je jer Android
+  Gradle nije mogao da piše debug keystore u podrazumevanu
+  `C:\Users\49162\.android` putanju. Da ne diram tu putanju niti postojeći APK,
+  napravljen je zaseban QA-only debug keystore u već postojećem
+  `.gradle-home` cache-u i privremeni Gradle init script koji preusmerava debug
+  potpisivanje/izlaz. Script je uklonjen po završetku; nijedan release/upload
+  ključ nije korišćen.
+- Drugi `assembleDebug` pokušaj je uspeo (88 taskova) i napravio
+  `android/app/build-qa/outputs/apk/debug/app-debug.apk`, versionCode 7 / 1.4.
+  APK je instaliran u emulator i `MainActivity` se pokrenula. Čitanje pakovanog
+  JS asset-a potvrdilo je da sadrži `de.wortwelt.app.premium.monthly` i native
+  commerce guard `isNativePlatform()&&!0` (Vite commerce flag uključен).
+- Ovo je dokaz za lokalno upakovan product ID i build flag, ne za dostupnost
+  proizvoda u Play test nalogu niti za checkout/trial/restore/renewal.
 
 ## 2026-12-10 — trenutna javna prodavnica i organska indeksacija
 
