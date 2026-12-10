@@ -2224,3 +2224,27 @@
   `docs/codex/ORGANIC_GROWTH_PLAN.md`. To je priprema, ne pokrenuta kampanja.
   Cilj od 10.000 korisnika / 500 pretplatnika i dalje nema pouzdano početno
   merenje; Play oznaka `1+` nije stvarna baza za poređenje.
+
+## 2026-12-10 — proverena release prepreka za billing
+
+- Apple javni listing prikazuje 1.2, a Xcode projekat je podešen na
+  `MARKETING_VERSION=1.2` i `CURRENT_PROJECT_VERSION=7`. Kodna ispravka billing
+  race-a je u commit-u `5ce139d` od 10. decembra, posle poslednjeg javnog Apple
+  listinga 1.2 od 25. oktobra; nema dokaza da je ispravka u javnom iOS buildu.
+- Android Play javni listing je poslednji put ažuriran 25. oktobra, pre billing
+  race ispravke. Lokalni projekat ima `versionCode 7` / `versionName 1.4`, ali
+  to samo po sebi nije upload niti Play release.
+- GitHub AAB workflow je samo `workflow_dispatch` i zahteva četiri
+  `WORTWELT_UPLOAD_*` secrets; vrednosti nisu čitane. Nije nađen dispatch alat
+  u dostupnim GitHub konektorima. Codemagic iOS workflow prati drugu,
+  istorijsku granu (`codex/autonomous-stabilization/wortwelt-subscription-links-20260913`),
+  dok promena `5ce139d` nema GitHub `push` workflow run. Codemagic upload ne
+  submituje automatski u javni App Store (`submit_to_app_store: false`).
+- Android QA AVD `WortWelt_QA_PlayStore` je lokalno definisan, ali
+  `emulator -accel-check` prijavljuje da hardverska akceleracija nije dostupna;
+  konfiguracija takođe kaže `PlayStore.enabled=no`. Zato ovaj AVD ne može da
+  dokaže Play Billing. Nije menjan Windows feature, Android nalog ni AVD.
+- Zaključak: testovi potvrđuju lokalnu logiku, ali nijedna stvarna prodavnica
+  još nije testirana sa aktuelnim binary-jem. Sledeći stvarni dokaz traži novi
+  potpisani i objavljeni test build, funkcionalan Play Store AVD/uređaj sa
+  licenciranim testerom i Apple Sandbox/TestFlight testerom.
