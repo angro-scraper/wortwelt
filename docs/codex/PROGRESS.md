@@ -2204,3 +2204,23 @@
   server validator-a i oslanja se na lokalne račune, što plugin dokumentacija
   označava kao ograničeno u test okruženjima; nije uveden third-party receipt
   servis ni slanje podataka.
+
+## 2026-12-10 — provera prodavnica i rast
+
+- Ponovljena provera javnih listinga: Google Play prikazuje `1+ Downloads`,
+  update 25.10.2026. i zastarelu tvrdnju o govornoj vežbi; Apple DE prikazuje
+  verziju 1.2, IAP 3,99 €, 7-dnevnu probu u opisu, ali jezik listinga je
+  `English`. Javna strana ne dokazuje kupovinu, aktivne korisnike ni pretplate.
+- Metricool `getBrandSettings` vraća da nijedna društvena mreža nije povezana;
+  zato objave nisu zakazane niti objavljene. Povezivanje zvaničnog naloga traži
+  vlasničku radnju: https://app.metricool.com/brands/connections?blogId=8418663.
+- `adb devices -l` nije vratio rezultat u roku čekanja i prekinut je; Android
+  emulator/UI naplata nisu potvrđeni u ovoj proveri. Nije izvršena kupovina,
+  restore ili roditeljski PIN.
+- `npm test -- --reporter=dot`: 18 fajlova / 126 testova prolazi;
+  `npm run typecheck` prolazi; `npm run build` prolazi, uključujući organski
+  build check sa 8 sitemap URL-ova.
+- Napravljena je neobjavljena 30-dnevna strategija i šest nemačkih nacrta u
+  `docs/codex/ORGANIC_GROWTH_PLAN.md`. To je priprema, ne pokrenuta kampanja.
+  Cilj od 10.000 korisnika / 500 pretplatnika i dalje nema pouzdano početno
+  merenje; Play oznaka `1+` nije stvarna baza za poređenje.
