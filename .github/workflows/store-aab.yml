@@ -1,0 +1,60 @@
+name: WortWelt Google Play AAB
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-store:
+    runs-on: ubuntu-latest
+    env:
+      VITE_COMMERCE_ENABLED: "true"
+      VITE_STORE_SAFE_CONTENT: "true"
+      WORTWELT_UPLOAD_KEYSTORE: ${{ github.workspace }}/wortwelt-upload.jks
+      WORTWELT_KEYSTORE_PASSWORD: ${{ secrets.WORTWELT_UPLOAD_KEYSTORE_PASSWORD }}
+      WORTWELT_UPLOAD_KEY_ALIAS: ${{ secrets.WORTWELT_UPLOAD_KEY_ALIAS }}
+      WORTWELT_UPLOAD_KEY_PASSWORD: ${{ secrets.WORTWELT_UPLOAD_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Proveri potrebne tajne
+        env:
+          KEYSTORE_BASE64: ${{ secrets.WORTWELT_UPLOAD_KEYSTORE_BASE64 }}
+        shell: bash
+        run: |
+          test -n "$KEYSTORE_BASE64"
+          test -n "$WORTWELT_KEYSTORE_PASSWORD"
+          test -n "$WORTWELT_UPLOAD_KEY_ALIAS"
+          test -n "$WORTWELT_UPLOAD_KEY_PASSWORD"
+      - name: Pripremi upload ključ
+        env:
+          KEYSTORE_BASE64: ${{ secrets.WORTWELT_UPLOAD_KEYSTORE_BASE64 }}
+        shell: bash
+        run: printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$WORTWELT_UPLOAD_KEYSTORE"
+      - name: Pripremi Gradle potpisivanje
+        shell: bash
+        run: |
+          printf 'storeFile=../wortwelt-upload.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$WORTWELT_KEYSTORE_PASSWORD" "$WORTWELT_UPLOAD_KEY_ALIAS" "$WORTWELT_UPLOAD_KEY_PASSWORD" \
+            > android/keystore.properties
+      - run: npm ci
+      - run: npm test -- --run
+      - run: npm run cap:sync
+      - run: chmod +x android/gradlew
+      - name: Napravi potpisani AAB
+        run: ./gradlew bundleRelease
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WortWelt-Google-Play-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error

@@ -2068,6 +2068,32 @@
   na Windowsu nisu dostupni CocoaPods ni `xcodebuild`; nema iOS build-a ili
   StoreKit sandbox transakcije.
 
+## 2026-12-10 — ispravka Android store-build workflow-a
+
+- Dodata je test-first regresija za Play AAB workflow: prvo je padala jer je
+  artefakt bio pogrešno imenovan za Slovolov, YAML poravnanje artefakta nije
+  bilo ispravno, a Gradle signing properties nisu bile pripremljene u CI koraku.
+- Workflow je sada izdvojen pod WortWelt nazivom, koristi zasebna imena
+  `WORTWELT_*` za signing secrets i formira privremeni Gradle signing fajl na
+  GitHub runner-u. Ne čita niti koristi Slovolov signing secrets.
+- Test je dodat u Vitest allowlist. Provera: `npm test` — 18 fajlova / 124 testa
+  prošla; `npm run typecheck` prošao; `npm run build` i organski guard prošli
+  (8 sitemap URL-ova); PyYAML parsiranje workflow-a prošlo; `git diff --check`
+  prolazi.
+- Potpisani AAB nije napravljen i workflow nije pokrenut: zasebna WortWelt
+  signing secrets još nisu potvrđena. Android emulator purchase tok i dalje
+  blokira ADB daemon; iOS StoreKit test i dalje zahteva macOS/Xcode i Sandbox
+  tester. Ovo nije dokaz da checkout ili obnova rade.
+- Bezbednosna napomena vlasniku: tokom dijagnostike je slučajno ispisan sadržaj
+  lokalne Android signing konfiguracije u izlaz sesije. Tajne nisu zabeležene u
+  repozitorijum niti u ovaj izveštaj; vlasnik treba da zameni/rotira WortWelt
+  upload credential pre sledećeg potpisanog store build-a.
+- Javni Google Play listing je ponovo potvrdio `1+ Downloads` i zastarelu tvrdnju
+  o „local speaking exercise”, koja nije u aktuelnoj aplikaciji. Apple DE listing
+  je i dalje verzija 1.2 sa 3,99 € mesečno, 7-dnevnim probnim periodom u opisu
+  i pogrešno prikazanim jezikom `EN Englisch`. To su prioriteti za vlasničke
+  konzole; nisam menjao javne metapodatke.
+
 ## 2026-12-10 — trenutna javna prodavnica i organska indeksacija
 
 - Javni Google Play crawl u izabranom US-English storefront-u i dalje prikazuje

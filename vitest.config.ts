@@ -20,6 +20,7 @@ export default defineConfig({
       'src/components/TracePad.test.ts',
       'src/codemagic.wortwelt.test.ts',
       'src/androidReleaseSigning.test.ts',
+      'src/config/commerce.test.ts',
       'src/storeMetadata.test.ts',
       'src/organicMetadata.test.ts',
       'src/organicBuild.test.ts',
