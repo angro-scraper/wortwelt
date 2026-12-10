@@ -2094,6 +2094,29 @@
   i pogrešno prikazanim jezikom `EN Englisch`. To su prioriteti za vlasničke
   konzole; nisam menjao javne metapodatke.
 
+## 2026-12-10 — nastavak lokalnog Android billing QA
+
+- Android QA uputstvo je pročitano pre interakcije. ADB običnog procesa opet nije
+  mogao da pokrene daemon; odobreni lokalni ADB poziv otkrio je emulator
+  `emulator-5554` sa Android 15 i instaliranim Play Store-om.
+- Paket `de.wortwelt.app` u emulatoru nije postojao. Postojeći debug APK
+  `versionCode 7` / `versionName 1.4` instaliran je bez izmene ili brisanja
+  artefakta, a `de.wortwelt.app/.MainActivity` se pokrenula. Očitani su samo
+  procesni Capacitor logovi sa lokalnim slikama; oni ne sadrže dokaz o naplati.
+- Test-first build pokušao je da generiše sveže debug izdanje nakon
+  `npm run cap:sync`; sync je prošao i potvrdio `cordova-plugin-purchase@13.18.0`,
+  ali Gradle nije mogao da zameni postojeći `app-debug.apk` (pakovanje prijavilo
+  da target nije upisiv). Artefakt je ostavljen netaknut. Privremeni build je
+  koristio već postojeći `.gradle-home` cache jer je podrazumevana korisnička
+  Gradle putanja odbila pristup.
+- Android UI stablo prikazuje samo jedan nepristupačan WebView čvor, pa se
+  koordinate roditeljskih kontrola ne mogu bezbedno izvesti iz UI stabla.
+  Vlasniku je zatraženo odobrenje da se unese kapija 7 samo za pregled Premium
+  ponude, bez pokretanja kupovine; do potvrde se kapija ne zaobilazi.
+- Ni Play Billing checkout ni trial/restore/renewal nisu izvršeni. Sledeći
+  dokaz zahteva otvaranje roditeljske Premium stranice i test track build sa
+  aktivnim test nalogom; finalna naplata se neće potvrđivati bez test naloga.
+
 ## 2026-12-10 — trenutna javna prodavnica i organska indeksacija
 
 - Javni Google Play crawl u izabranom US-English storefront-u i dalje prikazuje
