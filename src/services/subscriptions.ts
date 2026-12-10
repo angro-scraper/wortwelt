@@ -133,8 +133,29 @@ function nativeGateway(): SubscriptionGateway {
   const store = CdvPurchase.store;
   let registered = false;
   let initialized = false;
+  let receiptsLoaded = false;
+  let resolveReceiptsLoaded!: () => void;
+  const receiptsReadiness = new Promise<void>((resolve) => { resolveReceiptsLoaded = resolve; });
+  store.when().receiptsReady(() => {
+    receiptsLoaded = true;
+    resolveReceiptsLoaded();
+  });
   const product = () => store.get(WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID, platform);
   const owns = () => store.owned({ id: WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID, platform });
+  const waitForReceiptsLoaded = () => {
+    if (receiptsLoaded) return Promise.resolve(true);
+    return new Promise<boolean>((resolve) => {
+      let settled = false;
+      const finish = (ready: boolean) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeout);
+        resolve(ready);
+      };
+      const timeout = setTimeout(() => finish(false), 10_000);
+      void receiptsReadiness.then(() => finish(true));
+    });
+  };
   const waitForOwnership = () => waitForStoreOwnership(owns, (onReceiptUpdated) => {
     const listener = () => onReceiptUpdated();
     store.when().receiptUpdated(listener);
@@ -155,6 +176,9 @@ function nativeGateway(): SubscriptionGateway {
     }
     const errors = initialized ? (await refresh(), []) : await store.initialize([platform]);
     initialized = true;
+    if (!(await waitForReceiptsLoaded())) {
+      return { available: false, owned: false, reason: 'Prodavnica još učitava prethodne kupovine. Pokušaj ponovo za trenutak.' };
+    }
     const error = errors.find((entry) => entry.productId === WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID || entry.platform === platform);
     return purchaseOfferFromProduct(product(), owns(), error?.message, platform === CdvPurchase.Platform.GOOGLE_PLAY);
   };

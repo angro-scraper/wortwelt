@@ -2182,3 +2182,25 @@
   pretplate i korisnici ostaju nepoznati.
 - Izmene listinga su priprema; nisu menjani konzolni listingi, objave,
   Store kanali ni tuđi nalozi.
+
+## 2026-12-10 — native billing race
+
+- Pregled instaliranog `cordova-plugin-purchase@13.18.0` pokazao je da je
+  `store.initialize()` odvojen od jednokratnog `receiptsReady` događaja koji
+  javlja da su lokalni računi prodavnice učitani. Stari kod je pozivao
+  `store.owned()` pre čekanja na taj događaj; regresioni test je to reprodukovao
+  (owned pozvan prerano).
+- Native gateway sada registruje `receiptsReady` pre init-a i čeka do 10 sekundi
+  pre nego što izračuna postojeće Premium vlasništvo. Ako prodavnica ne javi
+  spremnost, ponuda ostaje nedostupna uz poruku za ponovni pokušaj — Premium se
+  ne otključava na osnovu nepotpunog stanja. Kasniji retry može uhvatiti isti
+  readiness signal.
+- Provera posle ispravke: pretplatni test 15/15; ceo paket 18 fajlova / 126
+  testova; `npm run typecheck`; `npm run build`; organski build verifikator 8/8
+  URL-ova — sve prolazi.
+- Ovo je statički i testni dokaz race ispravke, ne dokaz transakcije u stvarnom
+  Play Store-u ili Apple sandbox-u. Release binary mora da sadrži ovu izmenu;
+  Play license tester i TestFlight test su i dalje potrebni. Plugin radi bez
+  server validator-a i oslanja se na lokalne račune, što plugin dokumentacija
+  označava kao ograničeno u test okruženjima; nije uveden third-party receipt
+  servis ni slanje podataka.

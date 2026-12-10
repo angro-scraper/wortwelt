@@ -174,11 +174,13 @@ type NativeStoreFixture = {
   ownership: { active: boolean };
   paidOffer: Record<string, any>;
   trialOffer: Record<string, any>;
+  triggerReceiptsReady(): void;
 };
 
 function nativeStoreFixture(): NativeStoreFixture {
   const ownership = { active: false };
   const receiptListeners = new Set<() => void>();
+  const receiptsReadyListeners = new Set<() => void>();
   const paidOffer = {
     id: 'premium-monthly',
     pricingPhases: [{ price: '3,99 €', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }]
@@ -198,12 +200,16 @@ function nativeStoreFixture(): NativeStoreFixture {
   const when = {
     approved: vi.fn(),
     verified: vi.fn(),
-    receiptUpdated: vi.fn((listener: () => void) => receiptListeners.add(listener))
+    receiptUpdated: vi.fn((listener: () => void) => receiptListeners.add(listener)),
+    receiptsReady: vi.fn((listener: () => void) => receiptsReadyListeners.add(listener))
   };
   const store = {
     minTimeBetweenUpdates: 30_000,
     register: vi.fn(),
-    initialize: vi.fn().mockResolvedValue([]),
+    initialize: vi.fn().mockImplementation(async () => {
+      for (const listener of receiptsReadyListeners) listener();
+      return [];
+    }),
     when: vi.fn(() => when),
     get: vi.fn(() => product),
     owned: vi.fn(() => ownership.active),
@@ -226,6 +232,9 @@ function nativeStoreFixture(): NativeStoreFixture {
     ownership,
     paidOffer,
     trialOffer,
+    triggerReceiptsReady: () => {
+      for (const listener of receiptsReadyListeners) listener();
+    },
     sdk: {
       Platform: { GOOGLE_PLAY: 'google-play', APPLE_APPSTORE: 'apple-appstore' },
       ProductType: { PAID_SUBSCRIPTION: 'paid-subscription' },
@@ -247,6 +256,26 @@ describe('WortWelt native subscription gateway', () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
+  });
+
+  it('sačekuje učitavanje native računa pre nego što izračuna postojeće vlasništvo', async () => {
+    nativeMocks.platform = 'android';
+    fixture.store.initialize.mockResolvedValue([]);
+    const gateway = createDefaultSubscriptionGateway();
+
+    let completed = false;
+    const initialization = gateway.initialize().then((offer) => {
+      completed = true;
+      return offer;
+    });
+    await Promise.resolve();
+
+    expect(fixture.store.owned).not.toHaveBeenCalled();
+    expect(completed).toBe(false);
+
+    fixture.triggerReceiptsReady();
+    await expect(initialization).resolves.toMatchObject({ available: true, owned: false });
+    expect(fixture.store.owned).toHaveBeenCalledOnce();
   });
 
   it('registruje i naručuje Google Play pretplatu sa dostupnom sedmodnevnom probom', async () => {
