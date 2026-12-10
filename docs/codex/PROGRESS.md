@@ -2261,3 +2261,7 @@
 - Sledeći dozvoljeni korak je push samo ove grane da Codemagic pokuša upload
   novog build-a u App Store Connect/TestFlight. Javno slanje na App Review nije
   uključeno; TestFlight sandbox transakcija i dalje zahteva tester/uređaj.
+- Push je uspeo: lokalni `HEAD` i GitHub `origin/codex/wortwelt-render-release-20261206`
+  su na `6f1b75b`. Konfiguracija sada odgovara grani, ali trenutno nemam
+  Codemagic build-status konektor; bez pregleda build dashboard-a ne tvrdim da
+  je cloud build počeo, uspeo ili stigao u TestFlight.
