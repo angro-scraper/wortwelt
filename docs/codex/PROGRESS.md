@@ -2087,3 +2087,11 @@
   https://apps.apple.com/de/app/wortwelt/id6799439071,
   https://wortwelt.onrender.com/support i
   https://wortwelt.onrender.com/privacy/ (pregled 2026-12-10).
+- GitHub branch `codex/wortwelt-render-release-20261206` je ažuriran do commit-a
+  `058cc8e`. GitHub connector ne vidi workflow run-ove (`event=push`) niti
+  combined status checks za commit. `codemagic.yaml` filtrira iOS workflow na
+  drugu granu `codex/autonomous-stabilization/wortwelt-subscription-links-20260913`,
+  pa ovaj push nije proizveo iOS build. Nema ni Render konektora kojim bih
+  potvrdio automatsku javnu objavu ove grane; javni listing i dalje prikazuje
+  staru verziju. Ne menjati Codemagic/ASC/Play konfiguraciju bez narednog
+  potvrđenog koraka vlasnika.
