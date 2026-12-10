@@ -2116,6 +2116,11 @@
 - Ni Play Billing checkout ni trial/restore/renewal nisu izvršeni. Sledeći
   dokaz zahteva otvaranje roditeljske Premium stranice i test track build sa
   aktivnim test nalogom; finalna naplata se neće potvrđivati bez test naloga.
+- Pokušao sam izolovani QA izlaz `android/app/build-qa` da sačuvam postojeći
+  APK. Gradle stigao do `validateSigningDebug`, ali nije mogao da napravi debug
+  keystore u podrazumevanoj `C:\Users\49162\.android` putanji koja nije
+  upisiva. Privremeni init script je uklonjen; nisam menjao `build.gradle`,
+  postojeći debug keystore ni potpisni materijal.
 
 ## 2026-12-10 — trenutna javna prodavnica i organska indeksacija
 
