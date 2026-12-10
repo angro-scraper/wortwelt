@@ -9,7 +9,11 @@ const metadataFiles = [
   'store-listing/google-play/de-DE/title.txt',
   'store-listing/google-play/de-DE/short-description.txt',
   'store-listing/google-play/de-DE/full-description.txt',
-  'store-listing/google-play/de-DE/release-notes-1.1.txt'
+  'store-listing/google-play/de-DE/release-notes-1.1.txt',
+  'store-listing/google-play/en-US/title.txt',
+  'store-listing/google-play/en-US/short-description.txt',
+  'store-listing/google-play/en-US/full-description.txt',
+  'store-listing/google-play/en-US/release-notes.txt'
 ];
 
 describe('WortWelt prodavnički metapodaci', () => {
@@ -28,6 +32,22 @@ describe('WortWelt prodavnički metapodaci', () => {
       expect(metadata).toMatch(/kündig/i);
       expect(metadata).toMatch(/keine Werbung/i);
     }
+  });
+
+  it('Google Play en-US lokalizacija je potpuna, tačna i u okviru listing limita', () => {
+    const title = readFileSync('store-listing/google-play/en-US/title.txt', 'utf8').trim();
+    const shortDescription = readFileSync('store-listing/google-play/en-US/short-description.txt', 'utf8').trim();
+    const description = readFileSync('store-listing/google-play/en-US/full-description.txt', 'utf8');
+    const releaseNotes = readFileSync('store-listing/google-play/en-US/release-notes.txt', 'utf8').trim();
+
+    expect([...title].length).toBeLessThanOrEqual(30);
+    expect([...shortDescription].length).toBeLessThanOrEqual(80);
+    expect(description.length).toBeLessThanOrEqual(4000);
+    expect(description).toMatch(/no tracking or microphone access is requested/i);
+    expect(description).not.toMatch(/speaking exercise|speech recognition/i);
+    expect(description).toContain('https://wortwelt.onrender.com/privacy');
+    expect(description).toContain('https://wortwelt.onrender.com/support');
+    expect(releaseNotes.length).toBeGreaterThan(10);
   });
 
   it('ima čitljiv iPhone snimak Premium ekrana za Apple pregled', () => {

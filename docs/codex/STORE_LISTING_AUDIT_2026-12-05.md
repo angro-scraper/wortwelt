@@ -93,3 +93,20 @@ proverom. Ne tvrdimo da je tekst ispravljen dok se listing javno ne osveži.
   checkout. `1+` nije merilo cilja 10.000 korisnika.
 - Provereno: https://play.google.com/store/apps/details?id=de.wortwelt.app&hl=de
   i https://apps.apple.com/de/app/wortwelt/id6799439071.
+
+## Live re-check — 10. decembar 2026.
+
+- Javni Google Play prikaz u US-English storefront-u i dalje sadrži tvrdnju
+  „A local speaking exercise is only available after parental approval”. To je
+  neistinito za trenutnu aplikaciju i u suprotnosti je sa izjavom da se podaci
+  ne prikupljaju. Dodata je odvojena, potpuna `en-US` lokalizacija kao lokalni
+  predlog, nije poslata u konzolu.
+- Javni Apple DE prikaz i dalje označava jezik kao `EN Englisch`, iako su opis i
+  funkcije nemački. Potrebna je promena primarnog jezika/listing lokalizacije u
+  App Store Connect-u i nova javna provera nakon obrade.
+- Javni Play prikaz je `1+ Downloads`; to je prag prikaza, ne broj korisnika.
+  Apple navodi da nema dovoljno ocena za pregled. Aktivni korisnici i plaćene
+  pretplate ostaju nepoznati; listing ne dokazuje kupovinu.
+- Izvor: https://play.google.com/store/apps/details?id=de.wortwelt.app i
+  https://apps.apple.com/de/app/wortwelt/id6799439071 (javno provereno
+  10.12.2026).

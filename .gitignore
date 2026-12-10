@@ -12,6 +12,8 @@ store-listing/*
 /store-listing/google-play/*
 !/store-listing/google-play/de-DE/
 !/store-listing/google-play/de-DE/**
+!/store-listing/google-play/en-US/
+!/store-listing/google-play/en-US/**
 !/store-listing/wortwelt-iphone-premium-review.png
 RELEASE_NOTES_2.1.0.md
 /scripts/*

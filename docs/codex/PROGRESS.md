@@ -2158,3 +2158,27 @@
   potvrdio automatsku javnu objavu ove grane; javni listing i dalje prikazuje
   staru verziju. Ne menjati Codemagic/ASC/Play konfiguraciju bez narednog
   potvrđenog koraka vlasnika.
+
+## 2026-12-10 — Store listing tačnost i organski rast
+
+- Javno provereni listingi: Google Play prikazuje `1+ Downloads` i netačnu
+  en-US tvrdnju o „local speaking exercise”; Apple DE prikazuje `EN Englisch`
+  za nemačku aplikaciju. Ovo nisu metrike aktivnih korisnika niti kupovina.
+- Napravljeni su lokalni predlozi `store-listing/google-play/en-US/` sa naslovom,
+  kratkim/punim opisom i novostima. Opis uklanja lažnu govornu vežbu, objašnjava
+  da nema WortWelt naloga/mikrofona/tracking-a i upućuje da Play prikazuje cenu,
+  probu i obnovu pre kupovine. Nije unet u Play Console niti javno objavljen.
+- Test-first: novi listing test je prvo pao zbog nepostojećeg en-US kompleta;
+  posle dodavanja sva 4 fajla relevantan test prolazi (7/7), a ceo test paket
+  prolazi (18 fajlova, 125 testova). `npm run typecheck` i `npm run build`
+  prolaze; build verifikator potvrđuje 8 sitemap URL-ova.
+- Metricool brand `8418663` je ponovo proveren i nema povezanu društvenu mrežu;
+  zato nijedna organska objava nije zakazana niti objavljena. Potreban je
+  vlasnik da poveže zvanični roditeljski kanal preko
+  https://app.metricool.com/brands/connections?blogId=8418663.
+- Pretplate ostaju nepotvrđene u stvarnom store toku: Android lokalni APK
+  pokreće se i sadrži SKU, ali Play proizvod/trial/restore nisu testirani;
+  Apple sandbox kupovina/restore/obnova takođe nisu testirani. Stvarne aktivne
+  pretplate i korisnici ostaju nepoznati.
+- Izmene listinga su priprema; nisu menjani konzolni listingi, objave,
+  Store kanali ni tuđi nalozi.
