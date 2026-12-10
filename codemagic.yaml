@@ -7,7 +7,7 @@ workflows:
       events:
         - push
       branch_patterns:
-        - pattern: codex/autonomous-stabilization/wortwelt-subscription-links-20260913
+        - pattern: codex/wortwelt-render-release-20261206
           include: true
           source: true
       cancel_previous_builds: false

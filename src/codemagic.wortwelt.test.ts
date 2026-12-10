@@ -22,9 +22,9 @@ describe('WortWelt Codemagic iOS izdanje', () => {
 
     expect(infoPlist).toContain('<key>ITSAppUsesNonExemptEncryption</key>');
     expect(infoPlist).toContain('<false/>');
-    expect(project.match(/CURRENT_PROJECT_VERSION = 7;/g)).toHaveLength(2);
-    expect(project).not.toContain('CURRENT_PROJECT_VERSION = 6;');
-    expect(project.match(/MARKETING_VERSION = 1.2;/g)).toHaveLength(2);
+    expect(project.match(/CURRENT_PROJECT_VERSION = 8;/g)).toHaveLength(2);
+    expect(project).not.toContain('CURRENT_PROJECT_VERSION = 7;');
+    expect(project.match(/MARKETING_VERSION = 1.3;/g)).toHaveLength(2);
     expect(project).toContain('IPHONEOS_DEPLOYMENT_TARGET = 15.0;');
   });
 
@@ -32,7 +32,7 @@ describe('WortWelt Codemagic iOS izdanje', () => {
     const config = readFileSync('codemagic.yaml', 'utf8');
     expect(config).toContain('triggering:');
     expect(config).toContain('- push');
-    expect(config).toContain('pattern: codex/autonomous-stabilization/wortwelt-subscription-links-20260913');
+    expect(config).toContain('pattern: codex/wortwelt-render-release-20261206');
     expect(config).toContain('submit_to_app_store: false');
     expect(config).not.toContain('cancel_previous_builds: true');
   });

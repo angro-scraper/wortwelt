@@ -2248,3 +2248,16 @@
   još nije testirana sa aktuelnim binary-jem. Sledeći stvarni dokaz traži novi
   potpisani i objavljeni test build, funkcionalan Play Store AVD/uređaj sa
   licenciranim testerom i Apple Sandbox/TestFlight testerom.
+
+## 2026-12-10 — iOS TestFlight kandidat 1.3 (priprema)
+
+- Test-first regresioni test je prvo pao jer je Codemagic slušao istorijsku
+  granu, a Xcode verzija je bila 1.2/build 7. Ažurirani su guard testovi i
+  konfiguracija na aktivnu WortWelt granu `codex/wortwelt-render-release-20261206`,
+  iOS verziju 1.3/build 8. `submit_to_app_store: false` ostaje uključeno.
+- Provera nakon ispravke: 18 test fajlova / 126 testova prolazi,
+  `npm run typecheck`, `npm run build` i organski build check (8 sitemap URL-ova)
+  prolaze. Ovo potvrđuje repo konfiguraciju, ne Codemagic cloud build.
+- Sledeći dozvoljeni korak je push samo ove grane da Codemagic pokuša upload
+  novog build-a u App Store Connect/TestFlight. Javno slanje na App Review nije
+  uključeno; TestFlight sandbox transakcija i dalje zahteva tester/uređaj.
