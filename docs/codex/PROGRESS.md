@@ -2067,3 +2067,23 @@
   instalacije ni Test Play purchase toka. iOS sync je uspeo, ali prijavio je da
   na Windowsu nisu dostupni CocoaPods ni `xcodebuild`; nema iOS build-a ili
   StoreKit sandbox transakcije.
+
+## 2026-12-10 — trenutna javna prodavnica i organska indeksacija
+
+- Javni Google Play crawl u izabranom US-English storefront-u i dalje prikazuje
+  `1+ Downloads`, update 25.10.2026. i tvrdnju „A local speaking exercise is
+  only available after parental approval”, iako aplikacija ne koristi mikrofon.
+- Javni Apple DE crawl prikazuje verziju 1.2 (25. oktobar), IAP 3,99 €, 7-dnevnu
+  probu u opisu, ali lokalizaciju jezika `EN Englisch`. To su podaci listinga,
+  ne dokaz checkout-a, instalacija ili aktivnih pretplata.
+- Javni Google upiti za `site:wortwelt.onrender.com/deutsch-lernen` i
+  `site:wortwelt.onrender.com/deutsches-alphabet` trenutno ne vraćaju rezultate.
+  Search Console property i dalje nije verifikovan; ne mogu zaključiti da li su
+  stranice indeksirane niti koliko organskih impresija/klikova dobijaju.
+- Podrška i privacy stranice su javno dostupne preko linkova Google Play listinga
+  i potvrđuju da aplikacija ne traži mikrofon. Store listing korekcije i Search
+  Console verifikacija zahtevaju vlasnički nalog/konzolu; nisu menjane.
+- Izvori: https://play.google.com/store/apps/details?id=de.wortwelt.app,
+  https://apps.apple.com/de/app/wortwelt/id6799439071,
+  https://wortwelt.onrender.com/support i
+  https://wortwelt.onrender.com/privacy/ (pregled 2026-12-10).
