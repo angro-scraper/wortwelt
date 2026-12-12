@@ -2324,3 +2324,25 @@
   teksta.
 - Dopunjen je `STORE_LISTING_AUDIT_2026-12-13.md`. Nema objava, novih naloga
   ni promene Play listinga; Metricool nema povezan kanal.
+
+## 2026-12-12 — živa provera organskog sajta i store prikaza
+
+- U prijavljenom browseru direktno je otvoreno svih 8 URL-ova iz javnog
+  `sitemap.xml`: početna stranica, roditeljski vodič i šest nemačkih vodiča.
+  Svaki je prikazao očekivani naslov i sadržaj; `robots.txt` dozvoljava crawl
+  i navodi isti sitemap. Render stranice trenutno odgovaraju.
+- Javni Google Play DE prikaz: verzija 1.3, poslednje ažuriranje 25.10.2026,
+  prag `1+ Downloads` i 2 slike. Prošireni opis i dalje netačno obećava
+  „lokalnu govornu vežbu“; u aplikaciji je nema. Lokalni nemački opis u
+  `store-listing/google-play/de-DE/full-description.txt` ne sadrži tu tvrdnju.
+- Javni App Store DE prikaz: verzija 1.2, 3 slike, nemački opis i uslovi, ali
+  polje jezika i dalje kaže English. Nema dovoljno ocena za prikaz pregleda.
+  Ovo su javni metapodaci; nisu menjani u konzolama.
+- Ponovljena lokalna provera: `npm test -- --run
+  src/organicMetadata.test.ts src/storeMetadata.test.ts` — 2 fajla / 28 testova
+  prolazi; `npm run typecheck` prolazi; `npm run build` prolazi i
+  `verify-organic-build.mjs` potvrđuje 8 sitemap URL-ova.
+- Sledeće dozvoljene radnje ostaju ograničene na lokalnu pripremu i proveru.
+  Play/App Store metapodaci nisu menjani; društveni nalozi nisu povezani, niti
+  su kreirani ili korišćeni. Broj 10.000 korisnika i 500 plaćenih pretplata
+  ostaje cilj, ne ostvaren rezultat.
