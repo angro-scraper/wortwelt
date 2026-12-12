@@ -2304,3 +2304,23 @@
   podrazumevanu granu, nije objavljen društveni post, nije kreiran novi nalog i
   nije pušten Render deploy. Metricool i dalje nema povezanu mrežu, a store
   konzole u browseru zahtevaju autentikaciju.
+
+## 2026-12-13 — Play Console pretplata i metadata blocker
+
+- Vlasnička Play Console sesija je sada dostupna. Read-only provera je
+  potvrdila aktivnu pretplatu `de.wortwelt.app.premium.monthly`, aktivan
+  mesečni plan `premium-monthly` u 173 regiona, nemačku cenu 3,99 EUR i
+  aktivnu ponudu `trial-7d` u 173/173 regiona. Ponuda daje 7 dana i kriterijum
+  je da kupac ranije nije imao ovu pretplatu.
+- Ovo je dokaz store konfiguracije, ne transakcije. Checkout/naplata,
+  obnova i restore nisu testirani na licenciranom uređaju; Apple App Store
+  Connect je ranije vraćao `authResult=FAILED`, pa Apple transakcija i dalje
+  nije potvrđena.
+- Play Console za živi nemački kratki opis izričito javlja da aplikacija neće
+  biti promovisana zbog en-crte umesto em-crte. Živi dugi opis još tvrdi da
+  postoji lokalna govorna vežba, što nije tačno. Konzola je ostavljena na
+  listingu, ali nije sačuvana javna izmena dok se ne dobije konkretna
+  akcijska potvrda; lokalni nemački opis već ima ispravnu varijantu kratkog
+  teksta.
+- Dopunjen je `STORE_LISTING_AUDIT_2026-12-13.md`. Nema objava, novih naloga
+  ni promene Play listinga; Metricool nema povezan kanal.

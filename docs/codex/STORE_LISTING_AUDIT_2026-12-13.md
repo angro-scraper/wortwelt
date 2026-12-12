@@ -16,6 +16,26 @@
 - Store listing, opis probnog perioda ili lokalni billing testovi nisu dokaz
   da je kupovina uspešno naplaćena ili da postoje aktivni platioci.
 
+## Play Console — konfiguracija pretplate
+
+Read-only provera Play Console-a 13. decembra 2026. potvrdila je:
+
+- aktivnu pretplatu `de.wortwelt.app.premium.monthly` i aktivni mesečni plan
+  `premium-monthly` u 173 regiona;
+- cenu za Nemačku `3,99 EUR` mesečno;
+- aktivnu ponudu `trial-7d` u 173 od 173 dostupnih regiona, sa 7-dnevnim
+  besplatnim probnim periodom za nove kupce koji ranije nisu imali ovu
+  pretplatu.
+
+Ovo potvrđuje konfiguraciju u Play Console-u, ne uspešan checkout, obnovu,
+restore kupovine, stvarni broj platiša ili dostupnost u svakoj državi. Za to je
+potreban Play-licenciran tester i aktuelni store-served build na uređaju.
+
+Play Console istovremeno označava live kratki opis kao nepodoban za promociju
+zbog en-crte umesto em-crte. Lokalni nemački predlog koji izbegava taj problem
+je `Deutsch lernen: Buchstaben, Schreiben, Zahlen, Spiele und Geschichten.`
+Nije unet u Console-u.
+
 ## Predlog korekcija
 
 1. U Play Console-u ispraviti lokalizaciju koja se prikazuje na javnoj stranici:
@@ -33,6 +53,6 @@
 
 ## Ograničenja provere
 
-Javne stranice su read-only izvori. Play Console i App Store Connect izmene,
-tačni install/download izveštaji, aktivni platioci i transakcije nisu potvrđeni
-ovim auditom. Za njih je potrebna vlasnička sesija i namenski tester uređaj.
+Javne stranice su read-only izvori. App Store Connect izmene, tačni
+install/download izveštaji, aktivni platioci i transakcije nisu potvrđeni ovim
+auditom. Za njih je potrebna vlasnička sesija i namenski tester uređaj.
