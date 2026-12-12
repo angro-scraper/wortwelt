@@ -2286,3 +2286,19 @@
   https://app.metricool.com/brands/connections?blogId=8418663.
 - U browseru je vidljiv autentikacioni/2FA ekran; nije uneta lozinka ili kod.
   Nisu kreirani nalozi i nisu izmenjeni javni store podaci.
+
+## 2026-12-12 — README kao organska ulazna stranica
+
+- Javni GitHub README je imao samo razvojni opis na srpskom i nije vodio
+  nemačke roditelje do zvaničnog sajta ili prodavnica. Dodat je kratak nemački
+  uvod, jasni linkovi ka PWA/roditeljskom vodiču/Google Play/App Store,
+  privatnosti i podršci. Opis ne obećava dostupnost probnog perioda svima.
+- Test-first: novi slučaj u `src/organicMetadata.test.ts` prvo je pao jer
+  nedostajao nemački ulazni sadržaj i prodavnički linkovi; nakon README izmene
+  `npm test -- --run src/organicMetadata.test.ts` prolazi (21 test).
+- Završna provera: `npm test -- --run` — 18 fajlova / 127 testova prolazi;
+  `npm run typecheck` prolazi; `npm run build` prolazi, uključujući organski
+  build check sa 8 sitemap URL-ova.
+- Ovo je lokalna promena na WortWelt grani; nije objavljen društveni post,
+  nije kreiran novi nalog i nije pušten Render deploy. Metricool i dalje nema
+  povezanu mrežu, a store konzole u browseru zahtevaju autentikaciju.

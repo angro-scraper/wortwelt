@@ -1,4 +1,23 @@
-# WortWelt
+# WortWelt — Deutsch lernen für Kinder
+
+WortWelt ist eine spielerische Lernwelt für Kinder, die Deutsch entdecken:
+mit den 30 Zeichen des deutschen Alphabets (A–Z, Ä, Ö, Ü und ß), passenden
+Wörtern, Nachspuren, kleinen Spielen, Zahlen und kurzen Geschichten.
+
+- [WortWelt im Browser öffnen](https://wortwelt.onrender.com/)
+- [Kostenlose Ideen und Familien-Guide](https://wortwelt.onrender.com/deutsch-lernen/)
+- [Bei Google Play laden](https://play.google.com/store/apps/details?id=de.wortwelt.app)
+- [Im App Store ansehen](https://apps.apple.com/de/app/wortwelt/id6799439071)
+- [Datenschutz](https://wortwelt.onrender.com/privacy) · [Hilfe und Support](https://wortwelt.onrender.com/support)
+
+WortWelt enthält keine Werbung, kein Benutzerkonto, keine Analytik und keine
+Mikrofonübung. Profile und Lernfortschritt bleiben lokal auf dem Gerät. Die
+Stores zeigen vor einem Kauf den aktuellen Preis und ob eine Probezeit verfügbar
+ist. Ein Store-Eintrag garantiert keine Verfügbarkeit in jedem Land.
+
+---
+
+## Technische Projektinfo
 
 WortWelt je samostalna, offline-first PWA za decu koja nemački uče kroz
 slova, reči, pisanje, igre, brojanje i kratke priče.

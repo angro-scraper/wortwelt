@@ -4,6 +4,17 @@ import { describe, expect, it } from 'vitest';
 describe('WortWelt organische Suchmetapodaci', () => {
   const html = readFileSync('index.html', 'utf8');
 
+  it('javni GitHub README vodi nemačke roditelje ka zvaničnom sajtu i prodavnicama', () => {
+    const readme = readFileSync('README.md', 'utf8');
+    expect(readme).toContain('Deutsch lernen für Kinder');
+    expect(readme).toContain('https://wortwelt.onrender.com/deutsch-lernen/');
+    expect(readme).toContain('https://play.google.com/store/apps/details?id=de.wortwelt.app');
+    expect(readme).toContain('https://apps.apple.com/de/app/wortwelt/id6799439071');
+    expect(readme).toContain('https://wortwelt.onrender.com/privacy');
+    expect(readme).not.toMatch(/enthält eine Sprechübung|Mikrofonübung ist enthalten/i);
+    expect(readme).toMatch(/keine\s+Mikrofonübung/);
+  });
+
   it('sadrži Play naziv i kratki opis koji objašnjavaju nemačku dečju aplikaciju u limitima prodavnice', () => {
     const draft = readFileSync('docs/codex/STORE_LISTING_DRAFT.md', 'utf8');
     const title = draft.match(/\*\*App-Titel-Kandidat \(Google Play, 30 Zeichen max\.\)\*\*\n\n([^\n]+)/)?.[1] ?? '';
