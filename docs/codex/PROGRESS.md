@@ -2346,3 +2346,21 @@
   Play/App Store metapodaci nisu menjani; društveni nalozi nisu povezani, niti
   su kreirani ili korišćeni. Broj 10.000 korisnika i 500 plaćenih pretplata
   ostaje cilj, ne ostvaren rezultat.
+
+## 2026-12-12 — pretraga i kanal za organsku distribuciju
+
+- Sveže javne pretrage za `site:wortwelt.onrender.com`, roditeljski vodič,
+  nemački alfabet i brend „WortWelt Deutsch lernen Kinder“ vratile su prodavničke
+  stranice, ali ne i naše web vodiče. Ovo je signal slabe/nepotvrđene
+  indeksacije, ne dokaz da Google nijednu stranicu nema u indeksu. Sledeći
+  dokaz zahteva vlasnički Google Search Console nalog i izveštaj URL Inspection.
+- Javni rezultat Google Play-a još indeksira netačnu tvrdnju o lokalnoj govornoj
+  vežbi. Store metapodatak nije menjan, jer nije u dozvoljenim spoljnim
+  izmenama ovog projekta.
+- Ponovljena provera Metricool brenda vraća da nijedna društvena mreža nije
+  povezana; konekcioni URL je
+  `https://app.metricool.com/brands/connections?blogId=8418663`. Bez zvaničnog
+  roditeljskog kanala ne može se zakazati autentična organska objava.
+- Nalozi nisu kreirani i objave nisu slane. Sledeće stvarne prepreke su Search
+  Console pristup/vlasništvo, povezivanje zvaničnog roditeljskog kanala i
+  odobrenje/proces za promenu javnih Play/App Store metapodataka.
