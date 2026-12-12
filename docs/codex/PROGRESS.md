@@ -2299,6 +2299,8 @@
 - Završna provera: `npm test -- --run` — 18 fajlova / 127 testova prolazi;
   `npm run typecheck` prolazi; `npm run build` prolazi, uključujući organski
   build check sa 8 sitemap URL-ova.
-- Ovo je lokalna promena na WortWelt grani; nije objavljen društveni post,
-  nije kreiran novi nalog i nije pušten Render deploy. Metricool i dalje nema
-  povezanu mrežu, a store konzole u browseru zahtevaju autentikaciju.
+- Promena je poslata na odobrenu granu
+  `codex/wortwelt-render-release-20261206` (commit `92c348b`); nije spajana na
+  podrazumevanu granu, nije objavljen društveni post, nije kreiran novi nalog i
+  nije pušten Render deploy. Metricool i dalje nema povezanu mrežu, a store
+  konzole u browseru zahtevaju autentikaciju.
