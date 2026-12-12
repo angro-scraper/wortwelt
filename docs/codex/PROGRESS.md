@@ -2265,3 +2265,24 @@
   su na `6f1b75b`. Konfiguracija sada odgovara grani, ali trenutno nemam
   Codemagic build-status konektor; bez pregleda build dashboard-a ne tvrdim da
   je cloud build počeo, uspeo ili stigao u TestFlight.
+
+## 2026-12-12 — organski rast: javni store audit
+
+- Javni Google Play listing je ponovo otvoren i prikazuje `1+ Downloads`, dve
+  slike i opis koji još tvrdi da aplikacija ima „local speaking exercise“.
+  To je zastarela/neistinita funkcija prema aktuelnom proizvodu i postojećem
+  lokalnom opisu; javni listing nije ažuriran.
+- Javni nemački App Store listing označava jezik kao `English` uprkos nemačkom
+  sadržaju. To može zbuniti pretragu i roditelje; izmena zahteva App Store
+  Connect pristup i ponovno slanje lokalizacije.
+- `npm test -- --run src/organicMetadata.test.ts` prolazi: 1 fajl / 20 testova.
+  Time se potvrđuje lokalni canonical/robots/sitemap/structured metadata
+  komplet, ne indeksiranje Google-a. Javni web pretraživač u ovom pregledu nije
+  vratio WortWelt stranice za `site:wortwelt.onrender.com` upit; to nije dokaz
+  da stranice nisu indeksirane.
+- Metricool trenutno vraća da nijedna mreža nije povezana; Postiz auth status
+  je `Not authenticated`. Zato trenutno nema zakazanih ni objavljenih
+  društvenih objava. Za priključivanje zvaničnog naloga:
+  https://app.metricool.com/brands/connections?blogId=8418663.
+- U browseru je vidljiv autentikacioni/2FA ekran; nije uneta lozinka ili kod.
+  Nisu kreirani nalozi i nisu izmenjeni javni store podaci.
