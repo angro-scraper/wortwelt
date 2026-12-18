@@ -190,6 +190,19 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/buchstaben-schreiben/</loc>');
   });
 
+  it('nudi lokalni, štampivi radni list za svih 30 nemačkih slova bez naloga i trackinga', () => {
+    const guide = readFileSync('static/buchstaben-schreiben/index.html', 'utf8');
+
+    expect(guide).toContain('id="letter-worksheet"');
+    expect(guide).toContain('Buchstaben-Arbeitsblatt zum Ausdrucken');
+    expect(guide.match(/<option value="[^"]+">/g)).toHaveLength(30);
+    for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß') expect(guide).toContain(`value="${letter}"`);
+    expect(guide).toContain('window.print()');
+    expect(guide).toContain('Ohne Anmeldung und ohne gespeicherte Eingaben');
+    expect(guide).not.toContain('google-analytics.com');
+    expect(guide).not.toContain('facebook.com/tr');
+  });
+
   it('nudi vodič za zajedničko čitanje nemačkih priča i povezuje vodiče', () => {
     const guide = readFileSync('static/deutsche-geschichten/index.html', 'utf8');
     const writing = readFileSync('static/buchstaben-schreiben/index.html', 'utf8');
