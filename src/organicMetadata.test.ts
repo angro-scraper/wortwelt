@@ -41,6 +41,11 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(html).toContain('<link rel="canonical" href="https://wortwelt.onrender.com/" />');
     expect(html).toContain('property="og:title"');
     expect(html).toContain('property="og:description"');
+    expect(html).toContain('<meta property="og:locale" content="de_DE" />');
+    expect(html).toContain('<meta property="og:site_name" content="WortWelt" />');
+    expect(html).toContain('<meta property="og:image" content="https://wortwelt.onrender.com/images/wortwelt-fox-hero.png" />');
+    expect(html).toContain('<meta property="og:image:alt" content="Der WortWelt-Fuchs lädt Familien zum spielerischen Deutschlernen ein." />');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
   });
 
   it('objavljuje robots.txt i sitemap za javni PWA domen', () => {
@@ -52,11 +57,25 @@ describe('WortWelt organische Suchmetapodaci', () => {
 
   it('daje pretraživačima proverljive structured data za aplikaciju', () => {
     expect(html).toContain('application/ld+json');
-    expect(html).toContain('"@type":"MobileApplication"');
-    expect(html).toContain('"operatingSystem":"Android, iOS, Web"');
     const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
     expect(jsonLd).toBeTruthy();
     const structuredData = JSON.parse(jsonLd!);
+    expect(structuredData['@type']).toBe('MobileApplication');
+    expect(structuredData.operatingSystem).toBe('Android, iOS, Web');
+    expect(structuredData).toMatchObject({
+      name: 'WortWelt',
+      inLanguage: 'de-DE',
+      url: 'https://wortwelt.onrender.com/',
+      sameAs: expect.arrayContaining([
+        'https://play.google.com/store/apps/details?id=de.wortwelt.app',
+        'https://apps.apple.com/de/app/wortwelt/id6799439071'
+      ]),
+      featureList: expect.arrayContaining([
+        '30 deutsche Buchstaben: A bis Z, Ä, Ö, Ü und ß',
+        'Zählen bis 100',
+        'Lesegeschichten für Kinder'
+      ])
+    });
     expect(structuredData.offers).toMatchObject({ '@type': 'Offer', price: 0, priceCurrency: 'EUR' });
     expect(JSON.stringify(structuredData)).not.toContain('3.99');
   });
@@ -76,6 +95,20 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(landing).toContain('name="robots" content="index,follow"');
     expect(landing).toContain('href="/deutsch-im-alltag/"');
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsch-lernen/</loc>');
+  });
+
+  it('jasno prikazuje besplatne priče i nemačke uslove za Premium pre store CTA-a', () => {
+    const landing = readFileSync('static/deutsch-lernen/index.html', 'utf8');
+
+    expect(landing).toContain('id="premium-disclosure"');
+    expect(landing).toContain('Die ersten drei Geschichten und Märchen sind kostenlos.');
+    expect(landing).toContain('In Deutschland kostet WortWelt Premium 3,99&nbsp;€ pro Monat.');
+    expect(landing).toContain('7-tägiges Probeangebot');
+    expect(landing).toContain('Preis, Probezeit und Verlängerung werden vor dem Kauf im jeweiligen Store angezeigt.');
+    expect(landing).toContain('Abrechnung und Kündigung laufen über Apple App Store oder Google Play.');
+    expect(landing.indexOf('id="premium-disclosure"')).toBeLessThan(
+      landing.indexOf('href="https://play.google.com/store/apps/details?id=de.wortwelt.app"')
+    );
   });
 
   it('omogućava roditelju da podeli landing stranicu bez analitike ili naloga', () => {
@@ -174,6 +207,19 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(alphabet).toContain('href="/buchstaben-schreiben/"');
     expect(words).toContain('href="/buchstaben-schreiben/"');
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/buchstaben-schreiben/</loc>');
+  });
+
+  it('nudi lokalni, štampivi radni list za svih 30 nemačkih slova bez naloga i trackinga', () => {
+    const guide = readFileSync('static/buchstaben-schreiben/index.html', 'utf8');
+
+    expect(guide).toContain('id="letter-worksheet"');
+    expect(guide).toContain('Buchstaben-Arbeitsblatt zum Ausdrucken');
+    expect(guide.match(/<option value="[^"]+">/g)).toHaveLength(30);
+    for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß') expect(guide).toContain(`value="${letter}"`);
+    expect(guide).toContain('window.print()');
+    expect(guide).toContain('Ohne Anmeldung und ohne gespeicherte Eingaben');
+    expect(guide).not.toContain('google-analytics.com');
+    expect(guide).not.toContain('facebook.com/tr');
   });
 
   it('nudi vodič za zajedničko čitanje nemačkih priča i povezuje vodiče', () => {
