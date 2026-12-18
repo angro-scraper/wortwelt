@@ -78,6 +78,20 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsch-lernen/</loc>');
   });
 
+  it('jasno prikazuje besplatne priče i nemačke uslove za Premium pre store CTA-a', () => {
+    const landing = readFileSync('static/deutsch-lernen/index.html', 'utf8');
+
+    expect(landing).toContain('id="premium-disclosure"');
+    expect(landing).toContain('Die ersten drei Geschichten und Märchen sind kostenlos.');
+    expect(landing).toContain('In Deutschland kostet WortWelt Premium 3,99&nbsp;€ pro Monat.');
+    expect(landing).toContain('7-tägiges Probeangebot');
+    expect(landing).toContain('Preis, Probezeit und Verlängerung werden vor dem Kauf im jeweiligen Store angezeigt.');
+    expect(landing).toContain('Abrechnung und Kündigung laufen über Apple App Store oder Google Play.');
+    expect(landing.indexOf('id="premium-disclosure"')).toBeLessThan(
+      landing.indexOf('href="https://play.google.com/store/apps/details?id=de.wortwelt.app"')
+    );
+  });
+
   it('omogućava roditelju da podeli landing stranicu bez analitike ili naloga', () => {
     const landing = readFileSync('static/deutsch-lernen/index.html', 'utf8');
 
