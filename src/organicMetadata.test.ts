@@ -41,6 +41,11 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(html).toContain('<link rel="canonical" href="https://wortwelt.onrender.com/" />');
     expect(html).toContain('property="og:title"');
     expect(html).toContain('property="og:description"');
+    expect(html).toContain('<meta property="og:locale" content="de_DE" />');
+    expect(html).toContain('<meta property="og:site_name" content="WortWelt" />');
+    expect(html).toContain('<meta property="og:image" content="https://wortwelt.onrender.com/images/wortwelt-fox-hero.png" />');
+    expect(html).toContain('<meta property="og:image:alt" content="Der WortWelt-Fuchs lädt Familien zum spielerischen Deutschlernen ein." />');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
   });
 
   it('objavljuje robots.txt i sitemap za javni PWA domen', () => {
@@ -52,11 +57,25 @@ describe('WortWelt organische Suchmetapodaci', () => {
 
   it('daje pretraživačima proverljive structured data za aplikaciju', () => {
     expect(html).toContain('application/ld+json');
-    expect(html).toContain('"@type":"MobileApplication"');
-    expect(html).toContain('"operatingSystem":"Android, iOS, Web"');
     const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
     expect(jsonLd).toBeTruthy();
     const structuredData = JSON.parse(jsonLd!);
+    expect(structuredData['@type']).toBe('MobileApplication');
+    expect(structuredData.operatingSystem).toBe('Android, iOS, Web');
+    expect(structuredData).toMatchObject({
+      name: 'WortWelt',
+      inLanguage: 'de-DE',
+      url: 'https://wortwelt.onrender.com/',
+      sameAs: expect.arrayContaining([
+        'https://play.google.com/store/apps/details?id=de.wortwelt.app',
+        'https://apps.apple.com/de/app/wortwelt/id6799439071'
+      ]),
+      featureList: expect.arrayContaining([
+        '30 deutsche Buchstaben: A bis Z, Ä, Ö, Ü und ß',
+        'Zählen bis 100',
+        'Lesegeschichten für Kinder'
+      ])
+    });
     expect(structuredData.offers).toMatchObject({ '@type': 'Offer', price: 0, priceCurrency: 'EUR' });
     expect(JSON.stringify(structuredData)).not.toContain('3.99');
   });
