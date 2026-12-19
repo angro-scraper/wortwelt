@@ -351,4 +351,13 @@ describe('WortWelt organische Suchmetapodaci', () => {
       'https://apps.apple.com/de/app/wortwelt/id6799439071'
     );
   });
+
+  it('nudi roditeljima vidljiv link ka zvaničnoj Facebook stranici', () => {
+    const landing = readFileSync('static/deutsch-lernen/index.html', 'utf8');
+    const footer = landing.match(/<footer>([\s\S]*?)<\/footer>/)?.[1];
+
+    expect(footer).toBeTruthy();
+    expect(footer).toMatch(/<a href="https:\/\/www\.facebook\.com\/profile\.php\?id=61597980440477"[^>]*>WortWelt auf Facebook<\/a>/);
+    expect(footer).toContain('rel="noopener noreferrer"');
+  });
 });
