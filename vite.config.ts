@@ -35,7 +35,7 @@ export default defineConfig({
         }
       }],
       navigateFallback: '/index.html',
-      navigateFallbackDenylist: [/^\/(?:sitemap\.xml|robots\.txt)$/]
+      navigateFallbackDenylist: [/^\/(?:sitemap\.xml|robots\.txt|[a-z0-9-]{8,128}\.txt)$/i]
     }
   })],
   build: { sourcemap: true }
