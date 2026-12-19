@@ -334,4 +334,21 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(landing).toContain('width="1122" height="1402"');
     expect(landing).toContain('alt="Der orangefarbene WortWelt-Fuchs mit violetter Brille liest ein Bilderbuch an einem warm beleuchteten Tisch; daneben liegen bunte Karten."');
   });
+
+  it('povezuje zvaničnu Facebook stranicu sa aplikacijom u structured data', () => {
+    const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+
+    expect(jsonLd).toBeTruthy();
+    const structuredData = JSON.parse(jsonLd!);
+
+    expect(structuredData.sameAs).toContain(
+      'https://www.facebook.com/profile.php?id=61597980440477'
+    );
+    expect(structuredData.sameAs).toContain(
+      'https://play.google.com/store/apps/details?id=de.wortwelt.app'
+    );
+    expect(structuredData.sameAs).toContain(
+      'https://apps.apple.com/de/app/wortwelt/id6799439071'
+    );
+  });
 });
