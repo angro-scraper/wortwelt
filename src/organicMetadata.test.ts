@@ -16,7 +16,7 @@ describe('WortWelt organische Suchmetapodaci', () => {
   });
 
   it('sadrži Play naziv i kratki opis koji objašnjavaju nemačku dečju aplikaciju u limitima prodavnice', () => {
-    const draft = readFileSync('docs/codex/STORE_LISTING_DRAFT.md', 'utf8');
+    const draft = readFileSync('docs/codex/STORE_LISTING_DRAFT.md', 'utf8').replace(/\r\n/g, '\n');
     const title = draft.match(/\*\*App-Titel-Kandidat \(Google Play, 30 Zeichen max\.\)\*\*\n\n([^\n]+)/)?.[1] ?? '';
     const shortDescription = draft.match(/\*\*Kurzer Play-Beschreibungstext \(80 Zeichen max\.\)\*\*\n\n([^\n]+)/)?.[1] ?? '';
 

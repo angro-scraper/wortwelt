@@ -2364,3 +2364,20 @@
 - Nalozi nisu kreirani i objave nisu slane. Sledeće stvarne prepreke su Search
   Console pristup/vlasništvo, povezivanje zvaničnog roditeljskog kanala i
   odobrenje/proces za promenu javnih Play/App Store metapodataka.
+
+## 2026-12-19 — izolovana provera roditeljskog Facebook linka
+
+- Izolovan deploy kandidat `e87e79d` u privremenom Git worktree-u. Prvi puni
+  prolaz našao je da store metadata test ne normalizuje CRLF pre čitanja
+  Markdown nacrta; lokalizovano je samo testno očitavanje (`\r\n` → `\n`),
+  bez promene store teksta.
+- Dokaz posle ispravke: ciljano `npm test -- --run --reporter=dot
+  --maxWorkers=1 --no-file-parallelism src/organicMetadata.test.ts` — 25/25;
+  puno `npm test -- --run --reporter=dot --maxWorkers=1 --no-file-parallelism`
+  — 17 fajlova / 129 testova; `npm run typecheck`; `npm run build` (PWA
+  precache 23 stavke, organic verifier 8 sitemap URL-ova); `git diff --check`.
+- Postojeća javna Facebook stranica „WortWelt Deutsch für Familien“ potvrđena
+  je ulogovanom prikazu: javni opis/korice, 0 pratilaca u trenutku očitavanja.
+  Nije kreirana kopija stranice. Javni `/deutsch-lernen/` još nije prikazivao
+  novi Facebook link; Render servis je u tom trenutku služio commit `b1876c2`
+  sa starije grane `codex/autonomous-stabilization/wortwelt-subscription-links-20260913`.
