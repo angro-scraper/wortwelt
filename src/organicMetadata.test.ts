@@ -368,4 +368,13 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(footer).toMatch(/<a href="https:\/\/www\.facebook\.com\/profile\.php\?id=61597980440477"[^>]*>WortWelt auf Facebook<\/a>/);
     expect(footer).toContain('rel="noopener noreferrer"');
   });
+
+  it('nudi roditeljima vidljiv link ka zvaničnom WortWelt YouTube kanalu', () => {
+    const landing = readFileSync('static/deutsch-lernen/index.html', 'utf8');
+    const footer = landing.match(/<footer>([\s\S]*?)<\/footer>/)?.[1];
+
+    expect(footer).toBeTruthy();
+    expect(footer).toMatch(/<a href="https:\/\/www\.youtube\.com\/@WortWeltFamilienDeutsch"[^>]*>WortWelt auf YouTube ansehen<\/a>/);
+    expect(footer).toContain('rel="noopener noreferrer"');
+  });
 });
