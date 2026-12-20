@@ -237,6 +237,14 @@ describe('WortWelt organische Suchmetapodaci', () => {
     expect(sitemap).toContain('<loc>https://wortwelt.onrender.com/deutsche-geschichten/</loc>');
   });
 
+  it('povezuje vodič za nemačke priče sa javnim WortWelt Short-om', () => {
+    const guide = readFileSync('static/deutsche-geschichten/index.html', 'utf8');
+    expect(guide).toContain('Eine kleine Geschichte auf Deutsch');
+    expect(guide).toContain('href="https://youtube.com/shorts/8EOBAj2p7so"');
+    expect(guide).toContain('rel="noopener noreferrer"');
+    expect(guide).toContain('Für Eltern');
+  });
+
   it('nudi oba store ulaza iz svakog besplatnog roditeljskog vodiča', () => {
     const guides = [
       'static/deutsches-alphabet/index.html',
