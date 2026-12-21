@@ -10,7 +10,7 @@ import {
   type SubscriptionGateway
 } from './subscriptions';
 
-const nativeMocks = vi.hoisted(() => ({ platform: 'android' }));
+const nativeMocks = vi.hoisted(() => ({ platform: 'android', sdk: {} as Record<string, any> }));
 
 vi.mock('@capacitor/core', () => ({
   Capacitor: {
@@ -18,7 +18,7 @@ vi.mock('@capacitor/core', () => ({
     getPlatform: () => nativeMocks.platform
   }
 }));
-vi.mock('cordova-plugin-purchase', () => ({}));
+vi.mock('capacitor-plugin-cdv-purchase', () => ({ CdvPurchase: nativeMocks.sdk }));
 
 function gateway(overrides: Partial<SubscriptionGateway> = {}): SubscriptionGateway {
   return {
@@ -37,7 +37,7 @@ describe('WortWelt Premium pretplata', () => {
       approved: vi.fn((callback: typeof onApproved) => { onApproved = callback; }),
       verified: vi.fn((callback: typeof onVerified) => { onVerified = callback; })
     };
-    registerPurchaseLifecycle(when);
+    registerPurchaseLifecycle(when, true);
 
     const verify = vi.fn().mockResolvedValue(undefined);
     const finish = vi.fn().mockResolvedValue(undefined);
@@ -47,6 +47,36 @@ describe('WortWelt Premium pretplata', () => {
 
     onVerified?.({ finish });
     expect(finish).toHaveBeenCalledOnce();
+  });
+
+  it('završava odobrenu native transakciju kada nije podešen receipt validator', () => {
+    let onApproved: ((transaction: { isPending?: boolean; verify: () => Promise<void>; finish: () => Promise<void> }) => void) | undefined;
+    const when = {
+      approved: vi.fn((callback: typeof onApproved) => { onApproved = callback; }),
+      verified: vi.fn()
+    };
+    registerPurchaseLifecycle(when, false);
+
+    const verify = vi.fn().mockResolvedValue(undefined);
+    const finish = vi.fn().mockResolvedValue(undefined);
+    onApproved?.({ isPending: false, verify, finish });
+
+    expect(verify).not.toHaveBeenCalled();
+    expect(finish).toHaveBeenCalledOnce();
+  });
+
+  it('ne završava odobrenje koje je još na čekanju za plaćanje', () => {
+    let onApproved: ((transaction: { isPending?: boolean; verify: () => Promise<void>; finish: () => Promise<void> }) => void) | undefined;
+    const when = {
+      approved: vi.fn((callback: typeof onApproved) => { onApproved = callback; }),
+      verified: vi.fn()
+    };
+    registerPurchaseLifecycle(when, false);
+
+    const finish = vi.fn().mockResolvedValue(undefined);
+    onApproved?.({ isPending: true, verify: vi.fn(), finish });
+
+    expect(finish).not.toHaveBeenCalled();
   });
 
   it('koristi odvojen stabilan identifikator za mesečnu pretplatu', () => {
@@ -116,7 +146,7 @@ describe('WortWelt Premium pretplata', () => {
     const syncAccess = vi.fn();
     const manager = createSubscriptionManager(gateway({
       initialize: vi.fn().mockResolvedValue({ available: true, owned: false }),
-      purchase: vi.fn().mockResolvedValue({ state: 'verified' }),
+      purchase: vi.fn().mockResolvedValue({ state: 'purchased' }),
       restore: vi.fn().mockResolvedValue({ owned: true })
     }), syncAccess);
 
@@ -174,6 +204,7 @@ type NativeStoreFixture = {
   ownership: { active: boolean };
   paidOffer: Record<string, any>;
   trialOffer: Record<string, any>;
+  triggerApproved(transaction: { isPending?: boolean; verify: () => Promise<void>; finish: () => Promise<void> }): void;
   triggerReceiptsReady(): void;
 };
 
@@ -181,6 +212,7 @@ function nativeStoreFixture(): NativeStoreFixture {
   const ownership = { active: false };
   const receiptListeners = new Set<() => void>();
   const receiptsReadyListeners = new Set<() => void>();
+  const approvedListeners = new Set<(transaction: { isPending?: boolean; verify: () => Promise<void>; finish: () => Promise<void> }) => void>();
   const paidOffer = {
     id: 'premium-monthly',
     pricingPhases: [{ price: '3,99 €', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }]
@@ -198,7 +230,7 @@ function nativeStoreFixture(): NativeStoreFixture {
     getOffer: () => paidOffer
   };
   const when = {
-    approved: vi.fn(),
+    approved: vi.fn((listener: (transaction: { isPending?: boolean; verify: () => Promise<void>; finish: () => Promise<void> }) => void) => approvedListeners.add(listener)),
     verified: vi.fn(),
     receiptUpdated: vi.fn((listener: () => void) => receiptListeners.add(listener)),
     receiptsReady: vi.fn((listener: () => void) => receiptsReadyListeners.add(listener))
@@ -232,6 +264,7 @@ function nativeStoreFixture(): NativeStoreFixture {
     ownership,
     paidOffer,
     trialOffer,
+    triggerApproved: (transaction) => { for (const listener of approvedListeners) listener(transaction); },
     triggerReceiptsReady: () => {
       for (const listener of receiptsReadyListeners) listener();
     },
@@ -250,7 +283,7 @@ describe('WortWelt native subscription gateway', () => {
   beforeEach(() => {
     vi.stubEnv('VITE_COMMERCE_ENABLED', 'true');
     fixture = nativeStoreFixture();
-    vi.stubGlobal('CdvPurchase', fixture.sdk);
+    Object.assign(nativeMocks.sdk, fixture.sdk);
   });
 
   afterEach(() => {
@@ -295,19 +328,62 @@ describe('WortWelt native subscription gateway', () => {
     });
     expect(fixture.store.initialize).toHaveBeenCalledWith(['google-play']);
 
-    await expect(gateway.purchase()).resolves.toEqual({ state: 'verified' });
+    await expect(gateway.purchase()).resolves.toEqual({ state: 'purchased' });
     expect(fixture.store.order).toHaveBeenCalledWith(fixture.trialOffer);
     expect(fixture.ownership.active).toBe(true);
   });
 
+  it('koristi Capacitor native billing adapter, a ne Cordova globalni most', async () => {
+    nativeMocks.platform = 'android';
+    vi.stubGlobal('CdvPurchase', {
+      ...fixture.sdk,
+      store: { ...fixture.store, register: vi.fn(), initialize: vi.fn().mockRejectedValue(new Error('legacy bridge')) }
+    });
+    const gateway = createDefaultSubscriptionGateway();
+
+    await expect(gateway.initialize()).resolves.toMatchObject({ available: true, owned: false });
+    expect(fixture.store.register).toHaveBeenCalledWith({
+      id: WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID,
+      type: 'paid-subscription',
+      platform: 'google-play'
+    });
+  });
+
+  it('ne čeka server validator da finalizuje odobrenu Google Play transakciju', async () => {
+    nativeMocks.platform = 'android';
+    const gateway = createDefaultSubscriptionGateway();
+    await gateway.initialize();
+
+    const verify = vi.fn().mockResolvedValue(undefined);
+    const finish = vi.fn().mockResolvedValue(undefined);
+    fixture.triggerApproved({ isPending: false, verify, finish });
+
+    expect(verify).not.toHaveBeenCalled();
+    expect(finish).toHaveBeenCalledOnce();
+  });
+
   it('usmerava iOS kupovinu ka Apple App Store-u i koristi ponudu koju vrati Apple', async () => {
     nativeMocks.platform = 'ios';
+    const appleDefaultOffer = {
+      id: '$',
+      pricingPhases: [
+        { price: '0,00 €', billingPeriod: 'P1W', paymentMode: 'FreeTrial' },
+        { price: '3,99 €', billingPeriod: 'P1M', paymentMode: 'PayAsYouGo' }
+      ]
+    };
+    const appleProduct = {
+      offers: [fixture.trialOffer, appleDefaultOffer],
+      pricing: { price: '3,99 €' },
+      getOffer: () => appleDefaultOffer
+    };
+    fixture.store.get.mockReturnValue(appleProduct);
     const gateway = createDefaultSubscriptionGateway();
 
     await expect(gateway.initialize()).resolves.toMatchObject({
       available: true,
       owned: false,
-      price: '3,99 €'
+      price: '3,99 €',
+      trialDays: 7
     });
     expect(fixture.store.register).toHaveBeenCalledWith({
       id: WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID,
@@ -316,8 +392,14 @@ describe('WortWelt native subscription gateway', () => {
     });
     expect(fixture.store.initialize).toHaveBeenCalledWith(['apple-appstore']);
 
-    await expect(gateway.purchase()).resolves.toEqual({ state: 'verified' });
-    expect(fixture.store.order).toHaveBeenCalledWith(fixture.paidOffer);
+    const verify = vi.fn().mockResolvedValue(undefined);
+    const finish = vi.fn().mockResolvedValue(undefined);
+    fixture.triggerApproved({ isPending: false, verify, finish });
+    expect(verify).not.toHaveBeenCalled();
+    expect(finish).toHaveBeenCalledOnce();
+
+    await expect(gateway.purchase()).resolves.toEqual({ state: 'purchased' });
+    expect(fixture.store.order).toHaveBeenCalledWith(appleDefaultOffer);
   });
 
   it('vraća kupovine preko native store-a umesto da otključava Premium lokalno', async () => {

@@ -4,6 +4,7 @@ import { WortWeltApp } from './WortWeltApp';
 
 const mocks = vi.hoisted(() => ({ initialize: vi.fn(), purchase: vi.fn(), restore: vi.fn(), native: false }));
 vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => mocks.native } }));
+vi.mock('capacitor-plugin-cdv-purchase', () => ({ CdvPurchase: {} }));
 vi.mock('./services/subscriptions', async (original) => ({
   ...await original<typeof import('./services/subscriptions')>(),
   createDefaultSubscriptionGateway: () => ({
@@ -110,5 +111,17 @@ describe('WortWelt obavezne informacije pre pretplate', () => {
     expect(card.getByRole('button', { name: 'Angebot erneut laden' })).toBeEnabled();
     expect(card.getByRole('button', { name: 'Kauf wiederherstellen' })).toBeEnabled();
     vi.useRealTimers();
+  });
+
+  it('ne pokreće native billing pri startu aplikacije, već tek kad roditelj otvori Premium', async () => {
+    mocks.native = true;
+    mocks.initialize.mockResolvedValue({ available: true, owned: false, price: '3,99 €' });
+    render(<WortWeltApp />);
+
+    expect(mocks.initialize).not.toHaveBeenCalled();
+
+    const card = within(openParents());
+    expect(await card.findByText('3,99 € pro Monat.')).toBeVisible();
+    expect(mocks.initialize).toHaveBeenCalledOnce();
   });
 });
