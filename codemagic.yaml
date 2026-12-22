@@ -7,7 +7,7 @@ workflows:
       events:
         - push
       branch_patterns:
-        - pattern: codex/wortwelt-render-release-20261206
+        - pattern: codex/autonomous-stabilization/wortwelt-printable-worksheet
           include: true
           source: true
       cancel_previous_builds: false
@@ -19,6 +19,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: de.wortwelt.app
       vars:
+        APP_STORE_APPLE_ID: "6799439071"
         XCODE_WORKSPACE: ios/App/App.xcworkspace
         XCODE_SCHEME: App
         VITE_COMMERCE_ENABLED: "true"
@@ -37,6 +38,13 @@ workflows:
           pod install
       - name: Apply App Store signing profile
         script: xcode-project use-profiles
+      - name: Increment unique TestFlight build number
+        script: |
+          set -euo pipefail
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")
+          if [ -z "$LATEST_BUILD_NUMBER" ]; then LATEST_BUILD_NUMBER=0; fi
+          cd "$CM_BUILD_DIR"
+          agvtool new-version -all $((LATEST_BUILD_NUMBER + 1))
       - name: Build iOS package
         script: |
           xcode-project build-ipa \

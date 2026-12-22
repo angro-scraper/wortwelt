@@ -23,7 +23,9 @@ export default defineConfig({
       'src/config/commerce.test.ts',
       'src/storeMetadata.test.ts',
       'src/organicMetadata.test.ts',
+      'src/organicSocialLinks.test.ts',
       'src/organicBuild.test.ts',
+      'src/indexNowKey.test.ts',
       'src/shareBehavior.test.ts',
       'scripts/native-build-env.test.mjs'
     ]

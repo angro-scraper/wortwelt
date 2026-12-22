@@ -14,6 +14,7 @@ const completeFiles = [
   'sitemap.xml',
   'share.js',
   'share.css',
+  '0123456789abcdef0123456789abcdef.txt',
   'deutsch-lernen/index.html',
   'deutsches-alphabet/index.html'
 ];
@@ -39,5 +40,14 @@ describe('organski build artefakt', () => {
   it('ne prihvata build bez skripte i stila za roditeljsko deljenje', () => {
     const errors = verifyOrganicOutput(completeFiles.filter((file) => file !== 'share.js'), sitemap, robots);
     expect(errors).toContain('Nedostaje obavezni javni fajl: share.js');
+  });
+
+  it('zahteva objavljen IndexNow verifikacioni fajl u korenu dist-a', () => {
+    const errors = verifyOrganicOutput(
+      completeFiles.filter((file) => !/^[a-z0-9-]{8,128}\.txt$/i.test(file)),
+      sitemap,
+      robots
+    );
+    expect(errors).toContain('Potreban je tačno jedan javni IndexNow ključ-fajl u korenu sajta.');
   });
 });

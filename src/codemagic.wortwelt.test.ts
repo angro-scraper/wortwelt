@@ -32,7 +32,9 @@ describe('WortWelt Codemagic iOS izdanje', () => {
     const config = readFileSync('codemagic.yaml', 'utf8');
     expect(config).toContain('triggering:');
     expect(config).toContain('- push');
-    expect(config).toContain('pattern: codex/wortwelt-render-release-20261206');
+    expect(config).toContain('pattern: codex/autonomous-stabilization/wortwelt-printable-worksheet');
+    expect(config).toContain('app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID"');
+    expect(config).toContain('agvtool new-version -all $((LATEST_BUILD_NUMBER + 1))');
     expect(config).toContain('submit_to_app_store: false');
     expect(config).not.toContain('cancel_previous_builds: true');
   });

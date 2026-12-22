@@ -11,6 +11,11 @@ export function verifyOrganicOutput(filePaths, sitemapXml, robotsTxt) {
     if (!files.has(required)) errors.push(`Nedostaje obavezni javni fajl: ${required}`);
   }
 
+  const indexNowKeyFiles = [...files].filter((file) => !file.includes('/') && /^[a-z0-9-]{8,128}\.txt$/i.test(file));
+  if (indexNowKeyFiles.length !== 1) {
+    errors.push('Potreban je tačno jedan javni IndexNow ključ-fajl u korenu sajta.');
+  }
+
   if (!robotsTxt.includes(`Sitemap: ${PUBLIC_ORIGIN}/sitemap.xml`)) {
     errors.push('robots.txt ne upućuje na javni WortWelt sitemap.');
   }

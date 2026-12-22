@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core';
-import 'cordova-plugin-purchase';
+import { CdvPurchase } from 'capacitor-plugin-cdv-purchase';
 import { WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID, isCommerceEnabled } from '../config/commerce';
 
 export { WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID };
@@ -13,7 +13,7 @@ export type PurchaseOffer = {
 };
 
 export type PurchaseResult = {
-  state: 'verified' | 'pending' | 'cancelled' | 'unavailable' | 'failed';
+  state: 'purchased' | 'pending' | 'cancelled' | 'unavailable' | 'failed';
   message?: string;
 };
 
@@ -25,8 +25,17 @@ export interface SubscriptionGateway {
   restore(): Promise<RestoreResult>;
 }
 
-export function registerPurchaseLifecycle(when: Pick<CdvPurchase.When, 'approved' | 'verified'>): void {
-  when.approved((transaction) => { void transaction.verify(); });
+export function registerPurchaseLifecycle(when: Pick<CdvPurchase.When, 'approved' | 'verified'>, validatorConfigured: boolean): void {
+  when.approved((transaction) => {
+    if (validatorConfigured) {
+      void transaction.verify();
+    } else if (!transaction.isPending) {
+      // Without a receipt validator, the native store's approved transaction is
+      // the local source of truth. Finalize it so Play acknowledges purchases
+      // and StoreKit removes completed transactions from its unfinished queue.
+      void transaction.finish();
+    }
+  });
   when.verified((receipt) => { void receipt.finish(); });
 }
 
@@ -108,7 +117,7 @@ export function createSubscriptionManager(gateway: SubscriptionGateway, setAcces
     },
     purchase: async () => {
       const result = await gateway.purchase();
-      if (result.state === 'verified') setAccess(true);
+      if (result.state === 'purchased') setAccess(true);
       return result;
     },
     restore: async () => {
@@ -130,6 +139,7 @@ function webGateway(): SubscriptionGateway {
 
 function nativeGateway(): SubscriptionGateway {
   const platform = Capacitor.getPlatform() === 'ios' ? CdvPurchase.Platform.APPLE_APPSTORE : CdvPurchase.Platform.GOOGLE_PLAY;
+  const preferFreeTrialOffer = platform === CdvPurchase.Platform.GOOGLE_PLAY;
   const store = CdvPurchase.store;
   let registered = false;
   let initialized = false;
@@ -171,7 +181,7 @@ function nativeGateway(): SubscriptionGateway {
   const initialize = async (): Promise<PurchaseOffer> => {
     if (!registered) {
       store.register({ id: WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID, type: CdvPurchase.ProductType.PAID_SUBSCRIPTION, platform });
-      registerPurchaseLifecycle(store.when());
+      registerPurchaseLifecycle(store.when(), Boolean(store.validator));
       registered = true;
     }
     const errors = initialized ? (await refresh(), []) : await store.initialize([platform]);
@@ -180,21 +190,24 @@ function nativeGateway(): SubscriptionGateway {
       return { available: false, owned: false, reason: 'Prodavnica još učitava prethodne kupovine. Pokušaj ponovo za trenutak.' };
     }
     const error = errors.find((entry) => entry.productId === WORTWELT_PREMIUM_MONTHLY_PRODUCT_ID || entry.platform === platform);
-    return purchaseOfferFromProduct(product(), owns(), error?.message, platform === CdvPurchase.Platform.GOOGLE_PLAY);
+    // Play exposes base-plan offers and trial pricing phases separately. On
+    // Apple, introductory pricing is part of the default "$" offer; a separate
+    // discount offer requires signed StoreKit offer parameters we do not have.
+    return purchaseOfferFromProduct(product(), owns(), error?.message, preferFreeTrialOffer);
   };
 
   return {
     initialize,
     purchase: async () => {
       const offerState = await initialize();
-      if (offerState.owned) return { state: 'verified' };
-      const offer = selectStoreOffer(product(), platform === CdvPurchase.Platform.GOOGLE_PLAY);
+      if (offerState.owned) return { state: 'purchased' };
+      const offer = selectStoreOffer(product(), preferFreeTrialOffer);
       if (!offer) return { state: 'unavailable', message: offerState.reason };
       const error = await store.order(offer);
       if (error) return { state: error.code === CdvPurchase.ErrorCode.PAYMENT_CANCELLED ? 'cancelled' : 'failed', message: error.message };
       await refresh();
       return await waitForOwnership()
-        ? { state: 'verified' }
+        ? { state: 'purchased' }
         : { state: 'pending', message: 'Kupovina čeka potvrdu prodavnice. Proveri ponovo za trenutak ili izaberi „Kauf wiederherstellen”.' };
     },
     restore: async () => {
@@ -209,6 +222,6 @@ function nativeGateway(): SubscriptionGateway {
 }
 
 export function createDefaultSubscriptionGateway(): SubscriptionGateway {
-  if (!isCommerceEnabled() || typeof CdvPurchase === 'undefined') return webGateway();
+  if (!isCommerceEnabled()) return webGateway();
   return nativeGateway();
 }

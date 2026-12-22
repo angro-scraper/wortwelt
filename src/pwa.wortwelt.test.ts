@@ -24,7 +24,12 @@ describe('WortWelt PWA i native osnova', () => {
   it('ne zamenjuje sitemap i robots.txt PWA početnom stranicom', () => {
     const vite = read('vite.config.ts');
     expect(vite).toContain('navigateFallbackDenylist');
-    expect(vite).toContain('/^\\/(?:sitemap\\.xml|robots\\.txt)$/');
+    expect(vite).toContain('/^\\/(?:sitemap\\.xml|robots\\.txt|[a-z0-9-]{8,128}\\.txt)$/i');
+  });
+
+  it('ne zamenjuje IndexNow verifikacioni ključ PWA početnom stranicom', () => {
+    const vite = read('vite.config.ts');
+    expect(vite).toContain('[a-z0-9-]{8,128}\\.txt');
   });
 
   it('preusmerava javne privacy i support rute na PWA ulaz na Renderu', () => {

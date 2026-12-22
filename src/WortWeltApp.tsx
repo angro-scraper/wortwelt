@@ -198,7 +198,7 @@ function ParentScreen({ progress, update, onBack, subscription }: { progress: Sa
     setPurchaseBusy(true);
     try {
       const result = await withStoreTimeout(subscription.purchase());
-      setPurchaseMessage(result.state === 'verified' ? 'WortWelt Premium ist aktiv.' : result.message ?? 'Die Kaufanfrage wurde nicht abgeschlossen.');
+      setPurchaseMessage(result.state === 'purchased' ? 'WortWelt Premium ist aktiv.' : result.message ?? 'Die Kaufanfrage wurde nicht abgeschlossen.');
     } catch (error) {
       setPurchaseMessage(storeErrorMessage(error, 'Kauf konnte nicht abgeschlossen werden. Bitte prüfe die Verbindung und versuche es erneut.'));
     } finally {
@@ -342,14 +342,6 @@ export function WortWeltApp() {
     setProgress((current) => current.premiumAccess === active ? current : ({ ...current, premiumAccess: active }));
   }, []);
   const subscriptionManager = useMemo(() => createSubscriptionManager(createDefaultSubscriptionGateway(), setPremiumAccess), [setPremiumAccess]);
-  useEffect(() => {
-    if (!isCommerceEnabled()) return;
-    let active = true;
-    void subscriptionManager.initialize().catch(() => {
-      if (active) setPremiumAccess(false);
-    });
-    return () => { active = false; };
-  }, [setPremiumAccess, subscriptionManager]);
   const audio = (asset: string) => { void playGermanAudio(asset, progress.soundEnabled); };
   const learnedCount = progress.learned.length;
   const completion = Math.round(((learnedCount + progress.counted.length + progress.storiesRead.length) / (germanLetters.length + COUNTING_LESSONS.length + READING_STORIES.length)) * 100);

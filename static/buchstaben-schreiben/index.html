@@ -4,19 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index,follow" />
-    <meta name="description" content="Buchstaben schreiben üben mit Kindern: einfache Ideen mit Papier, Finger und großen Bewegungen – freundlich, kurz und ohne Leistungsdruck." />
+    <meta name="description" content="Buchstaben schreiben lernen: kostenloses Arbeitsblatt zum Ausdrucken für A bis Z, Ä, Ö, Ü und ß. Ohne Anmeldung, mit einfachen Ideen für Eltern." />
     <link rel="canonical" href="https://wortwelt.onrender.com/buchstaben-schreiben/" />
     <link rel="stylesheet" href="/share.css" />
-    <title>Buchstaben schreiben üben mit Kindern | WortWelt</title>
+    <title>Buchstaben schreiben lernen: Arbeitsblatt | WortWelt</title>
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content="WortWelt" />
-    <meta property="og:title" content="Buchstaben schreiben üben mit Kindern | WortWelt" />
-    <meta property="og:description" content="Einfache Ideen zum Schreibenlernen mit Papier, Fingern und großen Bewegungen — ohne Leistungsdruck." />
+    <meta property="og:title" content="Buchstaben schreiben lernen: kostenloses Arbeitsblatt | WortWelt" />
+    <meta property="og:description" content="Ein Buchstaben-Arbeitsblatt für alle 30 deutschen Lernbuchstaben — kostenlos, druckbar und ohne Anmeldung." />
     <meta property="og:url" content="https://wortwelt.onrender.com/buchstaben-schreiben/" />
     <meta property="og:image" content="https://wortwelt.onrender.com/images/wortwelt-fox-alphabet.png" />
     <meta property="og:image:alt" content="Der WortWelt-Fuchs lernt mit bunten Buchstabenwürfeln." />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "name": "Buchstaben-Arbeitsblatt zum Ausdrucken",
+        "description": "Ein kostenloses, druckbares Buchstaben-Arbeitsblatt für A bis Z sowie Ä, Ö, Ü und ß.",
+        "inLanguage": "de",
+        "learningResourceType": "worksheet",
+        "educationalLevel": "preschool",
+        "isAccessibleForFree": true,
+        "url": "https://wortwelt.onrender.com/buchstaben-schreiben/"
+      }
+    </script>
     <style>
       :root { font-family: Nunito, Arial, sans-serif; color: #172554; background: #f5f8ff; }
       body { margin: 0; line-height: 1.7; }
@@ -25,6 +38,29 @@
       h2 { margin-top: 32px; } a { color: #4438ca; }
       .activity { padding: 20px; border-radius: 18px; background: #fff5df; }
       .tip { padding: 14px; border-left: 4px solid #5549de; background: #f3f1ff; }
+      .worksheet { margin: 34px 0; padding: 24px; border-radius: 22px; background: #f4f3ff; }
+      .worksheet-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+      .worksheet-controls label { display: grid; gap: 5px; font-weight: 800; }
+      .worksheet-controls select, .worksheet-controls button { min-height: 48px; padding: 10px 14px; border: 1px solid #c9c6f4; border-radius: 12px; background: white; color: #172554; font: inherit; }
+      .worksheet-controls button { border: 0; background: #5549df; color: white; font-weight: 850; cursor: pointer; }
+      .worksheet-preview { margin-top: 18px; padding: 20px; border: 1px solid #d6d3ee; border-radius: 16px; background: white; }
+      .worksheet-preview h3 { margin: 0; }
+      .trace-letter { min-height: 120px; color: #c9c9d4; font-size: clamp(5rem, 18vw, 9rem); font-weight: 900; line-height: 1.15; letter-spacing: .12em; text-align: center; }
+      .writing-row { position: relative; height: 58px; border-bottom: 1px solid #9ca3af; }
+      .writing-row::before { position: absolute; right: 0; bottom: 50%; left: 0; border-top: 1px dashed #c3c6cf; content: ''; }
+      .worksheet-note { color: #5b6478; font-size: .92rem; }
+      @media print {
+        @page { size: A4 portrait; margin: 16mm; }
+        :root, body { background: white; }
+        body * { visibility: hidden; }
+        #letter-worksheet, #letter-worksheet * { visibility: visible; }
+        #letter-worksheet { position: absolute; inset: 0; width: 100%; margin: 0; padding: 0; border: 0; background: white; }
+        #letter-worksheet .no-print { display: none !important; }
+        .worksheet-preview { margin: 0; padding: 0; border: 0; }
+        .trace-letter { min-height: 75mm; color: #c4c4cc !important; font-size: 150pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .writing-row { height: 30mm; }
+      }
+      @media (max-width: 600px) { main { margin: 12px; padding: 20px; } .worksheet { padding: 16px; } }
     </style>
   </head>
   <body>
@@ -44,14 +80,44 @@
         <h2>Eine kurze Finger-Spur</h2>
         <p>Wählt den ersten Buchstaben eines vertrauten Wortes, etwa B für Ball. Malt ein großes B in die Luft, fahrt es gemeinsam nach und sucht anschließend ein Bild oder einen Gegenstand mit diesem Anfangsbuchstaben. Bei Umlauten könnt ihr Ä, Ö und Ü als eigene Formen ergänzen.</p>
       </section>
+      <section id="letter-worksheet" class="worksheet" aria-labelledby="worksheet-title">
+        <h2 id="worksheet-title">Kostenloses Buchstaben-Arbeitsblatt zum Ausdrucken</h2>
+        <p>Wählt einen Buchstaben, druckt die Übung aus und lasst euer Kind die Form mit dem Finger oder einem Stift erkunden. Die Seite speichert keine Eingaben.</p>
+        <div class="worksheet-controls no-print">
+          <label for="worksheet-letter">Buchstabe auswählen
+            <select id="worksheet-letter">
+              <option value="A">A a</option><option value="B">B b</option><option value="C">C c</option><option value="D">D d</option><option value="E">E e</option><option value="F">F f</option><option value="G">G g</option><option value="H">H h</option><option value="I">I i</option><option value="J">J j</option><option value="K">K k</option><option value="L">L l</option><option value="M">M m</option><option value="N">N n</option><option value="O">O o</option><option value="P">P p</option><option value="Q">Q q</option><option value="R">R r</option><option value="S">S s</option><option value="T">T t</option><option value="U">U u</option><option value="V">V v</option><option value="W">W w</option><option value="X">X x</option><option value="Y">Y y</option><option value="Z">Z z</option><option value="Ä">Ä ä</option><option value="Ö">Ö ö</option><option value="Ü">Ü ü</option><option value="ß">ẞ ß</option>
+            </select>
+          </label>
+          <button type="button" onclick="window.print()">Arbeitsblatt drucken</button>
+        </div>
+        <div class="worksheet-preview" aria-live="polite">
+          <h3>Schreibe den Buchstaben nach</h3>
+          <p>Erst mit dem Finger nachfahren, dann frei ausprobieren — Pausen sind immer in Ordnung.</p>
+          <div class="trace-letter" id="worksheet-preview-letter" aria-label="Ausgewählter Buchstabe">A a</div>
+          <div class="writing-row" aria-hidden="true"></div>
+          <div class="writing-row" aria-hidden="true"></div>
+        </div>
+        <p class="worksheet-note">Ohne Anmeldung und ohne gespeicherte Eingaben. Beim Drucken könnt ihr im Druckdialog auch „Als PDF speichern“ wählen.</p>
+      </section>
       <h2>Weiterführende Ideen</h2>
       <p>Auch Geschichten können neue Wörter und Buchstaben entdecken lassen. Hier sind Ideen zum <a href="/deutsche-geschichten/">gemeinsamen Lesen deutscher Geschichten</a>.</p>
       <p>Im Guide zum <a href="/deutsches-alphabet/">deutschen Alphabet mit Ä, Ö, Ü und ß</a> findet ihr weitere Buchstaben-Beispiele. Der Guide zu <a href="/erste-deutsche-woerter/">ersten deutschen Wörtern</a> verbindet Anfangslaute mit Alltagsgegenständen.</p>
       <p>WortWelt enthält Schreibübungen für deutsche Buchstaben und speichert Lernfortschritt lokal auf dem Gerät. Die App hat kein Konto, keine Werbung und keinen Mikrofonzugriff.</p>
       <p><a href="/">WortWelt öffnen</a> · <a href="https://play.google.com/store/apps/details?id=de.wortwelt.app" rel="noopener">Bei Google Play ansehen</a> · <a href="https://apps.apple.com/de/app/wortwelt/id6799439071" rel="noopener">Im App Store ansehen</a></p>
+      <p>Weitere kostenlose <a href="/buchstaben-karten/">Buchstabenkarten zum Ausdrucken</a> für A bis Z, Ä, Ö, Ü und ß.</p>
       <div class="share-guide"><button type="button" data-share-guide hidden aria-describedby="share-guide-status">Diesen Guide mit anderen Eltern teilen</button><p id="share-guide-status" data-share-guide-status aria-live="polite"></p></div>
-      <p><a href="/privacy">Datenschutz</a> · <a href="/support">Hilfe und Support</a></p>
+      <p><a href="/privacy">Datenschutz</a> · <a href="/support">Hilfe und Support</a> · <a href="https://www.facebook.com/profile.php?id=61597980440477" target="_blank" rel="noopener noreferrer">WortWelt auf Facebook</a> · <a href="https://www.youtube.com/@WortWeltFamilienDeutsch" target="_blank" rel="noopener noreferrer">WortWelt auf YouTube ansehen</a></p>
     </main>
+    <script>
+      const worksheetSelect = document.querySelector('#worksheet-letter');
+      const worksheetPreview = document.querySelector('#worksheet-preview-letter');
+      worksheetSelect?.addEventListener('change', () => {
+        const letter = worksheetSelect.value;
+        worksheetPreview.textContent = letter === 'ß' ? 'ẞ ß' : `${letter} ${letter.toLowerCase()}`;
+        worksheetPreview.setAttribute('aria-label', `Ausgewählter Buchstabe ${worksheetPreview.textContent}`);
+      });
+    </script>
     <script src="/share.js" defer></script>
   </body>
 </html>

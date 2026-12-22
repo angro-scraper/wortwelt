@@ -17,8 +17,8 @@ android {
         applicationId "de.wortwelt.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 7
-        versionName "1.4"
+        versionCode 9
+        versionName "1.5.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -64,6 +64,19 @@ dependencies {
 }
 
 apply from: 'capacitor.build.gradle'
+
+def windowsHost = System.getProperty('os.name').toLowerCase(Locale.ROOT).contains('windows')
+tasks.register('syncWortWeltNativeWebAssets', Exec) {
+    workingDir rootProject.projectDir.parentFile
+    if (windowsHost) {
+        commandLine 'cmd.exe', '/d', '/c', 'npm', 'run', 'cap:sync'
+    } else {
+        commandLine 'npm', 'run', 'cap:sync'
+    }
+}
+tasks.named('preBuild').configure {
+    dependsOn tasks.named('syncWortWeltNativeWebAssets')
+}
 
 try {
     def servicesJSON = file('google-services.json')
